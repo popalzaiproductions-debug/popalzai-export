@@ -43,6 +43,7 @@ export const routeMeta: Record<string, RouteMeta> = {
   },
   '/services': {
     title: 'Uniform & Garment Production Services in the UAE',
+    titleTag: 'Uniform & Garment Production in the UAE | Popalzai',
     description:
       'Made-to-measure uniform programmes, private tailoring, brand production, new hire onboarding and lifetime alterations. UAE-based, no minimum order.',
   },
@@ -63,15 +64,18 @@ export const routeMeta: Record<string, RouteMeta> = {
   },
   '/process': {
     title: 'How Made-to-Measure Uniforms Are Made',
+    titleTag: 'How Made-to-Measure Uniforms Are Made | Popalzai',
     description:
-      'Consultation to delivery in five steps: 26-point measurement, hand-drafted patterns, sampling, three-stage quality control and on-site fitting in all seven emirates.',
+      'Five steps from consultation to delivery: 26-point measurement, hand-drafted patterns, sampling, three-stage QC and on-site fitting in all seven emirates.',
   },
   '/produce': {
     title: produceMeta.title,
+    titleTag: `${produceMeta.title} | Popalzai`,
     description: produceMeta.description,
   },
   '/faq': {
     title: 'Custom Uniform FAQ — Minimums, Lead Times, Alterations',
+    titleTag: 'Uniform FAQ: Minimums, Lead Times, Alterations | Popalzai',
     description:
       'Minimum order, turnaround times, emirate coverage, adding new hires to an existing programme, and what lifetime alterations actually cover.',
   },
