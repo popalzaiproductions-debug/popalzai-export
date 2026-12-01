@@ -36,7 +36,7 @@ function ClientCard({ c, n, level }: { c: Client; n: number; level: HeadingLevel
       )}
 
       <div className="flex justify-between" style={{ gap: '0.75rem' }}>
-        <span className="spec">{c.sector}</span>
+        <span className="spec">{c.sector ?? 'UAE'}</span>
         {c.isNew && <span className="spec" style={{ color: 'var(--accent)' }}>New</span>}
       </div>
       <CardH className="card-title" style={{ fontSize: '1.5rem' }}>{c.name}</CardH>
@@ -87,7 +87,7 @@ export default function Work({ preview = false, level = 2, index }: Props) {
                 style={{ gap: '0.25rem 1.5rem', paddingBlock: '1.125rem', borderBottom: '1px solid var(--rule)' }}
               >
                 <p style={{ fontSize: 'clamp(1.125rem, 1.6vw, 1.25rem)', fontWeight: 600, letterSpacing: '-0.01em' }}>{c.name}</p>
-                <p className="spec">{c.sector} · UAE</p>
+                <p className="spec">{c.sector ? `${c.sector} · UAE` : 'UAE'}</p>
               </div>
             </Reveal>
           ))}

@@ -195,7 +195,8 @@ export type Client = {
   name: string
   /** Short form for the homepage name strip, when the full name is long. */
   short?: string
-  sector: string
+  /** Optional — leave it out to show the name alone. */
+  sector?: string
   featured?: boolean
   isNew?: boolean
   work?: string
@@ -220,6 +221,8 @@ export const clients: Client[] = [
     featured: true,
     work: 'Custom tank tops for the team, 50 pieces.',
   },
+  { name: 'Proptefi' },
+  { name: 'Planet Entertainment' },
   { name: '8 Studios Barbershop', sector: 'Barbershop & Creative Hub' },
   { name: 'No Cap Barbershop',  sector: 'Grooming & Retail' },
   { name: 'Lostboys Studios',   sector: 'Creative Production' },
