@@ -139,29 +139,3 @@ export function PatternBlock({ piece = 'front' }: { piece?: Piece }) {
     </svg>
   )
 }
-
-/** The blank in the sample maker teaser: a tee with a chest print box. */
-export function TeeBlank() {
-  return (
-    <svg viewBox="0 0 360 300" style={{ width: '100%', maxWidth: 380, height: 'auto', display: 'block' }} aria-hidden="true">
-      <path
-        d="M120 20 Q 180 48 240 20 L 330 62 L 300 120 L 268 104 L 268 284 L 92 284 L 92 104 L 60 120 L 30 62 Z"
-        style={{ ...ink, fill: '#ffffff' }}
-        strokeWidth={2}
-        strokeLinejoin="round"
-      />
-      <path d="M120 20 Q 180 60 240 20" fill="none" style={ink} strokeWidth={1.25} />
-      <rect x={196} y={84} width={42} height={42} fill="none" style={accentStroke} strokeWidth={1.5} strokeDasharray="4 3" />
-      <rect x={203} y={91} width={28} height={28} style={{ fill: 'var(--accent)' }} opacity={0.85} />
-      <line x1={196} y1={138} x2={238} y2={138} style={ink} strokeWidth={1} />
-      <line x1={196} y1={134} x2={196} y2={142} style={ink} strokeWidth={1} />
-      <line x1={238} y1={134} x2={238} y2={142} style={ink} strokeWidth={1} />
-      <text x={217} y={154} textAnchor="middle" fontFamily={MONO} fontSize={9} letterSpacing={0.5} style={{ fill: 'var(--black)' }}>
-        8.1 × 8.1 CM
-      </text>
-      <text x={217} y={168} textAnchor="middle" fontFamily={MONO} fontSize={9} letterSpacing={1.5} style={{ fill: 'var(--ink-45)' }}>
-        LEFT CHEST
-      </text>
-    </svg>
-  )
-}
