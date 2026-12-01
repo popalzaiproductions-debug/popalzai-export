@@ -59,7 +59,7 @@ export const routeMeta: Record<string, RouteMeta> = {
   '/work': {
     title: 'Work',
     description:
-      'Recent made-to-measure production for barbershops, concept stores, and independent labels across the UAE — including 8 Studios and No Cap Barbershop.',
+      'Recent made-to-measure production across the UAE — Radisson Hotel, VICC (Venco Imtiaz Contracting), The Karak, Internaut, barbershops and independent labels.',
   },
   '/process': {
     title: 'Process',

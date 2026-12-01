@@ -1,7 +1,6 @@
 import { Link } from 'react-router-dom'
-import Section from '../components/Section'
 import Reveal from '../components/Reveal'
-import SectionHead from '../components/SectionHead'
+import Eyebrow from '../components/Eyebrow'
 import { services } from '../data/site'
 import { leadTag, type HeadingLevel } from '../components/Heading'
 
@@ -9,87 +8,80 @@ type Props = {
   /** Show only the first N offerings, with a link through to the full page. */
   limit?: number
   level?: HeadingLevel
+  /** Section number, on the homepage only. */
+  index?: string
 }
 
-export default function Services({ limit, level = 2 }: Props) {
+export default function Services({ limit, level = 2, index }: Props) {
   const H = leadTag(level)
   const shown = limit ? services.slice(0, limit) : services
+  // The standalone page lists every feature; the homepage keeps to one spec line.
+  const detailed = level === 1
 
   return (
-    <Section tone="dim">
-      <SectionHead
-        label="Services"
-        meta={limit ? `${String(limit).padStart(2, '0')} of ${services.length}` : `${services.length} offerings`}
-      />
-
-      <div className="grid lg:grid-cols-12 gap-8 mb-14">
-        <div className="lg:col-span-6">
+    <section id="services" style={{ borderTop: level === 1 ? undefined : '1px solid var(--black)' }}>
+      <div className="container" style={{ paddingBlock: 'clamp(4.5rem, 8vw, 6rem)' }}>
+        <div className="flex flex-wrap justify-between items-end" style={{ gap: '1.5rem 3rem' }}>
           <Reveal>
-            <H style={{ fontSize: 'clamp(1.75rem, 3.4vw, 2.75rem)' }}>
+            <Eyebrow index={index}>Services</Eyebrow>
+            <H className={level === 1 ? 'display-page' : 'display-l'} style={{ maxWidth: '18ch' }}>
               What we make, and how we make it available.
             </H>
           </Reveal>
-        </div>
-        <div className="lg:col-span-5 lg:col-start-8 flex items-end">
           <Reveal delay={0.08}>
-            <p className="prose-body" style={{ fontSize: '0.9375rem' }}>
+            <p className="prose-body" style={{ fontSize: '1rem', maxWidth: '42ch' }}>
               From a single replacement garment to a full staff rollout, we take programmes of any
               scale — without minimums, and without compromising the fit at either end.
             </p>
           </Reveal>
         </div>
-      </div>
 
-      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-px" style={{ background: 'var(--rule)' }}>
-        {shown.map((s, i) => (
-          <Reveal key={s.num} delay={(i % 3) * 0.06}>
-            <article
-              style={{
-                background: 'var(--paper)',
-                padding: '2.25rem 1.75rem',
-                height: '100%',
-                transition: 'background 0.2s ease',
-              }}
-            >
-              <span className="label" style={{ display: 'block', marginBottom: '1.5rem' }}>{s.num}</span>
-              <h3 style={{ fontSize: '1.0625rem', letterSpacing: '-0.02em', marginBottom: '0.875rem' }}>
-                {s.title}
-              </h3>
-              <p style={{ fontSize: '0.875rem', color: 'var(--ink-70)', lineHeight: 1.7, marginBottom: '1.5rem' }}>
-                {s.description}
-              </p>
-              <ul style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', listStyle: 'none' }}>
-                {s.features.map((f) => (
-                  <li
-                    key={f}
-                    className="mono"
-                    style={{
-                      fontSize: '0.75rem',
-                      color: 'var(--ink-45)',
-                      display: 'flex',
-                      alignItems: 'baseline',
-                      gap: '0.625rem',
-                    }}
-                  >
-                    <span aria-hidden="true" style={{ color: 'var(--ink-28)' }}>—</span>
-                    {f}
-                  </li>
-                ))}
-              </ul>
-            </article>
+        <div
+          className="grid md:grid-cols-2 lg:grid-cols-3"
+          style={{ marginTop: '3rem', borderTop: '1px solid var(--black)', borderLeft: '1px solid var(--black)' }}
+        >
+          {shown.map((s, i) => (
+            <Reveal key={s.num} delay={(i % 3) * 0.06}>
+              <article
+                className="flex flex-col"
+                style={{
+                  background: 'var(--card)',
+                  padding: '1.75rem',
+                  height: '100%',
+                  gap: '0.875rem',
+                  borderRight: '1px solid var(--black)',
+                  borderBottom: '1px solid var(--black)',
+                }}
+              >
+                <span className="mono" style={{ fontSize: '0.75rem', color: 'var(--accent)' }}>{s.num}</span>
+                <h3 style={{ fontSize: '1.625rem' }}>{s.title}</h3>
+                <p className="prose-body" style={{ fontSize: '1rem', flex: '1 1 auto' }}>{s.description}</p>
+                {detailed && (
+                  <ul style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', listStyle: 'none', margin: '0.25rem 0 0.5rem' }}>
+                    {s.features.map(f => (
+                      <li key={f} className="mono" style={{ fontSize: '0.75rem', color: 'var(--ink-70)', display: 'flex', gap: '0.625rem' }}>
+                        <span aria-hidden="true" style={{ color: 'var(--accent)' }}>—</span>
+                        {f}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                <span className="spec">{s.tag}</span>
+              </article>
+            </Reveal>
+          ))}
+        </div>
+
+        {limit && (
+          <Reveal delay={0.1}>
+            <div className="mt-12">
+              <Link to="/services" className="link-underline">
+                All {services.length} services →
+              </Link>
+            </div>
           </Reveal>
-        ))}
+        )}
       </div>
-
-      {limit && (
-        <Reveal delay={0.1}>
-          <div className="mt-12">
-            <Link to="/services" className="link-underline">
-              All {services.length} services →
-            </Link>
-          </div>
-        </Reveal>
-      )}
-    </Section>
+    </section>
   )
 }

@@ -23,7 +23,17 @@ function ScrollToTop() {
   return null
 }
 
+/**
+ * The redesign's styles are scoped under `.site` (see src/site.css). The
+ * sample maker's own content is left out of that scope on purpose so it keeps
+ * its original look; it still gets the new header and footer.
+ */
+const UNSCOPED = new Set(['/sample-maker'])
+
 export default function App() {
+  const { pathname } = useLocation()
+  const scoped = !UNSCOPED.has(pathname.replace(/(.)\/$/, '$1'))
+
   return (
     <div className="min-h-screen flex flex-col">
       <a href="#main" className="skip-link">Skip to content</a>
@@ -33,7 +43,7 @@ export default function App() {
       {/* Spacer for the fixed header */}
       <div style={{ height: 'var(--header-h)' }} aria-hidden="true" />
 
-      <main id="main" className="flex-1">
+      <main id="main" className={scoped ? 'site flex-1' : 'flex-1'}>
         <Routes>
           <Route path="/"         element={<Home />} />
           <Route path="/about"    element={<AboutPage />} />

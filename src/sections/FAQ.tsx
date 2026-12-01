@@ -1,23 +1,22 @@
 import { useState, useId } from 'react'
-import Section from '../components/Section'
 import Reveal from '../components/Reveal'
-import SectionHead from '../components/SectionHead'
+import Eyebrow from '../components/Eyebrow'
 import { faqs } from '../data/site'
 import { leadTag, type HeadingLevel } from '../components/Heading'
 
-export default function FAQ({ level = 2 }: { level?: HeadingLevel }) {
+export default function FAQ({ level = 2, index }: { level?: HeadingLevel; index?: string }) {
   const H = leadTag(level)
   const [open, setOpen] = useState<number | null>(0)
   const uid = useId()
 
   return (
-    <Section tone="dim">
-      <SectionHead label="FAQ" meta={`${faqs.length} questions`} />
-
-      <div className="grid lg:grid-cols-12 gap-12 lg:gap-20">
+    <section id="faq" style={{ borderTop: level === 1 ? undefined : '1px solid var(--black)' }}>
+      <div className="container" style={{ paddingBlock: 'clamp(4.5rem, 8vw, 6rem)' }}>
+      <div className="grid lg:grid-cols-12 gap-10 lg:gap-16">
         <div className="lg:col-span-4">
           <Reveal>
-            <H className="h-section">
+            <Eyebrow index={index}>FAQ</Eyebrow>
+            <H className={level === 1 ? 'display-page' : 'display-l'}>
               The things people ask first.
             </H>
           </Reveal>
@@ -33,8 +32,8 @@ export default function FAQ({ level = 2 }: { level?: HeadingLevel }) {
               <div
                 key={faq.q}
                 style={{
-                  borderTop: '1px solid var(--rule)',
-                  borderBottom: i === faqs.length - 1 ? '1px solid var(--rule)' : undefined,
+                  borderTop: i === 0 ? '1px solid var(--black)' : '1px solid var(--rule)',
+                  borderBottom: i === faqs.length - 1 ? '1px solid var(--black)' : undefined,
                 }}
               >
                 <h3 style={{ margin: 0 }}>
@@ -44,33 +43,18 @@ export default function FAQ({ level = 2 }: { level?: HeadingLevel }) {
                     aria-expanded={isOpen}
                     aria-controls={panelId}
                     onClick={() => setOpen(isOpen ? null : i)}
-                    style={{
-                      width: '100%',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'space-between',
-                      gap: '2rem',
-                      padding: '1.5rem 0',
-                      background: 'none',
-                      border: 'none',
-                      cursor: 'pointer',
-                      textAlign: 'left',
-                      font: 'inherit',
-                      fontFamily: 'var(--mono)',
-                      fontSize: '0.9375rem',
-                      fontWeight: 400,
-                      letterSpacing: '-0.02em',
-                      color: 'var(--black)',
-                    }}
+                    className="faq-q"
                   >
                     {faq.q}
                     <span
                       aria-hidden="true"
                       style={{
                         flexShrink: 0,
-                        fontSize: '1.125rem',
+                        fontFamily: 'var(--mono)',
+                        fontSize: '1.375rem',
+                        fontWeight: 400,
                         lineHeight: 1,
-                        color: 'var(--ink-45)',
+                        color: 'var(--black)',
                         transition: 'transform 0.25s ease',
                         transform: isOpen ? 'rotate(45deg)' : 'none',
                       }}
@@ -95,7 +79,7 @@ export default function FAQ({ level = 2 }: { level?: HeadingLevel }) {
                   <div style={{ overflow: 'hidden' }}>
                     <p
                       className="prose-body"
-                      style={{ fontSize: '0.9375rem', paddingBottom: '1.75rem', maxWidth: '64ch' }}
+                      style={{ fontSize: '1.0625rem', paddingBottom: '1.5rem', maxWidth: '62ch' }}
                       // keep it out of the a11y tree and tab order while collapsed
                       {...(!isOpen ? { 'aria-hidden': true } : {})}
                     >
@@ -108,6 +92,7 @@ export default function FAQ({ level = 2 }: { level?: HeadingLevel }) {
           })}
         </div>
       </div>
-    </Section>
+      </div>
+    </section>
   )
 }

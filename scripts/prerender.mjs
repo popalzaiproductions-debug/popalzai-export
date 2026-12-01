@@ -29,7 +29,14 @@ if (!existsSync(ssrEntry)) {
   process.exit(1)
 }
 
-const { render, routeMeta, titleFor, ORIGIN } = await import(pathToFileURL(ssrEntry).href)
+const { render, routeMeta, titleFor, ORIGIN, schemaFor } = await import(pathToFileURL(ssrEntry).href)
+
+/** JSON-LD blocks for a route, ready to drop into <head>. `<` is escaped so
+ *  no string in the data can close the script tag early. */
+const jsonLd = path =>
+  schemaFor(path)
+    .map(obj => `  <script type="application/ld+json">${JSON.stringify(obj).replace(/</g, '\\u003c')}</script>\n`)
+    .join('')
 
 const template = readFileSync(join(dist, 'index.html'), 'utf8')
 
@@ -84,6 +91,7 @@ for (const [path, entry] of Object.entries(routeMeta)) {
   }
 
   html = html.replace('<div id="root"></div>', `<div id="root">${body}</div>`)
+  html = html.replace('</head>', `${jsonLd(path)}</head>`)
 
   const out = path === '/' ? join(dist, 'index.html') : join(dist, path, 'index.html')
   mkdirSync(dirname(out), { recursive: true })

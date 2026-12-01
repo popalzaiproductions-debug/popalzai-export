@@ -10,8 +10,11 @@ garment production.
 
 React 19 · TypeScript · Vite 7 · React Router 6 · Tailwind (layout utilities only)
 
-Colour, type and spacing come from CSS custom properties in `src/index.css`, not
-from the Tailwind theme. Tailwind is kept purely for grid/flex/responsive
+Colour, type and spacing come from CSS custom properties, not from the Tailwind
+theme. `src/index.css` holds the original system; `src/site.css` holds the
+December 2026 redesign (pattern paper, Archivo + JetBrains Mono, one tracing
+blue), scoped under `.site`. App.tsx applies `.site` everywhere except the
+content of `/sample-maker`, which keeps its original look on purpose. Tailwind is kept purely for grid/flex/responsive
 utilities, with `preflight` disabled so it doesn't fight the design tokens.
 
 ## Development

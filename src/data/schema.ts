@@ -1,0 +1,105 @@
+/**
+ * Structured data (JSON-LD), per route.
+ *
+ * scripts/prerender.mjs writes these into each page's HTML at build time, so
+ * search engines and AI crawlers read them without running JavaScript. Built
+ * from the same data the pages render, so an answer changed in site.ts
+ * changes in the schema too.
+ */
+import {
+  EMAIL, INSTAGRAM, LOCATION, CITY, PHONE, ONSITE_NAME,
+  faqs, services, onSiteFaqs, onSiteProvided, produceFaqs,
+} from './site'
+import { ORIGIN, SITE } from './meta'
+
+type Json = Record<string, unknown>
+
+const BUSINESS_ID = `${ORIGIN}/#business`
+
+const business: Json = {
+  '@context': 'https://schema.org',
+  '@type': 'LocalBusiness',
+  '@id': BUSINESS_ID,
+  name: SITE,
+  alternateName: 'Popalzai',
+  slogan: 'Cut to the person, not the chart.',
+  description:
+    'Made-to-measure uniform and garment production for hospitality groups, independent brands and private clients. Patterns drafted from 26 individual measurements, no minimum order, free alterations for life, produced in the UAE.',
+  url: `${ORIGIN}/`,
+  email: EMAIL,
+  ...(PHONE ? { telephone: PHONE } : {}),
+  image: `${ORIGIN}/og.jpg`,
+  logo: `${ORIGIN}/logo.png`,
+  address: {
+    '@type': 'PostalAddress',
+    ...(CITY ? { addressLocality: CITY } : {}),
+    addressCountry: 'AE',
+  },
+  areaServed: { '@type': 'Country', name: LOCATION },
+  knowsAbout: [
+    'Made-to-measure uniforms',
+    'Hospitality uniforms',
+    'Workwear',
+    'Pattern drafting',
+    'Small-batch clothing production',
+    'Tailoring',
+  ],
+  sameAs: [INSTAGRAM],
+}
+
+const faqPage = (items: { q: string; a: string }[], path: string): Json => ({
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  url: ORIGIN + path,
+  mainEntity: items.map(({ q, a }) => ({
+    '@type': 'Question',
+    name: q,
+    acceptedAnswer: { '@type': 'Answer', text: a },
+  })),
+})
+
+const provider = { '@id': BUSINESS_ID }
+const area = { '@type': 'Country', name: LOCATION }
+
+const serviceList: Json = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'Popalzai services',
+  itemListElement: services.map((s, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    item: {
+      '@type': 'Service',
+      name: s.title,
+      description: `${s.description} ${s.features.join('. ')}.`,
+      serviceType: s.title,
+      provider,
+      areaServed: area,
+    },
+  })),
+}
+
+const onSiteService: Json = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: ONSITE_NAME,
+  serviceType: 'Resident tailor subscription',
+  description:
+    'A master tailor brought into the UAE, sponsored, equipped and placed full time inside your property on a monthly subscription. Covers: ' +
+    onSiteProvided.map(p => p.term.toLowerCase()).join(', ') +
+    '. The property provides a workspace and accommodation.',
+  provider,
+  areaServed: area,
+}
+
+/** Every JSON-LD block for a route, business first. */
+export function schemaFor(path: string): Json[] {
+  switch (path) {
+    case '/':         return [business, faqPage(faqs, '/')]
+    case '/faq':      return [business, faqPage(faqs, '/faq')]
+    case '/services': return [business, serviceList]
+    case '/on-site':  return [business, onSiteService, faqPage(onSiteFaqs, '/on-site')]
+    case '/produce':  return [business, faqPage(produceFaqs, '/produce')]
+    default:          return [business]
+  }
+}

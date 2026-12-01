@@ -3,6 +3,7 @@ import Section from '../components/Section'
 import NumberedList from '../components/NumberedList'
 import Reveal from '../components/Reveal'
 import SectionHead from '../components/SectionHead'
+import Eyebrow from '../components/Eyebrow'
 import { leadTag, type HeadingLevel } from '../components/Heading'
 import {
   ONSITE_NAME,
@@ -57,59 +58,59 @@ function TermList({ rows, dark = false }: { rows: Row[]; dark?: boolean }) {
   )
 }
 
-type Props = { level?: HeadingLevel; preview?: boolean }
+type Props = { level?: HeadingLevel; preview?: boolean; index?: string }
 
-export default function OnSite({ level = 2, preview = false }: Props) {
+export default function OnSite({ level = 2, preview = false, index }: Props) {
   const H = leadTag(level)
 
-  /* Homepage teaser — the headline, the split, and a link through. */
+  /* Homepage teaser — the headline, what the subscription covers, and a link through. */
   if (preview) {
     return (
-      <Section tone="black">
-        <SectionHead label={ONSITE_NAME} meta="Subscription" />
+      <section className="on-black" style={{ background: 'var(--black)', color: 'var(--paper)' }}>
+        <div className="container" style={{ paddingBlock: 'clamp(4.5rem, 8vw, 6rem)' }}>
+          <div className="flex flex-wrap" style={{ gap: '3rem 4.5rem' }}>
+            <div style={{ flex: '1 1 480px', minWidth: 0 }}>
+              <Reveal>
+                <Eyebrow index={index}>{ONSITE_NAME} · monthly subscription</Eyebrow>
+                <H className="display" style={{ fontSize: 'clamp(3rem, 6vw, 5.25rem)', lineHeight: 0.9, fontStretch: '66%' }}>
+                  Or put the tailor inside the building.
+                </H>
+                <p className="prose-body" style={{ fontSize: '1.125rem', maxWidth: '46ch', marginTop: '1.75rem', marginBottom: '2rem' }}>
+                  We bring master tailors into the UAE, sponsor them, equip them, and place them full
+                  time inside your property. Uniforms made on site. Alterations done the same day.
+                </p>
+                <Link to="/on-site" className="btn btn-invert">
+                  How {ONSITE_NAME} works
+                  <span className="arrow" aria-hidden="true">→</span>
+                </Link>
+              </Reveal>
+            </div>
 
-        <div className="grid lg:grid-cols-12 gap-10 lg:gap-16 items-start">
-          <div className="lg:col-span-7">
-            <Reveal>
-              <H style={{ fontSize: 'clamp(1.75rem, 3.6vw, 3rem)', marginBottom: '1.75rem' }}>
-                Or put the tailor inside the building.
-              </H>
-              <p className="prose-body" style={{ marginBottom: '2.5rem' }}>
-                We bring master tailors into the UAE, sponsor them, equip them, and place them full
-                time inside your property. Uniforms made on site. Alterations done the same day.
-                You provide a room and accommodation — everything else is ours.
-              </p>
-              <Link to="/on-site" className="btn btn-invert">
-                How {ONSITE_NAME} works
-                <span className="arrow" aria-hidden="true">→</span>
-              </Link>
-            </Reveal>
-          </div>
-
-          <div className="lg:col-span-5">
-            <Reveal delay={0.1}>
-              <p className="label" style={{ marginBottom: '1rem' }}>Included every month</p>
-              <ul style={{ listStyle: 'none' }}>
-                {onSiteProvided.map((row, i) => (
-                  <li
-                    key={row.term}
-                    className="mono"
-                    style={{
-                      fontSize: '0.875rem',
-                      color: 'var(--paper-70)',
-                      borderTop: '1px solid var(--rule-dark)',
-                      borderBottom: i === onSiteProvided.length - 1 ? '1px solid var(--rule-dark)' : undefined,
-                      paddingBlock: '0.875rem',
-                    }}
-                  >
-                    {row.term}
-                  </li>
-                ))}
-              </ul>
-            </Reveal>
+            <div style={{ flex: '1 1 380px', minWidth: 0 }}>
+              <Reveal delay={0.1}>
+                <p className="spec" style={{ marginBottom: '0.5rem' }}>The subscription covers</p>
+                <ul style={{ listStyle: 'none' }}>
+                  {onSiteProvided.map(row => (
+                    <li
+                      key={row.term}
+                      className="flex justify-between items-baseline"
+                      style={{ gap: '1rem', paddingBlock: '1rem', borderBottom: '1px solid var(--rule-dark)', fontSize: '1.25rem' }}
+                    >
+                      <span>{row.term}</span>
+                      <span className="spec" style={{ fontSize: '0.8125rem', textTransform: 'none', letterSpacing: '0.02em' }}>
+                        {row.short}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+                <p style={{ marginTop: '1.25rem', fontSize: '0.9375rem', color: 'var(--paper-70)' }}>
+                  You provide a room to work in and accommodation. Everything else is ours.
+                </p>
+              </Reveal>
+            </div>
           </div>
         </div>
-      </Section>
+      </section>
     )
   }
 

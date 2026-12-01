@@ -19,6 +19,19 @@ export const INSTAGRAM = 'https://www.instagram.com/popalzaiproduction/'
 export const INSTAGRAM_HANDLE = '@popalzaiproduction'
 export const LOCATION = 'United Arab Emirates'
 
+/**
+ * City / area and phone, shown in the footer and the business schema.
+ * Both stay hidden while empty — fill them in and they appear sitewide.
+ * PHONE in international format, e.g. '+971 50 123 4567'.
+ */
+export const CITY: string = ''
+export const PHONE: string = ''
+/** wa.me link built from PHONE, or '' while PHONE is empty. */
+export const WHATSAPP = PHONE ? `https://wa.me/${PHONE.replace(/[^0-9]/g, '')}` : ''
+
+/** The proof line used on the homepage. */
+export const CLIENT_LINE = { lead: '50+ companies dressed.', close: 'Most come back.' }
+
 /** Formspree endpoint — submissions land at formspree.io/forms/xvzvwgla/submissions */
 export const FORM_ENDPOINT = 'https://formspree.io/f/xvzvwgla'
 
@@ -30,15 +43,16 @@ export const FORM_ENDPOINT = 'https://formspree.io/f/xvzvwgla'
 export const ENTRY_ENDPOINT =
   'https://script.google.com/macros/s/AKfycbzd1cHbA5IfUiIjAdaE8H4pCCPPQ09Ylgy_Q5rIY_Ldh30K1FObHSmY5lM8quwquCcQEQ/exec'
 
+/** `header: false` keeps a link in the footer and mobile menu only. */
 export const nav = [
-  { to: '/about',    label: 'About' },
-  { to: '/services', label: 'Services' },
-  { to: '/on-site',  label: 'On-Site' },
-  { to: '/sample-maker', label: 'Sample Maker' },
-  { to: '/work',     label: 'Work' },
-  { to: '/process',  label: 'Process' },
-  { to: '/produce',  label: 'Produce' },
-  { to: '/faq',      label: 'FAQ' },
+  { to: '/about',    label: 'About', header: false },
+  { to: '/services', label: 'Services', header: true },
+  { to: '/on-site',  label: 'On-Site', header: true },
+  { to: '/sample-maker', label: 'Sample Maker', header: true },
+  { to: '/work',     label: 'Work', header: true },
+  { to: '/process',  label: 'Process', header: true },
+  { to: '/produce',  label: 'Start a label', header: true },
+  { to: '/faq',      label: 'FAQ', header: true },
 ] as const
 
 /* ------------------------------------------------------------------ *
@@ -56,22 +70,27 @@ export const ONSITE_NAME = 'Popalzai On-Site'
 export const onSiteProvided = [
   {
     term: 'The tailor',
+    short: 'Full time',
     value: 'An experienced master tailor, recruited and brought into the country for the placement.',
   },
   {
     term: 'Visa & sponsorship',
+    short: 'Handled',
     value: 'Entry, residency and sponsorship handled end to end. You do not process paperwork.',
   },
   {
     term: 'Machinery',
+    short: 'Supplied',
     value: 'Industrial machine and the equipment needed to produce and alter on site.',
   },
   {
     term: 'Materials',
+    short: 'Supplied',
     value: 'Cloth, trims and consumables for uniform production, up to an agreed monthly allowance.',
   },
   {
     term: 'Ongoing support',
+    short: 'Included',
     value: 'We remain the tailor’s employer of record and manage cover, replacement and escalation.',
   },
 ]
@@ -162,51 +181,72 @@ export const onSiteFaqs = [
 ]
 
 /**
- * The client index is a plain, unnumbered list — every entry renders
- * identically. Numbering it read as a ranking, which it is not.
- * The site carries no photography at all; it is typographic throughout.
+ * Clients.
+ *
+ * `featured` clients get a card on the homepage and the Work page, in the
+ * order they appear here; the rest form the plain index underneath. The index
+ * is unnumbered on purpose — a numbered list reads as a ranking.
+ *
+ * `work` is one line on what was made. Leave it out rather than guess.
+ * `photo` is a path under public/ (e.g. '/work/radisson.jpg'). Until a client
+ * has one, their card shows a pattern-file drawing instead.
  */
 export type Client = {
   name: string
+  /** Short form for the homepage name strip, when the full name is long. */
+  short?: string
   sector: string
+  featured?: boolean
+  isNew?: boolean
+  work?: string
+  photo?: string
+  photoAlt?: string
 }
 
 export const clients: Client[] = [
-  { name: 'Bad Berry Club',     sector: 'Apparel' },
-  { name: 'No Cap Barbershop',  sector: 'Grooming & Retail' },
+  {
+    name: 'VICC — Venco Imtiaz Contracting',
+    short: 'VICC',
+    sector: 'Construction & Camp Services',
+    featured: true,
+    isNew: true,
+    work: 'Camp boss and assistant camp boss uniforms, sized from the crew’s own measurements.',
+  },
+  { name: 'Radisson Hotel',     short: 'Radisson', sector: 'Hospitality', featured: true },
+  { name: 'The Karak',          sector: 'Events Company', featured: true },
+  {
+    name: 'Internaut',
+    sector: 'Creative Agency',
+    featured: true,
+    work: 'Custom tank tops for the team, 50 pieces.',
+  },
   { name: '8 Studios Barbershop', sector: 'Barbershop & Creative Hub' },
+  { name: 'No Cap Barbershop',  sector: 'Grooming & Retail' },
   { name: 'Lostboys Studios',   sector: 'Creative Production' },
   { name: 'WIP Workinprogress', sector: 'Streetwear & Apparel' },
-  { name: 'The Karak',          sector: 'Events Company' },
-  { name: 'Losing Dog Company', sector: 'Apparel & Design' },
-  { name: 'Radisson Hotel',     sector: 'Hospitality' },
-  { name: 'Internaut',          sector: 'Creative Agency' },
+  { name: 'Bad Berry Club',     sector: 'Apparel' },
   { name: 'Naqs e Akhlaq',      sector: 'Apparel' },
+  { name: 'Losing Dog Company', sector: 'Apparel & Design' },
 ]
 
-export const stats = [
-  { value: '26', label: 'Measurements per person' },
-  { value: '0',  label: 'Standard sizes used' },
-  { value: '7',  label: 'Emirates served' },
-  { value: '∞',  label: 'Pattern archive' },
-]
-
-/** Terms panel on the homepage. Each line restates a commitment made elsewhere on the site. */
-export const specs = [
-  { term: 'Minimum order',   value: 'None' },
-  { term: 'Measurements',    value: '26 per person' },
-  { term: 'Grading',         value: 'Never — every pattern individual' },
-  { term: 'Pattern storage', value: 'Archived indefinitely' },
-  { term: 'Alterations',     value: 'Free, for the life of the garment' },
-  { term: 'Production',      value: 'In-house, UAE' },
-  { term: 'Lead time',       value: '2–3 weeks from measurement' },
-  { term: 'Coverage',        value: 'All seven emirates' },
+/**
+ * The at-a-glance strip under the hero. Each line restates a commitment made
+ * elsewhere on the site — keep them in step with the FAQ and the process.
+ */
+export const glance = [
+  { value: 'None',    label: 'Minimum order' },
+  { value: '26',      label: 'Measurements per person' },
+  { value: '2–3 wks', label: 'Most orders · up to 6 for large programmes' },
+  { value: 'Free',    label: 'Alterations for life' },
+  { value: '7 / 7',   label: 'Emirates covered' },
 ]
 
 export type Service = {
   num: string
   title: string
   description: string
+  /** One-line spec shown under the card on the homepage. */
+  tag: string
   features: string[]
 }
 
@@ -214,18 +254,20 @@ export const services: Service[] = [
   {
     num: '01',
     title: 'Made-to-Measure Programs',
+    tag: '2–3 weeks · up to 6 for large programmes',
     description:
       'Complete garment programmes for new openings, brand launches, or private wardrobe builds. Individual measurement sessions, sample approvals, and full production with individual labelling.',
     features: [
       'Individual 26-point measurement',
       'Pattern drafting & indefinite storage',
-      '2–6 week production',
+      '2–3 weeks; up to 6 for large programmes',
       'No minimum order',
     ],
   },
   {
     num: '02',
     title: 'Private Client Tailoring',
+    tag: 'By appointment',
     description:
       'Individual commissions for clients who require precise fit and personal oversight. From a single garment to seasonal wardrobe development.',
     features: [
@@ -238,6 +280,7 @@ export const services: Service[] = [
   {
     num: '03',
     title: 'Brand Production',
+    tag: 'Sample to production',
     description:
       'Small-batch production for independent labels and emerging brands. Pattern development, sampling, and controlled runs with consistent quality.',
     features: [
@@ -250,6 +293,7 @@ export const services: Service[] = [
   {
     num: '04',
     title: 'New Hire & Team Onboarding',
+    tag: 'Additions in 2 weeks',
     description:
       'We hold your pattern library for ongoing staffing needs. Two-week turnaround for additions, consistent with your existing programme.',
     features: [
@@ -262,6 +306,7 @@ export const services: Service[] = [
   {
     num: '05',
     title: 'Alterations & Maintenance',
+    tag: 'Free for life',
     description:
       'Lifetime alterations on every garment we produce. Pattern adjustments stored indefinitely — weight changes, comfort refinements, wear-test feedback.',
     features: [
@@ -274,6 +319,7 @@ export const services: Service[] = [
   {
     num: '06',
     title: 'Material Sourcing & Development',
+    tag: 'Pre-washed · shrink-tested',
     description:
       'In-house fabric library spanning technical hospitality cloths to premium shirtings. Industrial-tested and climate-appropriate for UAE conditions.',
     features: [
@@ -290,12 +336,17 @@ export type Step = {
   title: string
   description: string
   note: string
+  /** Homepage versions: one sentence and one spec. */
+  short: string
+  tag: string
 }
 
 export const process: Step[] = [
   {
     num: '01',
     title: 'Consultation',
+    short: 'Your environment, brand, timeline and design.',
+    tag: '1–2 hours · free',
     description:
       'We meet to understand your environment, your brand, or your personal requirements. A kitchen demands different durability than a concierge desk; a private client demands different discretion than a group rollout. We discuss timeline, proportion, and design direction.',
     note: '1–2 hours · No charge',
@@ -303,6 +354,8 @@ export const process: Step[] = [
   {
     num: '02',
     title: 'Measurement',
+    short: 'Portable kit, at your site or in our studio.',
+    tag: '26 points per person',
     description:
       'Individual sessions using portable fitting equipment. We record 26 measurements per person, scheduled around your service hours. Available across all seven emirates.',
     note: 'On-site or in-studio',
@@ -310,6 +363,8 @@ export const process: Step[] = [
   {
     num: '03',
     title: 'Pattern & Sampling',
+    short: 'Hand-drafted patterns. Approval samples for orders over 15 garments.',
+    tag: '3–6 days',
     description:
       'Patterns drafted by hand in our UAE studio. For orders over 15 garments or multi-piece private commissions, we produce approval samples before full production. All patterns are digitised and archived indefinitely.',
     note: '3–6 days · Patterns archived indefinitely',
@@ -317,6 +372,8 @@ export const process: Step[] = [
   {
     num: '04',
     title: 'Production & Quality Control',
+    short: 'Single-layer cutting and three-stage quality control.',
+    tag: '2–3 weeks',
     description:
       'Single-layer cutting for grain alignment. Three-stage QC: after cutting, after construction, after pressing. Weekly progress updates throughout.',
     note: '2–3 weeks · In-house production',
@@ -324,6 +381,8 @@ export const process: Step[] = [
   {
     num: '05',
     title: 'Delivery & Fitting',
+    short: 'Individually packaged, with an optional on-site fitting.',
+    tag: 'All seven emirates',
     description:
       'Individually packaged with labelling and care instructions. Optional on-site fitting session for final adjustments. Delivery across all seven emirates.',
     note: 'All emirates · Optional on-site fitting',
@@ -337,7 +396,7 @@ export const faqs = [
   },
   {
     q: 'How long does the process take?',
-    a: 'Measurement sessions can usually be scheduled within a week. Production takes 2–3 weeks from measurement completion. Rush orders for single replacements can be accommodated in about a week.',
+    a: 'Measurement sessions can usually be scheduled within a week. Production takes 2–3 weeks from measurement for most orders, and up to 6 weeks for large programmes. Rush orders for single replacements can be accommodated in about a week.',
   },
   {
     q: 'Do you serve all of the UAE?',

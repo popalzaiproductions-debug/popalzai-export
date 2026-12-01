@@ -6,6 +6,7 @@ import App from './App'
 // Re-exported so the prerender script gets the route table from the same
 // bundle it gets the renderer from, rather than a second one.
 export { routeMeta, titleFor, ORIGIN } from './data/meta'
+export { schemaFor } from './data/schema'
 
 /**
  * Build-time render, used only by scripts/prerender.mjs.

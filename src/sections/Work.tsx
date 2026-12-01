@@ -1,79 +1,108 @@
 import { Link } from 'react-router-dom'
-import Section from '../components/Section'
 import Reveal from '../components/Reveal'
-import SectionHead from '../components/SectionHead'
-import { clients } from '../data/site'
+import Eyebrow from '../components/Eyebrow'
+import { PatternBlock, pieceOrder, pieceLabel } from '../components/PatternDraft'
+import { clients, type Client } from '../data/site'
 import { leadTag, type HeadingLevel } from '../components/Heading'
 
-type Props = { preview?: boolean; level?: HeadingLevel }
+type Props = { preview?: boolean; level?: HeadingLevel; index?: string }
 
-export default function Work({ preview = false, level = 2 }: Props) {
+/**
+ * A featured client. With a photo it shows the photo; without one it shows
+ * the client's pattern file — honest about what we have, and on brand.
+ */
+function ClientCard({ c, n }: { c: Client; n: number }) {
+  const piece = pieceOrder[(n - 1) % pieceOrder.length]
+  return (
+    <article className="flex flex-col" style={{ gap: '0.875rem', height: '100%' }}>
+      {c.photo ? (
+        <img
+          src={c.photo}
+          alt={c.photoAlt ?? `${c.name} — garments by Popalzai`}
+          loading="lazy"
+          style={{ width: '100%', aspectRatio: '4 / 5', objectFit: 'cover', display: 'block', border: '1px solid var(--black)' }}
+        />
+      ) : (
+        <div className="frame grid-paper flex flex-col" style={{ aspectRatio: '4 / 5' }} aria-hidden="true">
+          <div className="frame-bar" style={{ background: 'transparent' }}>
+            <span>File {String(n).padStart(2, '0')} · {pieceLabel(piece)}</span>
+            <span style={{ color: 'var(--accent)' }}>Archived</span>
+          </div>
+          <div className="flex items-center justify-center" style={{ flex: '1 1 auto', paddingBottom: '1rem' }}>
+            <PatternBlock piece={piece} />
+          </div>
+        </div>
+      )}
+
+      <div className="flex justify-between" style={{ gap: '0.75rem' }}>
+        <span className="spec">{c.sector}</span>
+        {c.isNew && <span className="spec" style={{ color: 'var(--accent)' }}>New</span>}
+      </div>
+      <h3 style={{ fontSize: '1.5rem' }}>{c.name}</h3>
+      {c.work && (
+        <p className="prose-body" style={{ fontSize: '0.9375rem' }}>{c.work}</p>
+      )}
+    </article>
+  )
+}
+
+export default function Work({ preview = false, level = 2, index }: Props) {
   const H = leadTag(level)
+  const featured = clients.filter(c => c.featured)
+  const rest = clients.filter(c => !c.featured)
 
   return (
-    <Section>
-      <SectionHead label="Work" meta="Selected 2025 — 2026" />
-
-      <div className="grid lg:grid-cols-12 gap-8 mb-16">
-        <div className="lg:col-span-7">
+    <section id="work">
+      <div className="container" style={{ paddingBlock: 'clamp(4.5rem, 8vw, 6rem)' }}>
+        <div className="flex flex-wrap justify-between items-end" style={{ gap: '1rem 2.5rem' }}>
           <Reveal>
-            <H style={{ fontSize: 'clamp(1.75rem, 3.4vw, 2.75rem)' }}>
-              Garments in service, not on a hanger.
-            </H>
+            <Eyebrow index={index}>Work · 2025–2026</Eyebrow>
+            <H className={level === 1 ? 'display-page' : 'display-l'}>Garments in service, not on a hanger.</H>
           </Reveal>
-        </div>
-        <div className="lg:col-span-4 lg:col-start-9 flex items-end">
-          <Reveal delay={0.08}>
-            <p className="prose-body" style={{ fontSize: '0.9375rem' }}>
-              Current production for barbershops, concept stores, events companies, and independent
-              labels across the Emirates.
-            </p>
-          </Reveal>
-        </div>
-      </div>
-
-      {/* Client index — unnumbered on purpose: a numbered list reads as a ranking */}
-      <ul style={{ listStyle: 'none' }}>
-        {clients.map((c, i) => (
-          <Reveal key={c.name} as="li" delay={0.03}>
-            <div
-              className="grid grid-cols-12 gap-x-4 gap-y-1 items-baseline"
-              style={{
-                borderTop: '1px solid var(--rule)',
-                paddingBlock: '1.75rem',
-                borderBottom: i === clients.length - 1 ? '1px solid var(--rule)' : undefined,
-              }}
-            >
-              <p
-                className="col-span-12 sm:col-span-6"
-                style={{
-                  fontFamily: 'var(--mono)',
-                  fontSize: 'clamp(1rem, 2vw, 1.375rem)',
-                  letterSpacing: '-0.03em',
-                }}
-              >
-                {c.name}
-              </p>
-              <p className="label col-span-12 sm:col-span-6 sm:text-right">
-                {c.sector} · UAE
-              </p>
-            </div>
-          </Reveal>
-        ))}
-      </ul>
-
-      <Reveal delay={0.1}>
-        <div className="mt-14 flex flex-wrap items-center gap-x-8 gap-y-4">
           {preview ? (
-            <Link to="/work" className="link-underline">Full client index →</Link>
+            <Link to="/work" className="link-underline" style={{ paddingBlock: '0.75rem' }}>All work →</Link>
           ) : (
-            <Link to="/inquiry" className="btn">
-              Start a project
-              <span className="arrow" aria-hidden="true">→</span>
-            </Link>
+            <p className="prose-body" style={{ fontSize: '1rem', maxWidth: '40ch' }}>
+              Current production for hotels, construction crews, barbershops, events companies and
+              independent labels across the Emirates.
+            </p>
           )}
         </div>
-      </Reveal>
-    </Section>
+
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4" style={{ gap: '1.5rem', marginTop: '3rem' }}>
+          {featured.map((c, i) => (
+            <Reveal key={c.name} delay={i * 0.06}>
+              <ClientCard c={c} n={i + 1} />
+            </Reveal>
+          ))}
+        </div>
+
+        {/* Client index — unnumbered on purpose: a numbered list reads as a ranking */}
+        <ul style={{ listStyle: 'none', marginTop: '3.5rem', borderTop: '1px solid var(--black)' }}>
+          {rest.map(c => (
+            <Reveal key={c.name} as="li" delay={0.03}>
+              <div
+                className="flex flex-wrap justify-between items-baseline"
+                style={{ gap: '0.25rem 1.5rem', paddingBlock: '1.125rem', borderBottom: '1px solid var(--rule)' }}
+              >
+                <p style={{ fontSize: 'clamp(1.125rem, 1.6vw, 1.25rem)', fontWeight: 600, letterSpacing: '-0.01em' }}>{c.name}</p>
+                <p className="spec">{c.sector} · UAE</p>
+              </div>
+            </Reveal>
+          ))}
+        </ul>
+
+        {!preview && (
+          <Reveal delay={0.1}>
+            <div className="mt-14">
+              <Link to="/inquiry" className="btn">
+                Start a project
+                <span className="arrow" aria-hidden="true">→</span>
+              </Link>
+            </div>
+          </Reveal>
+        )}
+      </div>
+    </section>
   )
 }

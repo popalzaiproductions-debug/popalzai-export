@@ -22,24 +22,12 @@ export default function Header() {
     }
   }, [open])
 
-  const linkStyle = ({ isActive }: { isActive: boolean }) => ({
-    fontFamily: 'var(--mono)',
-    fontSize: '0.6875rem',
-    letterSpacing: '0.16em',
-    textTransform: 'uppercase' as const,
-    textDecoration: 'none',
-    color: isActive ? 'var(--black)' : 'var(--ink-45)',
-    paddingBottom: '0.25rem',
-    borderBottom: `1px solid ${isActive ? 'var(--black)' : 'transparent'}`,
-    transition: 'color 0.18s ease, border-color 0.18s ease',
-  })
-
   return (
-    <div className="fixed top-0 w-full z-50" style={{ height: 'var(--header-h)' }}>
+    <div className="site fixed top-0 w-full z-50" style={{ height: 'var(--header-h)' }}>
       <header
         style={{
           background: 'var(--paper)',
-          borderBottom: '1px solid var(--rule)',
+          borderBottom: '1px solid var(--black)',
           height: 'var(--nav-h)',
         }}
       >
@@ -54,24 +42,22 @@ export default function Header() {
             />
           </Link>
 
-          <nav className="hidden lg:flex items-center gap-9" aria-label="Primary">
-            {nav.map(({ to, label }) => (
-              <NavLink key={to} to={to} style={linkStyle}>{label}</NavLink>
+          <nav className="hidden xl:flex items-center gap-7" aria-label="Primary">
+            {nav.filter(n => n.header).map(({ to, label }) => (
+              <NavLink key={to} to={to} className={({ isActive }) => 'nav-link' + (isActive ? ' active' : '')}>
+                {label}
+              </NavLink>
             ))}
           </nav>
 
           <div className="flex items-center gap-4">
-            <Link
-              to="/inquiry"
-              className="btn hidden lg:inline-flex"
-              style={{ padding: '0.6875rem 1.375rem', fontSize: '0.625rem' }}
-            >
+            <Link to="/inquiry" className="btn btn-sm hidden sm:inline-flex">
               Start a project
             </Link>
 
             <button
               type="button"
-              className="lg:hidden flex flex-col justify-center gap-[5px] p-2 -mr-2"
+              className="xl:hidden flex flex-col justify-center gap-[5px] p-3 -mr-3"
               onClick={() => setOpen(o => !o)}
               aria-expanded={open}
               aria-controls="mobile-menu"
@@ -93,7 +79,7 @@ export default function Header() {
       {/* Mobile drawer */}
       <div
         id="mobile-menu"
-        className="lg:hidden"
+        className="xl:hidden"
         style={{
           position: 'fixed',
           inset: 'var(--header-h) 0 0 0',
@@ -117,11 +103,11 @@ export default function Header() {
               to={to}
               className="display"
               style={({ isActive }) => ({
-                fontSize: '1.75rem',
+                fontSize: '2.25rem',
                 textDecoration: 'none',
-                color: isActive ? 'var(--black)' : 'var(--ink-45)',
+                color: isActive ? 'var(--accent)' : 'var(--black)',
                 borderTop: '1px solid var(--rule)',
-                padding: '1.125rem 0',
+                padding: '1rem 0',
               })}
             >
               {label}
