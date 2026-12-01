@@ -188,11 +188,12 @@ export default function Produce({ level = 2 }: { level?: HeadingLevel }) {
 
           <dl className="lg:col-span-8" style={{ margin: 0 }}>
             {produceFaqs.map((faq, i) => (
-              <Reveal key={faq.q} delay={0.04}>
-                <div
-                  className={'rule-top' + (i === produceFaqs.length - 1 ? ' rule-bottom' : '')}
-                  style={{ paddingBlock: '1.75rem' }}
-                >
+              <Reveal
+                key={faq.q}
+                delay={0.04}
+                className={'rule-top' + (i === produceFaqs.length - 1 ? ' rule-bottom' : '')}
+                style={{ paddingBlock: '1.75rem' }}
+              >
                   <dt
                     className="mono"
                     style={{ fontSize: '0.9375rem', letterSpacing: '-0.02em', marginBottom: '0.75rem' }}
@@ -202,7 +203,6 @@ export default function Produce({ level = 2 }: { level?: HeadingLevel }) {
                   <dd className="prose-body" style={{ margin: 0, fontSize: '0.9375rem', maxWidth: '64ch' }}>
                     {faq.a}
                   </dd>
-                </div>
               </Reveal>
             ))}
           </dl>

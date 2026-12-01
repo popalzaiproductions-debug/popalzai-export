@@ -32,12 +32,12 @@ export default function Header() {
         }}
       >
         <div className="container flex items-center justify-between h-full gap-6">
-          <Link to="/" aria-label="Popalzai Clothing Production — home" className="shrink-0 flex items-center">
+          <Link to="/" aria-label="Popalzai Clothing Production — home" className="shrink-0 flex items-center" style={{ minHeight: 44 }}>
             <img
-              src="/logo.png"
+              src="/logo-nav.png"
               alt="Popalzai"
-              width={1200}
-              height={430}
+              width={201}
+              height={72}
               style={{ height: '26px', width: 'auto', display: 'block' }}
             />
           </Link>
@@ -57,7 +57,8 @@ export default function Header() {
 
             <button
               type="button"
-              className="xl:hidden flex flex-col justify-center gap-[5px] p-3 -mr-3"
+              className="xl:hidden flex flex-col items-center justify-center gap-[5px] -mr-3"
+              style={{ minWidth: 44, minHeight: 44 }}
               onClick={() => setOpen(o => !o)}
               aria-expanded={open}
               aria-controls="mobile-menu"

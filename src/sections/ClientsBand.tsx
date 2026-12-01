@@ -21,11 +21,11 @@ export default function ClientsBand() {
 
         <Reveal delay={0.06}>
           <ul
-            className="flex flex-wrap"
+            className="client-strip flex flex-wrap"
             style={{
               listStyle: 'none',
-              marginTop: '2rem',
-              gap: '0.875rem 2.5rem',
+              marginTop: '1.5rem',
+              gap: '0 2.5rem',
               fontFamily: 'var(--sans)',
               fontStretch: '85%',
               fontWeight: 600,

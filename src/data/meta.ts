@@ -42,14 +42,14 @@ export const routeMeta: Record<string, RouteMeta> = {
       'Popalzai is a UAE production house drafting individual patterns for hospitality groups, independent brands, and private clients — no grading, no outsourcing.',
   },
   '/services': {
-    title: 'Services',
+    title: 'Uniform & Garment Production Services in the UAE',
     description:
-      'Made-to-measure programmes, private client tailoring, brand production, new hire onboarding, lifetime alterations, and material sourcing — UAE-based, no minimum order.',
+      'Made-to-measure uniform programmes, private tailoring, brand production, new hire onboarding and lifetime alterations. UAE-based, no minimum order.',
   },
   '/on-site': {
     title: 'Popalzai On-Site',
     description:
-      'Rent a master tailor by the month. We bring the tailor into the UAE, handle the visa, supply the machine and materials, and place them full time inside your hotel for uniform production and same-day alterations.',
+      'A master tailor on your property, by the month. We bring them to the UAE, handle the visa, supply machine and materials — uniforms and same-day alterations.',
   },
   '/sample-maker': {
     title: 'Sample maker',
@@ -57,21 +57,21 @@ export const routeMeta: Record<string, RouteMeta> = {
       'Pick a garment, upload your artwork, size and place it, and send us the specification. Print or stitched name — t-shirts, tanks, long sleeves, polos, shirts, hoodies and caps, front and back.',
   },
   '/work': {
-    title: 'Work',
+    title: 'Clients & Work',
     description:
       'Recent made-to-measure production across the UAE — Radisson Hotel, VICC (Venco Imtiaz Contracting), The Karak, Internaut, barbershops and independent labels.',
   },
   '/process': {
-    title: 'Process',
+    title: 'How Made-to-Measure Uniforms Are Made',
     description:
-      'Five steps from consultation to delivery: 26-point measurement, hand-drafted patterns, approval sampling, three-stage quality control, and on-site fitting across all seven emirates.',
+      'Consultation to delivery in five steps: 26-point measurement, hand-drafted patterns, sampling, three-stage quality control and on-site fitting in all seven emirates.',
   },
   '/produce': {
     title: produceMeta.title,
     description: produceMeta.description,
   },
   '/faq': {
-    title: 'FAQ',
+    title: 'Custom Uniform FAQ — Minimums, Lead Times, Alterations',
     description:
       'Minimum order, turnaround times, emirate coverage, adding new hires to an existing programme, and what lifetime alterations actually cover.',
   },

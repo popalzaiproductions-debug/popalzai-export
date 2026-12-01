@@ -66,6 +66,16 @@ main.site { background: var(--paper); }
   letter-spacing: -0.01em;
 }
 
+/* Card and step titles keep this look whether they are an h2 (standalone page) or an h3 */
+.site .card-title {
+  font-family: var(--sans);
+  font-weight: 700;
+  font-stretch: 85%;
+  text-transform: none;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
 .site .display {
   font-family: var(--sans);
   font-weight: 800;
@@ -233,3 +243,7 @@ main.site { background: var(--paper); }
   .site .glance > div:first-child { padding-left: 0; border-left: 0; }
   .site .glance > div:last-child { grid-column: auto; }
 }
+
+/* Touch targets: every tappable link in the header, footer and name strip is at least 44px tall */
+.site .footer-link { display: inline-flex; align-items: center; min-height: 44px; }
+.site .client-strip a { display: inline-flex; align-items: center; min-height: 44px; }

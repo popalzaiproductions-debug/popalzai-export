@@ -27,7 +27,7 @@ export default function Footer() {
               <span className="arrow" aria-hidden="true">→</span>
             </Link>
 
-            <address className="flex flex-wrap" style={{ gap: '0.75rem 2.5rem', fontStyle: 'normal' }}>
+            <address className="flex flex-wrap" style={{ gap: '0 2.5rem', fontStyle: 'normal' }}>
               <a href={`mailto:${EMAIL}`} className="footer-link">{EMAIL}</a>
               {PHONE && (
                 <a href={WHATSAPP || `tel:${PHONE.replace(/\s/g, '')}`} className="footer-link">{PHONE}</a>
@@ -46,10 +46,10 @@ export default function Footer() {
         <div className="container flex flex-wrap justify-between" style={{ gap: '2rem', paddingBlock: '3rem 2.5rem' }}>
           <div style={{ flex: '1 1 280px', minWidth: 0 }}>
             <img
-              src="/logo.png"
+              src="/logo-nav.png"
               alt="Popalzai"
-              width={1200}
-              height={430}
+              width={201}
+              height={72}
               style={{ height: '30px', width: 'auto', display: 'block' }}
             />
             <p className="prose-body" style={{ fontSize: '0.9375rem', maxWidth: '36ch', marginTop: '1.125rem' }}>
@@ -61,7 +61,7 @@ export default function Footer() {
           <nav
             aria-label="Footer"
             className="flex flex-wrap content-start"
-            style={{ gap: '0.75rem 2rem', flex: '1 1 360px', maxWidth: '34rem' }}
+            style={{ gap: '0 2rem', flex: '1 1 360px', maxWidth: '34rem' }}
           >
             {nav.map(({ to, label }) => (
               <Link key={to} to={to} className="footer-link">{label}</Link>

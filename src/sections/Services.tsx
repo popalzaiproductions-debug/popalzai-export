@@ -17,6 +17,7 @@ export default function Services({ limit, level = 2, index }: Props) {
   const shown = limit ? services.slice(0, limit) : services
   // The standalone page lists every feature; the homepage keeps to one spec line.
   const detailed = level === 1
+  const CardH = level === 1 ? 'h2' : 'h3'
 
   return (
     <section id="services" style={{ borderTop: level === 1 ? undefined : '1px solid var(--black)' }}>
@@ -54,7 +55,7 @@ export default function Services({ limit, level = 2, index }: Props) {
                 }}
               >
                 <span className="mono" style={{ fontSize: '0.75rem', color: 'var(--accent)' }}>{s.num}</span>
-                <h3 style={{ fontSize: '1.625rem' }}>{s.title}</h3>
+                <CardH className="card-title" style={{ fontSize: '1.625rem' }}>{s.title}</CardH>
                 <p className="prose-body" style={{ fontSize: '1rem', flex: '1 1 auto' }}>{s.description}</p>
                 {detailed && (
                   <ul style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', listStyle: 'none', margin: '0.25rem 0 0.5rem' }}>

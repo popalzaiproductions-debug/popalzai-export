@@ -11,7 +11,8 @@ type Props = { preview?: boolean; level?: HeadingLevel; index?: string }
  * A featured client. With a photo it shows the photo; without one it shows
  * the client's pattern file — honest about what we have, and on brand.
  */
-function ClientCard({ c, n }: { c: Client; n: number }) {
+function ClientCard({ c, n, level }: { c: Client; n: number; level: HeadingLevel }) {
+  const CardH = level === 1 ? 'h2' : 'h3'
   const piece = pieceOrder[(n - 1) % pieceOrder.length]
   return (
     <article className="flex flex-col" style={{ gap: '0.875rem', height: '100%' }}>
@@ -38,7 +39,7 @@ function ClientCard({ c, n }: { c: Client; n: number }) {
         <span className="spec">{c.sector}</span>
         {c.isNew && <span className="spec" style={{ color: 'var(--accent)' }}>New</span>}
       </div>
-      <h3 style={{ fontSize: '1.5rem' }}>{c.name}</h3>
+      <CardH className="card-title" style={{ fontSize: '1.5rem' }}>{c.name}</CardH>
       {c.work && (
         <p className="prose-body" style={{ fontSize: '0.9375rem' }}>{c.work}</p>
       )}
@@ -72,7 +73,7 @@ export default function Work({ preview = false, level = 2, index }: Props) {
         <div className="grid sm:grid-cols-2 lg:grid-cols-4" style={{ gap: '1.5rem', marginTop: '3rem' }}>
           {featured.map((c, i) => (
             <Reveal key={c.name} delay={i * 0.06}>
-              <ClientCard c={c} n={i + 1} />
+              <ClientCard c={c} n={i + 1} level={level} />
             </Reveal>
           ))}
         </div>
