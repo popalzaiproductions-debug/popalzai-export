@@ -247,3 +247,11 @@ main.site { background: var(--paper); }
 /* Touch targets: every tappable link in the header, footer and name strip is at least 44px tall */
 .site .footer-link { display: inline-flex; align-items: center; min-height: 44px; }
 .site .client-strip a { display: inline-flex; align-items: center; min-height: 44px; }
+
+/* Header logo: the full lockup, sized to sit inside the nav row. */
+.site .logo-head { display: block; width: auto; height: 46px; }
+/* Phones: shrink the logo with the screen so "Start a project" stays on one line. */
+@media (max-width: 640px) {
+  .site header .container { gap: 12px; }
+  .site .logo-head { height: clamp(28px, calc((100vw - 276px) / 2.81), 40px); }
+}

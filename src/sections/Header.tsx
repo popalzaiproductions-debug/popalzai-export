@@ -34,11 +34,11 @@ export default function Header() {
         <div className="container flex items-center justify-between h-full gap-6">
           <Link to="/" aria-label="Popalzai Clothing Production — home" className="shrink-0 flex items-center" style={{ minHeight: 44 }}>
             <img
-              src="/logo-nav.png"
-              alt="Popalzai"
-              width={232}
-              height={72}
-              style={{ height: '28px', width: 'auto', display: 'block' }}
+              src="/logo-header.png"
+              alt="Popalzai, a division of Wahat Al Zumord Clothes Trading"
+              width={405}
+              height={144}
+              className="logo-head"
             />
           </Link>
 
