@@ -209,7 +209,6 @@ export const clients: Client[] = [
     name: 'VICC — Venco Imtiaz Contracting',
     short: 'VICC',
     featured: true,
-    isNew: true,
   },
   { name: 'Radisson Hotel', short: 'Radisson', featured: true },
   { name: 'The Karak', featured: true },
