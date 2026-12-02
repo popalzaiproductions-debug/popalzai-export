@@ -29,7 +29,8 @@ const business: Json = {
   email: EMAIL,
   ...(PHONE ? { telephone: PHONE } : {}),
   image: `${ORIGIN}/og.jpg`,
-  logo: `${ORIGIN}/logo.png`,
+  logo: `${ORIGIN}/logo-full.png`,
+  parentOrganization: { '@type': 'Organization', name: 'Wahat Al Zumord Clothes Trading' },
   address: {
     '@type': 'PostalAddress',
     ...(CITY ? { addressLocality: CITY } : {}),

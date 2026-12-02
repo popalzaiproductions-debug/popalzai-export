@@ -46,11 +46,11 @@ export default function Footer() {
         <div className="container flex flex-wrap justify-between" style={{ gap: '2rem', paddingBlock: '3rem 2.5rem' }}>
           <div style={{ flex: '1 1 280px', minWidth: 0 }}>
             <img
-              src="/logo-nav.png"
-              alt="Popalzai"
-              width={201}
-              height={72}
-              style={{ height: '30px', width: 'auto', display: 'block' }}
+              src="/logo-footer.png"
+              alt="Popalzai — a division of Wahat Al Zumord Clothes Trading"
+              width={562}
+              height={200}
+              style={{ height: '120px', width: 'auto', maxWidth: '100%', objectFit: 'contain', objectPosition: 'left', display: 'block' }}
             />
             <p className="prose-body" style={{ fontSize: '0.9375rem', maxWidth: '36ch', marginTop: '1.125rem' }}>
               Uniforms for teams and clothing production for brands. Patterns, samples and

@@ -36,9 +36,9 @@ export default function Header() {
             <img
               src="/logo-nav.png"
               alt="Popalzai"
-              width={201}
+              width={232}
               height={72}
-              style={{ height: '26px', width: 'auto', display: 'block' }}
+              style={{ height: '28px', width: 'auto', display: 'block' }}
             />
           </Link>
 
