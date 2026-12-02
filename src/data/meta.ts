@@ -32,9 +32,9 @@ export type RouteMeta = {
 export const routeMeta: Record<string, RouteMeta> = {
   '/': {
     title: SITE,
-    titleTag: 'Popalzai Clothing Production | Made-to-Measure Uniforms UAE',
+    titleTag: 'Popalzai | Uniforms & Clothing Production in the UAE',
     description:
-      'Made-to-measure uniforms and garments for hospitality groups, independent brands, and private clients. UAE-based production, no standard sizes, no minimums.',
+      'Made-to-measure uniforms for teams and clothing production for brands — patterns, samples and production runs, made in-house in the UAE.',
   },
   '/about': {
     title: 'About',

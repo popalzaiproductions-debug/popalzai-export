@@ -1,12 +1,12 @@
 # Popalzai Clothing Production
 
-> Popalzai Clothing Production (PCP) is a made-to-measure clothing and uniform production company in the United Arab Emirates. Every garment is drafted from the wearer's own measurements — no standard sizes, no minimum order — for hospitality groups, construction and camp operators, independent brands and private clients, from sample development through finished production.
+> Popalzai Clothing Production (PCP) is a clothing and uniform production company in the United Arab Emirates. It makes two things: made-to-measure uniforms for teams — hotels, construction and camp operators, barbershops, event companies — and clothing production for brands, taking independent labels and first-time founders from specification and sample through fitting to production runs. Everything is drafted, sampled and produced in-house in the UAE.
 
-PCP runs two lines of business: made-to-measure garment and uniform production, and Popalzai On-Site — master tailors brought into the UAE, sponsored, equipped and placed full time inside hotels and other properties on a monthly subscription. Anyone can start a project online with the Sample Maker, which turns a garment choice and their artwork into a sample specification.
+For teams, every garment is cut from the wearer's own measurements, with no standard sizes and no minimum order; Popalzai On-Site also places full-time master tailors inside hotels and other properties on a monthly subscription. For brands, PCP works from a tech pack or from a spec made with the free online Sample Maker, which turns a garment choice and the brand's artwork into a sample specification. Brands own their designs.
 
 ## Key facts
 
-- Minimum order: none. A single garment or a full staff rollout.
+- Minimum order for uniforms: none — a single garment or a full staff rollout. Brands can start from a single sample.
 - Measurement: 26 measurements per person, on site or in the studio.
 - Patterns: drafted by hand, never graded from a size chart, archived indefinitely.
 - Lead time: 2–3 weeks from measurement for most orders; up to 6 weeks for large programmes. Single rush replacements in about a week.
@@ -22,7 +22,7 @@ PCP runs two lines of business: made-to-measure garment and uniform production, 
 - [Services](https://www.popalzaiproduction.com/services): Made-to-measure programmes, private client tailoring, brand production, new hire onboarding, alterations and material sourcing
 - [Popalzai On-Site](https://www.popalzaiproduction.com/on-site): Full-time master tailors placed inside hotels and other properties on subscription
 - [Sample Maker](https://www.popalzaiproduction.com/sample-maker): Pick a garment, place your artwork, and send a sample specification
-- [How to produce your clothing line in the UAE](https://www.popalzaiproduction.com/produce): Plain guide for independent brands and first-time founders — stages, cost and timing
+- [Clothing production for brands](https://www.popalzaiproduction.com/produce): How to produce your clothing line in the UAE — specification, sample, fitting, production, cost and timing
 - [Work](https://www.popalzaiproduction.com/work): Client index
 - [Process](https://www.popalzaiproduction.com/process): How production works from consultation to delivery
 - [FAQ](https://www.popalzaiproduction.com/faq): Minimums, timelines, coverage, new hires, alterations

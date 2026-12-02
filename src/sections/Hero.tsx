@@ -18,7 +18,7 @@ export default function Hero() {
                     aria-hidden="true"
                     style={{ width: 8, height: 8, borderRadius: '50%', background: 'var(--accent)', display: 'inline-block' }}
                   />
-                  Made-to-measure production · United Arab Emirates
+                  Uniforms & clothing production · United Arab Emirates
                 </p>
 
                 <h1 className="rise rise-2 display-xl" style={{ marginTop: '1.75rem' }}>
@@ -37,9 +37,9 @@ export default function Hero() {
                 </h1>
 
                 <p className="rise rise-3 prose-body lead" style={{ marginTop: '2rem', maxWidth: '46ch' }}>
-                  Uniforms and garments drafted from individual measurements and produced here in the
-                  UAE, under direct oversight from the first fitting to the final press. Nothing graded,
-                  nothing outsourced, nothing ordered by the container.
+                  Uniforms for teams and clothing lines for brands — drafted, sampled and produced here
+                  in the UAE, under direct oversight from the first pattern to the final press. Nothing
+                  outsourced, nothing ordered by the container.
                 </p>
               </div>
 

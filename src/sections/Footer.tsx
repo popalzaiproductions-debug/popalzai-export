@@ -53,8 +53,8 @@ export default function Footer() {
               style={{ height: '30px', width: 'auto', display: 'block' }}
             />
             <p className="prose-body" style={{ fontSize: '0.9375rem', maxWidth: '36ch', marginTop: '1.125rem' }}>
-              Made-to-measure uniforms and garments for hospitality groups, independent brands and
-              private clients. Produced in the UAE.
+              Uniforms for teams and clothing production for brands. Patterns, samples and
+              production runs, made in-house in the UAE.
             </p>
           </div>
 

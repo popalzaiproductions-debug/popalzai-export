@@ -51,7 +51,7 @@ export const nav = [
   { to: '/sample-maker', label: 'Sample Maker', header: true },
   { to: '/work',     label: 'Work', header: true },
   { to: '/process',  label: 'Process', header: true },
-  { to: '/produce',  label: 'Start a label', header: true },
+  { to: '/produce',  label: 'For brands', header: true },
   { to: '/faq',      label: 'FAQ', header: true },
 ] as const
 
@@ -233,7 +233,7 @@ export const clients: Client[] = [
  */
 export const glance = [
   { value: 'None',    label: 'Minimum order' },
-  { value: '26',      label: 'Measurements per person' },
+  { value: '1 piece', label: 'Brands can start from a single sample' },
   { value: '2–3 wks', label: 'Most orders · up to 6 for large programmes' },
   { value: 'Free',    label: 'Alterations for life' },
   { value: '7 / 7',   label: 'Emirates covered' },
@@ -264,6 +264,20 @@ export const services: Service[] = [
   },
   {
     num: '02',
+    title: 'Brand Production',
+    tag: 'Sample to production',
+    description:
+      'Clothing production for brands — independent labels, first-time founders and growing names. Specification, sampling, fitting and production runs, made here with consistent quality.',
+    features: [
+      'Start from a tech pack or the Sample Maker',
+      'Custom pattern drafting',
+      'Sample prototyping and fitting',
+      'Function & wear testing',
+      'Your design stays yours',
+    ],
+  },
+  {
+    num: '03',
     title: 'Private Client Tailoring',
     tag: 'By appointment',
     description:
@@ -273,19 +287,6 @@ export const services: Service[] = [
       'Pattern archive for life',
       'Seasonal wardrobe planning',
       'Discreet, personal service',
-    ],
-  },
-  {
-    num: '03',
-    title: 'Brand Production',
-    tag: 'Sample to production',
-    description:
-      'Small-batch production for independent labels and emerging brands. Pattern development, sampling, and controlled runs with consistent quality.',
-    features: [
-      'Custom pattern drafting',
-      'Sample prototyping',
-      'Function & wear testing',
-      'Brand alignment consultation',
     ],
   },
   {
@@ -391,6 +392,10 @@ export const faqs = [
   {
     q: 'What is your minimum order?',
     a: 'There is no minimum. We regularly produce single garments for individual new hires at established clients, as well as full staff complements for new openings.',
+  },
+  {
+    q: 'Do you produce clothing for brands?',
+    a: 'Yes. Alongside uniforms, we produce for independent labels and first-time founders — specification, sample, fitting and production, all here in the UAE. You don’t need a tech pack to start: the Sample Maker produces a workable spec from a garment choice and your artwork. Your design stays yours.',
   },
   {
     q: 'How long does the process take?',

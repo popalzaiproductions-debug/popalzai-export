@@ -24,7 +24,7 @@ const business: Json = {
   alternateName: 'Popalzai',
   slogan: 'Cut to the person, not the chart.',
   description:
-    'Made-to-measure uniform and garment production for hospitality groups, independent brands and private clients. Patterns drafted from 26 individual measurements, no minimum order, free alterations for life, produced in the UAE.',
+    'Uniform and clothing production in the UAE: made-to-measure uniforms for hospitality groups, construction crews and other teams, and clothing production for brands — specification, sampling, fitting and production runs. Produced in-house.',
   url: `${ORIGIN}/`,
   email: EMAIL,
   ...(PHONE ? { telephone: PHONE } : {}),
@@ -38,6 +38,8 @@ const business: Json = {
   areaServed: { '@type': 'Country', name: LOCATION },
   knowsAbout: [
     'Made-to-measure uniforms',
+    'Clothing production for brands',
+    'Garment sampling and prototyping',
     'Hospitality uniforms',
     'Workwear',
     'Pattern drafting',

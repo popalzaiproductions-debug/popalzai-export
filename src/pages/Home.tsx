@@ -1,5 +1,6 @@
 import Meta from '../components/Meta'
 import Hero from '../sections/Hero'
+import TwoWays from '../sections/TwoWays'
 import ClientsBand from '../sections/ClientsBand'
 import Manifesto from '../sections/Manifesto'
 import Services from '../sections/Services'
@@ -13,6 +14,7 @@ export default function Home() {
     <>
       <Meta path="/" />
       <Hero />
+      <TwoWays />
       <ClientsBand />
       <Manifesto index="01" />
       <Services index="02" />
