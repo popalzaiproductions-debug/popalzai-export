@@ -1,7 +1,7 @@
 import { useState, useRef, useEffect, type FormEvent } from 'react'
 import Section from '../components/Section'
 import SectionHead from '../components/SectionHead'
-import { EMAIL, PLACE, FORM_ENDPOINT, projectTypes, INSTAGRAM, INSTAGRAM_HANDLE } from '../data/site'
+import { EMAIL, PLACE, PHONE, WHATSAPP, FORM_ENDPOINT, projectTypes, INSTAGRAM, INSTAGRAM_HANDLE } from '../data/site'
 
 type Fields = {
   name: string
@@ -121,6 +121,20 @@ export default function Inquiry() {
                 {EMAIL}
               </a>
             </div>
+            {PHONE && (
+              <div>
+                <p className="label" style={{ marginBottom: '0.5rem' }}>Phone · WhatsApp</p>
+                <a
+                  href={WHATSAPP || `tel:${PHONE.replace(/\s/g, '')}`}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  className="mono"
+                  style={{ fontSize: '0.9375rem', color: 'var(--paper)', textDecoration: 'none', borderBottom: '1px solid var(--rule-dark)', paddingBottom: '0.2rem' }}
+                >
+                  {PHONE}
+                </a>
+              </div>
+            )}
             <div>
               <p className="label" style={{ marginBottom: '0.5rem' }}>Instagram</p>
               <a

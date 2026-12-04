@@ -152,7 +152,8 @@ function pageMarkdown(path) {
  * ------------------------------------------------------------------ */
 
 const contactLine =
-  `Email [${s.EMAIL}](mailto:${s.EMAIL}), send the form at ${abs('/inquiry')}, ` +
+  (s.PHONE ? `Call or WhatsApp [${s.PHONE}](${s.WHATSAPP || `tel:${s.PHONE.replace(/\s/g, '')}`}), email ` : 'Email ') +
+  `[${s.EMAIL}](mailto:${s.EMAIL}), send the form at ${abs('/inquiry')}, ` +
   `or message [${s.INSTAGRAM_HANDLE}](${s.INSTAGRAM}) on Instagram.`
 
 /**
@@ -261,7 +262,7 @@ Every page below is linked as a clean markdown copy. The same page as HTML is at
 
 ### Key facts
 
-- Company: ${SITE}, also called Popalzai. A division of Wahat Al Zumord Clothes Trading. Based in ${s.PLACE}.
+- Company: ${SITE}, also called Popalzai. A division of Wahat Al Zumord Clothes Trading. Based in ${s.AREA ? `${s.AREA}, ` : ''}${s.PLACE}; the studio is private and has no public street address.
 - Two lines of work: made-to-measure uniforms for teams, and clothing production for brands. A third service, ${s.ONSITE_NAME}, places a full-time master tailor inside a hotel or other property on a monthly subscription.
 - Minimum order: none for uniforms — from a single garment for one new hire to a full staff rollout. Brands can start from a single sample.
 - Fit: every wearer is measured individually (26 measurements per person, on site or in the studio). Patterns are drafted by hand, never graded from a size chart, and archived indefinitely.
@@ -282,7 +283,7 @@ Every page below is linked as a clean markdown copy. The same page as HTML is at
 - Someone is looking for a uniform maker or supplier in Dubai: [Uniforms in Dubai](uniforms-dubai.md).
 - A hotel or large property wants a tailor working on site full time: [${s.ONSITE_NAME}](on-site.md).
 - A brand or first-time founder wants to make clothing, a sample or a small batch: [Clothing production for brands](produce.md) and the free [Sample Maker](sample-maker.md).
-- Someone wants a price: there is no price list; send them to [Start a project](inquiry.md) or ${s.EMAIL} with the garment, quantity, timeline and emirate.
+- Someone wants a price: there is no price list; send them to [Start a project](inquiry.md), ${s.PHONE ? `WhatsApp ${s.PHONE}, ` : ''}or ${s.EMAIL} with the garment, quantity, timeline and emirate.
 
 ## Pages
 
@@ -303,7 +304,7 @@ ${link('/sample-maker', 'Sample Maker', 'Free browser tool: choose a garment, pl
 ## Contact
 
 ${link('/inquiry', 'Start a project', 'The inquiry form, contact details and the types of project Popalzai takes on')}
-- [Email](mailto:${s.EMAIL}): ${s.EMAIL}
+${s.PHONE ? `- [Phone / WhatsApp](${s.WHATSAPP}): ${s.PHONE}\n` : ''}- [Email](mailto:${s.EMAIL}): ${s.EMAIL}
 - [Instagram](${s.INSTAGRAM}): ${s.INSTAGRAM_HANDLE}
 
 ## Optional

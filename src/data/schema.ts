@@ -7,7 +7,7 @@
  * changes in the schema too.
  */
 import {
-  EMAIL, INSTAGRAM, LOCATION, CITY, PHONE, ONSITE_NAME, SITE_DOMAIN,
+  EMAIL, INSTAGRAM, LOCATION, CITY, AREA, PHONE, WHATSAPP, ONSITE_NAME, SITE_DOMAIN,
   faqs, services, onSiteFaqs, onSiteProvided, produceFaqs, dubaiFaqs, dubaiSectors,
 } from './site'
 import { ORIGIN, SITE } from './meta'
@@ -54,7 +54,8 @@ const business: Json = {
   parentOrganization: { '@type': 'Organization', name: 'Wahat Al Zumord Clothes Trading' },
   address: {
     '@type': 'PostalAddress',
-    ...(CITY ? { addressLocality: CITY, addressRegion: CITY } : {}),
+    ...(AREA ? { addressLocality: AREA } : CITY ? { addressLocality: CITY } : {}),
+    ...(CITY ? { addressRegion: CITY } : {}),
     addressCountry: 'AE',
   },
   areaServed,
@@ -68,6 +69,19 @@ const business: Json = {
     'Small-batch clothing production',
     'Tailoring',
   ],
+  ...(PHONE
+    ? {
+        contactPoint: {
+          '@type': 'ContactPoint',
+          contactType: 'sales',
+          telephone: PHONE,
+          email: EMAIL,
+          areaServed: 'AE',
+          availableLanguage: 'English',
+          ...(WHATSAPP ? { url: WHATSAPP } : {}),
+        },
+      }
+    : {}),
   sameAs: [INSTAGRAM],
 }
 

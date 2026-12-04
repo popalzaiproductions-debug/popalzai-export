@@ -25,7 +25,9 @@ export const LOCATION = 'United Arab Emirates'
  * PHONE in international format, e.g. '+971 50 123 4567'.
  */
 export const CITY: string = 'Dubai'
-export const PHONE: string = ''
+/** The district, for directory listings and the business schema only — the studio is private, so no street address is published. */
+export const AREA: string = 'Al Qusais'
+export const PHONE: string = '+971 50 569 3732'
 /** wa.me link built from PHONE, or '' while PHONE is empty. */
 export const WHATSAPP = PHONE ? `https://wa.me/${PHONE.replace(/[^0-9]/g, '')}` : ''
 
