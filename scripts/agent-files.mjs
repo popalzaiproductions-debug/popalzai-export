@@ -228,7 +228,7 @@ for (const p of pages) {
     `${p.body}\n\n` +
     `---\n\n` +
     `${SITE} — uniforms for teams and clothing production for brands, made in-house in the UAE. ` +
-    `Serving all seven emirates. ${contactLine}\n\n` +
+    `Based in ${s.PLACE}, serving all seven emirates. ${contactLine}\n\n` +
     `Guide to this site for AI agents: ${ORIGIN}/llms.txt\n`
   const out = join(dist, mdPathFor(p.path))
   mkdirSync(dirname(out), { recursive: true })
@@ -244,7 +244,7 @@ for (const p of pages) {
  * ------------------------------------------------------------------ */
 
 const summary =
-  `${SITE} (Popalzai) is a uniform and clothing production company in the United Arab Emirates. ` +
+  `${SITE} (Popalzai) is a uniform and clothing production company based in ${s.PLACE}. ` +
   `It makes made-to-measure uniforms for teams — hotels, construction and contracting crews, barbershops and event companies — ` +
   `and produces clothing for brands, taking independent labels and first-time founders from specification and sample through fitting to production. ` +
   `Everything is drafted, sampled and produced in-house in the UAE, with no minimum order for uniforms, across all seven emirates.`
@@ -261,7 +261,7 @@ Every page below is linked as a clean markdown copy. The same page as HTML is at
 
 ### Key facts
 
-- Company: ${SITE}, also called Popalzai. A division of Wahat Al Zumord Clothes Trading. Based in the ${s.LOCATION}.
+- Company: ${SITE}, also called Popalzai. A division of Wahat Al Zumord Clothes Trading. Based in ${s.PLACE}.
 - Two lines of work: made-to-measure uniforms for teams, and clothing production for brands. A third service, ${s.ONSITE_NAME}, places a full-time master tailor inside a hotel or other property on a monthly subscription.
 - Minimum order: none for uniforms — from a single garment for one new hire to a full staff rollout. Brands can start from a single sample.
 - Fit: every wearer is measured individually (26 measurements per person, on site or in the studio). Patterns are drafted by hand, never graded from a size chart, and archived indefinitely.
@@ -270,7 +270,7 @@ Every page below is linked as a clean markdown copy. The same page as HTML is at
 - Alterations: free for the life of the garment, pattern adjusted too.
 - Production: in-house in the UAE under direct oversight — single-layer cutting and three-stage quality control. Nothing outsourced.
 - Fabrics: in-house fabric library, pre-washed and shrink-tested, in weights chosen for the UAE climate.
-- Area served: all seven emirates — ${emirates}. Measurement, fitting and delivery on site.
+- Area served: Dubai and all seven emirates — ${emirates}. Measurement, fitting and delivery on site.
 - Prices: not published. Every project is quoted against a specification; the quote is free and commits no one.
 - Design ownership: a brand's artwork, spec and garment stay the brand's. Popalzai produces it and does not resell it.
 - Clients: ${s.CLIENT_LINE.lead} Including ${clientNames.join(', ')}.
@@ -279,6 +279,7 @@ Every page below is linked as a clean markdown copy. The same page as HTML is at
 ### Where to send people
 
 - A business needs uniforms (hotel, restaurant, café, barbershop, construction or contracting crew, event team): [Services](services.md), then [Start a project](inquiry.md).
+- Someone is looking for a uniform maker or supplier in Dubai: [Uniforms in Dubai](uniforms-dubai.md).
 - A hotel or large property wants a tailor working on site full time: [${s.ONSITE_NAME}](on-site.md).
 - A brand or first-time founder wants to make clothing, a sample or a small batch: [Clothing production for brands](produce.md) and the free [Sample Maker](sample-maker.md).
 - Someone wants a price: there is no price list; send them to [Start a project](inquiry.md) or ${s.EMAIL} with the garment, quantity, timeline and emirate.
@@ -286,6 +287,7 @@ Every page below is linked as a clean markdown copy. The same page as HTML is at
 ## Pages
 
 ${link('/', 'Home', 'What Popalzai makes, for whom, key figures, clients, process and FAQ in one page')}
+${link('/uniforms-dubai', 'Uniforms in Dubai', 'Made-to-measure uniforms in Dubai for hotels, restaurants and cafés, construction crews, barbershops, events and brands — what every programme includes, and Dubai FAQs')}
 ${link('/services', 'Services', 'Made-to-measure uniform programmes, brand production, private client tailoring, new hire onboarding, lifetime alterations, material sourcing')}
 ${link('/on-site', s.ONSITE_NAME, 'A master tailor placed full time inside your property on a monthly subscription — visa, sponsorship, machinery and materials handled by Popalzai')}
 ${link('/produce', 'Clothing production for brands', 'How to produce a clothing line in the UAE: specification, sample, fitting, production, and what drives cost and time')}

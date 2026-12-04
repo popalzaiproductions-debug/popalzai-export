@@ -1,10 +1,10 @@
 import { Link, useLocation } from 'react-router-dom'
-import { nav, EMAIL, LOCATION, CITY, PHONE, WHATSAPP, INSTAGRAM, INSTAGRAM_HANDLE } from '../data/site'
+import { nav, EMAIL, PLACE, PHONE, WHATSAPP, INSTAGRAM, INSTAGRAM_HANDLE } from '../data/site'
 
 const year = new Date().getFullYear()
 
 export default function Footer() {
-  const place = CITY ? `${CITY}, ${LOCATION}` : LOCATION
+  const place = PLACE
   // The inquiry page is the form itself — no need to tell people to start a project under it.
   const { pathname } = useLocation()
   const showCta = pathname.replace(/(.)\/$/, '$1') !== '/inquiry'
@@ -54,7 +54,7 @@ export default function Footer() {
             />
             <p className="prose-body" style={{ fontSize: '0.9375rem', maxWidth: '36ch', marginTop: '1.125rem' }}>
               Uniforms for teams and clothing production for brands. Patterns, samples and
-              production runs, made in-house in the UAE.
+              production runs, made in-house in the UAE. Based in Dubai.
             </p>
           </div>
 

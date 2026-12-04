@@ -8,7 +8,7 @@
  */
 import {
   EMAIL, INSTAGRAM, LOCATION, CITY, PHONE, ONSITE_NAME, SITE_DOMAIN,
-  faqs, services, onSiteFaqs, onSiteProvided, produceFaqs,
+  faqs, services, onSiteFaqs, onSiteProvided, produceFaqs, dubaiFaqs, dubaiSectors,
 } from './site'
 import { ORIGIN, SITE } from './meta'
 
@@ -45,7 +45,7 @@ const business: Json = {
   alternateName: 'Popalzai',
   slogan: 'Cut to the person, not the chart.',
   description:
-    'Uniform and clothing production in the UAE: made-to-measure uniforms for hospitality groups, construction crews and other teams, and clothing production for brands — specification, sampling, fitting and production runs. Produced in-house.',
+    'Uniform and clothing production based in Dubai, UAE: made-to-measure uniforms for hospitality groups, construction crews and other teams, and clothing production for brands — specification, sampling, fitting and production runs. Produced in-house.',
   url: `${ORIGIN}/`,
   email: EMAIL,
   ...(PHONE ? { telephone: PHONE } : {}),
@@ -54,7 +54,7 @@ const business: Json = {
   parentOrganization: { '@type': 'Organization', name: 'Wahat Al Zumord Clothes Trading' },
   address: {
     '@type': 'PostalAddress',
-    ...(CITY ? { addressLocality: CITY } : {}),
+    ...(CITY ? { addressLocality: CITY, addressRegion: CITY } : {}),
     addressCountry: 'AE',
   },
   areaServed,
@@ -131,6 +131,20 @@ const onSiteService: Json = {
   areaServed: area,
 }
 
+const dubaiService: Json = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: 'Made-to-measure uniforms in Dubai',
+  serviceType: 'Uniform production',
+  description:
+    'Made-to-measure uniforms for ' +
+    dubaiSectors.map(s => s.title.toLowerCase()).join(', ') +
+    ' in Dubai. Measured at your property, produced in-house in the UAE, no minimum order, free alterations for life.',
+  provider,
+  areaServed: [{ '@type': 'City', name: 'Dubai' }, ...areaServed],
+  url: `${ORIGIN}/uniforms-dubai`,
+}
+
 /** Every JSON-LD block for a route, business first. */
 export function schemaFor(path: string): Json[] {
   switch (path) {
@@ -139,6 +153,7 @@ export function schemaFor(path: string): Json[] {
     case '/services': return [business, serviceList]
     case '/on-site':  return [business, onSiteService, faqPage(onSiteFaqs, '/on-site')]
     case '/produce':  return [business, faqPage(produceFaqs, '/produce')]
+    case '/uniforms-dubai': return [business, dubaiService, faqPage(dubaiFaqs, '/uniforms-dubai')]
     default:          return [business]
   }
 }

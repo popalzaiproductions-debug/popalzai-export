@@ -18,7 +18,7 @@ export default function Hero() {
                     aria-hidden="true"
                     style={{ width: 8, height: 8, borderRadius: '50%', background: 'var(--accent)', display: 'inline-block' }}
                   />
-                  Uniforms & clothing production · United Arab Emirates
+                  Uniforms & clothing production · Dubai, UAE
                 </p>
 
                 <h1 className="rise rise-2 display-xl" style={{ marginTop: '1.75rem' }}>

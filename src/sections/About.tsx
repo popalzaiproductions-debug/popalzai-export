@@ -14,7 +14,7 @@ export default function About({ level = 2 }: { level?: HeadingLevel }) {
 
   return (
     <Section>
-      <SectionHead label="About" meta="United Arab Emirates" />
+      <SectionHead label="About" meta="Dubai, United Arab Emirates" />
 
       <div className="grid lg:grid-cols-12 gap-12 lg:gap-20">
         <div className="lg:col-span-4">

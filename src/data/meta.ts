@@ -32,25 +32,25 @@ export type RouteMeta = {
 export const routeMeta: Record<string, RouteMeta> = {
   '/': {
     title: SITE,
-    titleTag: 'Popalzai | Uniforms & Clothing Production in the UAE',
+    titleTag: 'Popalzai | Uniforms & Clothing Production in Dubai, UAE',
     description:
-      'Made-to-measure uniforms for teams and clothing production for brands — patterns, samples and production runs, made in-house in the UAE.',
+      'Made-to-measure uniforms for teams and clothing production for brands in Dubai and across the UAE — patterns, samples and production runs, made in-house.',
   },
   '/about': {
     title: 'About',
     description:
-      'Popalzai is a UAE production house drafting individual patterns for hospitality groups, independent brands, and private clients — no grading, no outsourcing.',
+      'Popalzai is a Dubai-based production house drafting individual patterns for hospitality groups, independent brands, and private clients — no grading, no outsourcing.',
   },
   '/services': {
-    title: 'Uniform & Garment Production Services in the UAE',
-    titleTag: 'Uniform & Garment Production in the UAE | Popalzai',
+    title: 'Uniform & Garment Production Services in Dubai, UAE',
+    titleTag: 'Uniform & Garment Production in Dubai, UAE | Popalzai',
     description:
-      'Made-to-measure uniform programmes, private tailoring, brand production, new hire onboarding and lifetime alterations. UAE-based, no minimum order.',
+      'Made-to-measure uniform programmes, private tailoring, brand production, new hire onboarding and lifetime alterations. Based in Dubai, no minimum order.',
   },
   '/on-site': {
     title: 'Popalzai On-Site',
     description:
-      'A master tailor on your property, by the month. We bring them to the UAE, handle the visa, supply machine and materials — uniforms and same-day alterations.',
+      'A master tailor on your property in Dubai or anywhere in the UAE, by the month. We bring them in, handle the visa, supply machine and materials.',
   },
   '/sample-maker': {
     title: 'Sample maker',
@@ -60,13 +60,13 @@ export const routeMeta: Record<string, RouteMeta> = {
   '/work': {
     title: 'Clients & Work',
     description:
-      'Recent made-to-measure production across the UAE — Radisson Hotel, VICC (Venco Imtiaz Contracting), The Karak, Internaut, barbershops and independent labels.',
+      'Recent made-to-measure production in Dubai and across the UAE — Radisson Hotel, VICC (Venco Imtiaz Contracting), The Karak, Internaut, barbershops and labels.',
   },
   '/process': {
     title: 'How Made-to-Measure Uniforms Are Made',
     titleTag: 'How Made-to-Measure Uniforms Are Made | Popalzai',
     description:
-      'Five steps from consultation to delivery: 26-point measurement, hand-drafted patterns, sampling, three-stage QC and on-site fitting in all seven emirates.',
+      'Five steps from consultation to delivery: 26-point measurement, hand-drafted patterns, sampling, three-stage QC and on-site fitting in Dubai and all seven emirates.',
   },
   '/produce': {
     title: produceMeta.title,
@@ -77,12 +77,18 @@ export const routeMeta: Record<string, RouteMeta> = {
     title: 'Custom Uniform FAQ — Minimums, Lead Times, Alterations',
     titleTag: 'Uniform FAQ: Minimums, Lead Times, Alterations | Popalzai',
     description:
-      'Minimum order, turnaround times, emirate coverage, adding new hires to an existing programme, and what lifetime alterations actually cover.',
+      'Minimum order, turnaround times, coverage of Dubai and the other emirates, adding new hires to an existing programme, and what lifetime alterations cover.',
   },
   '/inquiry': {
     title: 'Start a project',
     description:
-      'Tell us about your team, timeline, and requirements. We reply within 24 hours to schedule a consultation anywhere in the UAE.',
+      'Tell us about your team, timeline, and requirements. We reply within 24 hours to schedule a consultation in Dubai or anywhere in the UAE.',
+  },
+  '/uniforms-dubai': {
+    title: 'Made-to-Measure Uniforms in Dubai',
+    titleTag: 'Uniforms in Dubai — Made to Measure, No Minimum | Popalzai',
+    description:
+      'Uniform maker in Dubai for hotels, restaurants, construction crews, barbershops and events. Measured at your site, made in-house in the UAE, no minimum order.',
   },
 }
 

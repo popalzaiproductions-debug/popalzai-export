@@ -116,6 +116,7 @@ support — a deliberate gap, not an oversight.
 | `/process` | |
 | `/faq` | |
 | `/inquiry` | The single enquiry form |
+| `/uniforms-dubai` | Dubai page for "uniforms Dubai" searches — copy in `site.ts` under `dubai*` |
 | `/contact` | → redirects to `/inquiry` |
 | `/studio` | → redirects to `/about` |
 | anything else | 404 page |

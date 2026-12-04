@@ -1,7 +1,7 @@
 import { useState, useRef, useEffect, type FormEvent } from 'react'
 import Section from '../components/Section'
 import SectionHead from '../components/SectionHead'
-import { EMAIL, LOCATION, FORM_ENDPOINT, projectTypes, INSTAGRAM, INSTAGRAM_HANDLE } from '../data/site'
+import { EMAIL, PLACE, FORM_ENDPOINT, projectTypes, INSTAGRAM, INSTAGRAM_HANDLE } from '../data/site'
 
 type Fields = {
   name: string
@@ -136,7 +136,7 @@ export default function Inquiry() {
             <div>
               <p className="label" style={{ marginBottom: '0.5rem' }}>Location</p>
               <p className="mono" style={{ fontSize: '0.9375rem', color: 'var(--paper-70)' }}>
-                {LOCATION} — all seven emirates
+                {PLACE} — all seven emirates
               </p>
             </div>
           </div>

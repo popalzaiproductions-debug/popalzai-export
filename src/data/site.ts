@@ -24,7 +24,7 @@ export const LOCATION = 'United Arab Emirates'
  * Both stay hidden while empty — fill them in and they appear sitewide.
  * PHONE in international format, e.g. '+971 50 123 4567'.
  */
-export const CITY: string = ''
+export const CITY: string = 'Dubai'
 export const PHONE: string = ''
 /** wa.me link built from PHONE, or '' while PHONE is empty. */
 export const WHATSAPP = PHONE ? `https://wa.me/${PHONE.replace(/[^0-9]/g, '')}` : ''
@@ -53,7 +53,11 @@ export const nav = [
   { to: '/process',  label: 'Process', header: true },
   { to: '/produce',  label: 'For brands', header: true },
   { to: '/faq',      label: 'FAQ', header: true },
+  { to: '/uniforms-dubai', label: 'Uniforms in Dubai', header: false },
 ] as const
+
+/** "Dubai, United Arab Emirates" — or just the country while CITY is empty. */
+export const PLACE = CITY ? `${CITY}, ${LOCATION}` : LOCATION
 
 /* ------------------------------------------------------------------ *
  * Popalzai On-Site
@@ -444,9 +448,9 @@ export type Segment = string | { text: string; to: string }
 export type Para = Segment[]
 
 export const produceMeta = {
-  title: 'How to Produce Your Clothing Line in the UAE',
+  title: 'How to Produce Your Clothing Line in Dubai & the UAE',
   description:
-    'A plain guide to producing your first clothing collection in the UAE — from concept to sample to production, and what actually affects cost and time.',
+    'A plain guide to producing your first clothing collection in Dubai and the UAE — from concept to sample to production, and what actually affects cost and time.',
 }
 
 export const produceLead = {
@@ -585,6 +589,93 @@ export const producePending = [
     where: 'Frequently asked',
     question:
       'Position on clients outside the UAE, and shipping. The whole Q&A is omitted until this is settled.',
+  },
+]
+
+/* ------------------------------------------------------------------ *
+ * /uniforms-dubai — the Dubai page
+ *
+ * For people searching "uniforms Dubai", "uniform supplier Dubai" and the
+ * like. Every commitment on it restates one made elsewhere on the site (the
+ * FAQ, the process, the glance strip) — keep them in step, and don't add a
+ * claim here that the rest of the site doesn't make.
+ * ------------------------------------------------------------------ */
+
+export const dubaiLead = {
+  heading: 'Made-to-measure uniforms in Dubai',
+  paragraphs: [
+    'Popalzai is a uniform and clothing production house based in Dubai. We measure your team at your property, draft every pattern by hand, and produce in-house in the UAE — no minimum order, no standard sizes.',
+    'For hotels, restaurants and cafés, construction and contracting crews, barbershops and event teams across Dubai — and for brands making their first collection.',
+  ],
+}
+
+export const dubaiSectors = [
+  {
+    num: '01',
+    title: 'Hotels & hospitality',
+    body: 'Front of house, housekeeping, kitchen and F&B — full programmes for new openings and existing teams. For enough volume, a resident tailor with Popalzai On-Site.',
+  },
+  {
+    num: '02',
+    title: 'Restaurants & cafés',
+    body: 'Kitchen and floor uniforms in climate-appropriate, pre-washed cloth, cut to each person so they hold up through service.',
+  },
+  {
+    num: '03',
+    title: 'Construction & contracting',
+    body: 'Workwear for site crews and supervisors, made to each person’s measurements rather than a size run.',
+  },
+  {
+    num: '04',
+    title: 'Barbershops & salons',
+    body: 'Team uniforms that carry your brand — from one new barber to the whole shop, with no minimum order.',
+  },
+  {
+    num: '05',
+    title: 'Events & entertainment',
+    body: 'Uniforms for event and venue teams, scheduled back from your opening date.',
+  },
+  {
+    num: '06',
+    title: 'Clothing brands',
+    body: 'Independent labels and first-time founders in Dubai: specification, sample, fitting and production, under one roof.',
+  },
+]
+
+/** What every Dubai programme includes. Each line is a commitment made sitewide. */
+export const dubaiIncluded = [
+  { term: 'Measured on site', value: '26 measurements per person, at your property in Dubai, scheduled around your service hours.' },
+  { term: 'No minimum', value: 'A single garment for one new hire, or a full staff rollout.' },
+  { term: '2–3 weeks', value: 'From measurement for most orders; up to 6 for large programmes.' },
+  { term: 'New hires', value: 'Added to your programme in two weeks, matched to what the team already wears.' },
+  { term: 'Alterations', value: 'Free for the life of the garment.' },
+  { term: 'Delivery', value: 'Individually packaged, with an optional fitting at your property.' },
+]
+
+export const dubaiFaqs = [
+  {
+    q: 'Do you come to us in Dubai?',
+    a: 'Yes. Measurement happens at your property with portable fitting equipment, scheduled around your service hours, and most sessions can be booked within a week. Delivery and an optional fitting happen on site too.',
+  },
+  {
+    q: 'How quickly can you make uniforms in Dubai?',
+    a: 'Production takes 2–3 weeks from measurement for most orders, and up to 6 weeks for large programmes. A single rush replacement can be turned round in about a week.',
+  },
+  {
+    q: 'Is there a minimum order?',
+    a: 'No. A single garment for one new hire is normal work here, as is a full staff complement for a new opening.',
+  },
+  {
+    q: 'How much do uniforms cost in Dubai?',
+    a: 'Every project is quoted against a specification — the garment, the fabric, any embroidery or print, and the quantity. The quote is free and does not commit you to anything.',
+  },
+  {
+    q: 'Do you work outside Dubai?',
+    a: 'Yes. We measure and deliver in all seven emirates — Abu Dhabi, Sharjah, Ajman, Umm Al Quwain, Ras Al Khaimah and Fujairah as well as Dubai.',
+  },
+  {
+    q: 'Why a local maker rather than ordering from overseas?',
+    a: 'Overseas manufacturing means long lead times, high minimums and no recourse when a run comes back wrong. Producing locally under direct oversight is what lets us offer no minimums, lifetime alterations and a pattern archive your new hires are made from.',
   },
 ]
 
