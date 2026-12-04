@@ -29,7 +29,13 @@ if (!existsSync(ssrEntry)) {
   process.exit(1)
 }
 
-const { render, routeMeta, titleFor, ORIGIN, schemaFor } = await import(pathToFileURL(ssrEntry).href)
+const { render, routeMeta, titleFor, ORIGIN, schemaFor, mdPathFor } = await import(pathToFileURL(ssrEntry).href)
+
+/** Points agents at the page's markdown copy and at llms.txt, both written by
+ *  scripts/agent-files.mjs (llmstxt.org v2.1 link relations). */
+const agentLinks = path =>
+  `  <link rel="alternate" type="text/markdown" href="${mdPathFor(path)}" />\n` +
+  `  <link rel="describedby" href="/llms.txt" />\n`
 
 /** JSON-LD blocks for a route, ready to drop into <head>. `<` is escaped so
  *  no string in the data can close the script tag early. */
@@ -91,7 +97,7 @@ for (const [path, entry] of Object.entries(routeMeta)) {
   }
 
   html = html.replace('<div id="root"></div>', `<div id="root">${body}</div>`)
-  html = html.replace('</head>', `${jsonLd(path)}</head>`)
+  html = html.replace('</head>', `${agentLinks(path)}${jsonLd(path)}</head>`)
 
   const out = path === '/' ? join(dist, 'index.html') : join(dist, path, 'index.html')
   mkdirSync(dirname(out), { recursive: true })

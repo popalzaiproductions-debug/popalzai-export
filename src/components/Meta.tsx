@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { routeMeta, titleFor, fullTitle, SITE, ORIGIN } from '../data/meta'
+import { routeMeta, titleFor, fullTitle, SITE, ORIGIN, mdPathFor } from '../data/meta'
 
 function setMeta(selector: string, attr: 'name' | 'property', key: string, content: string) {
   let el = document.head.querySelector<HTMLMetaElement>(selector)
@@ -59,6 +59,7 @@ export default function Meta({ path, title, description, noindex = false }: Prop
       setMeta('meta[name="robots"]', 'name', 'robots', 'noindex')
       removeMeta('link[rel="canonical"]')
       removeMeta('meta[property="og:url"]')
+      removeMeta('link[rel="alternate"][type="text/markdown"]')
       return
     }
 
@@ -74,6 +75,15 @@ export default function Meta({ path, title, description, noindex = false }: Prop
       document.head.appendChild(canonical)
     }
     canonical.href = url
+
+    // The page's markdown copy (scripts/agent-files.mjs), kept in step the same way.
+    const md = document.head.querySelector<HTMLLinkElement>('link[rel="alternate"][type="text/markdown"]')
+    if (entry && path) {
+      const link = md ?? document.head.appendChild(Object.assign(document.createElement('link'), { rel: 'alternate', type: 'text/markdown' }))
+      link.href = mdPathFor(path)
+    } else {
+      md?.remove()
+    }
   }, [resolvedTitle, resolvedDescription, path, noindex, entry])
 
   return null

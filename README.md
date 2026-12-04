@@ -150,6 +150,39 @@ The form validates inline, exposes errors via `aria-invalid`/`aria-describedby`,
 and carries a `_gotcha` honeypot for spam. The endpoint is the `FORM_ENDPOINT`
 constant in `src/data/site.ts`.
 
+## Search engines and AI agents
+
+`npm run build` writes these into `dist/` — none of them live in `public/`:
+
+| File | Written by | What it is |
+| --- | --- | --- |
+| `/<route>/index.html` | `scripts/prerender.mjs` | Real HTML per route: title, description, canonical, JSON-LD, markup |
+| `/llms.txt` | `scripts/agent-files.mjs` | The guide to the site for AI agents ([llmstxt.org](https://llmstxt.org) v2.1) |
+| `/llms-full.txt` | `scripts/agent-files.mjs` | Every page as markdown, in one file |
+| `/index.md`, `/services.md`, … | `scripts/agent-files.mjs` | A clean markdown copy of each page |
+| `/sitemap.xml` | `scripts/agent-files.mjs` | Every route in `routeMeta`, lastmod = date of the commit built |
+
+All of it is built from `src/data/` and the page components, so content changed
+there changes everywhere. A new route needs an entry in `routeMeta`
+(`src/data/meta.ts`) **and** a header block for its `.md` copy in `vercel.json`.
+
+Each HTML page links its markdown copy (`rel="alternate" type="text/markdown"`)
+and `llms.txt` (`rel="describedby"`). In `vercel.json`, each `.md` copy carries a
+canonical `Link` header pointing back at its HTML page, so Google doesn't index
+the copies as duplicates. `llms.txt` and `llms-full.txt` are `noindex` for search
+engines and remain readable by agents.
+
+The JSON-LD (`src/data/schema.ts`) names all seven emirates in `areaServed`, and
+the homepage carries `WebSite` data so Google shows "Popalzai" as the site name.
+
+`trailingSlash: false` in `vercel.json` sends `/services/` to `/services` with a
+308, so each page has exactly one address.
+
+**Bing / IndexNow.** `public/d25d84c0ea5042887a472e82b98b9854.txt` is the
+IndexNow key. Bing's index feeds ChatGPT search and Copilot. To tell Bing (and
+Yandex, Naver, Seznam) that pages changed, open:
+`https://api.indexnow.org/indexnow?url=https://www.popalzaiproduction.com/&key=d25d84c0ea5042887a472e82b98b9854`
+
 ## Deployment
 
 Vercel, auto-deploying from `main`.

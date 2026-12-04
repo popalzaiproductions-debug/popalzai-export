@@ -403,7 +403,7 @@ export const faqs = [
   },
   {
     q: 'Do you serve all of the UAE?',
-    a: 'Yes. We are based in the UAE with production operated locally. We conduct on-site measurements and deliver finished garments to all seven emirates.',
+    a: 'Yes. We are based in the UAE with production operated locally. We conduct on-site measurements and deliver finished garments to all seven emirates — Abu Dhabi, Dubai, Sharjah, Ajman, Umm Al Quwain, Ras Al Khaimah and Fujairah.',
   },
   {
     q: 'What happens when we hire new staff?',

@@ -5,8 +5,12 @@ import App from './App'
 
 // Re-exported so the prerender script gets the route table from the same
 // bundle it gets the renderer from, rather than a second one.
-export { routeMeta, titleFor, ORIGIN } from './data/meta'
-export { schemaFor } from './data/schema'
+export { routeMeta, titleFor, ORIGIN, SITE, mdPathFor } from './data/meta'
+export { schemaFor, EMIRATES } from './data/schema'
+// The content itself, for scripts/agent-files.mjs, which writes llms.txt and
+// the markdown copy of each page from the same data the pages render.
+export * as siteData from './data/site'
+export { garments, garmentColours, fitFor, decorationMethods } from './data/garments'
 
 /**
  * Build-time render, used only by scripts/prerender.mjs.

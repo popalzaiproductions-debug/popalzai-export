@@ -7,7 +7,7 @@
  * changes in the schema too.
  */
 import {
-  EMAIL, INSTAGRAM, LOCATION, CITY, PHONE, ONSITE_NAME,
+  EMAIL, INSTAGRAM, LOCATION, CITY, PHONE, ONSITE_NAME, SITE_DOMAIN,
   faqs, services, onSiteFaqs, onSiteProvided, produceFaqs,
 } from './site'
 import { ORIGIN, SITE } from './meta'
@@ -15,6 +15,27 @@ import { ORIGIN, SITE } from './meta'
 type Json = Record<string, unknown>
 
 const BUSINESS_ID = `${ORIGIN}/#business`
+const WEBSITE_ID = `${ORIGIN}/#website`
+
+/**
+ * The site says "all seven emirates" throughout. Naming them gives search
+ * engines the place names people actually type ("uniforms Dubai", "tailor Abu
+ * Dhabi") instead of only the country.
+ */
+export const EMIRATES = [
+  'Abu Dhabi',
+  'Dubai',
+  'Sharjah',
+  'Ajman',
+  'Umm Al Quwain',
+  'Ras Al Khaimah',
+  'Fujairah',
+]
+
+const areaServed = [
+  { '@type': 'Country', name: LOCATION },
+  ...EMIRATES.map(name => ({ '@type': 'AdministrativeArea', name: `${name}, ${LOCATION}` })),
+]
 
 const business: Json = {
   '@context': 'https://schema.org',
@@ -36,7 +57,7 @@ const business: Json = {
     ...(CITY ? { addressLocality: CITY } : {}),
     addressCountry: 'AE',
   },
-  areaServed: { '@type': 'Country', name: LOCATION },
+  areaServed,
   knowsAbout: [
     'Made-to-measure uniforms',
     'Clothing production for brands',
@@ -48,6 +69,21 @@ const business: Json = {
     'Tailoring',
   ],
   sameAs: [INSTAGRAM],
+}
+
+/**
+ * Google takes the name it shows above a result ("site name") from WebSite
+ * structured data on the homepage. Without it, it guesses from the title.
+ */
+const website: Json = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  '@id': WEBSITE_ID,
+  name: 'Popalzai',
+  alternateName: [SITE, 'Popalzai Production', SITE_DOMAIN],
+  url: `${ORIGIN}/`,
+  inLanguage: 'en',
+  publisher: { '@id': BUSINESS_ID },
 }
 
 const faqPage = (items: { q: string; a: string }[], path: string): Json => ({
@@ -62,7 +98,7 @@ const faqPage = (items: { q: string; a: string }[], path: string): Json => ({
 })
 
 const provider = { '@id': BUSINESS_ID }
-const area = { '@type': 'Country', name: LOCATION }
+const area = areaServed
 
 const serviceList: Json = {
   '@context': 'https://schema.org',
@@ -98,7 +134,7 @@ const onSiteService: Json = {
 /** Every JSON-LD block for a route, business first. */
 export function schemaFor(path: string): Json[] {
   switch (path) {
-    case '/':         return [business, faqPage(faqs, '/')]
+    case '/':         return [business, website, faqPage(faqs, '/')]
     case '/faq':      return [business, faqPage(faqs, '/faq')]
     case '/services': return [business, serviceList]
     case '/on-site':  return [business, onSiteService, faqPage(onSiteFaqs, '/on-site')]

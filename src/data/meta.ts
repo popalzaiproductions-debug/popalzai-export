@@ -86,6 +86,13 @@ export const routeMeta: Record<string, RouteMeta> = {
   },
 }
 
+/**
+ * The markdown copy of a route, for AI agents (see scripts/agent-files.mjs).
+ * Follows the llms.txt convention: append `.md`, and use `index.md` where the
+ * URL has no file name.
+ */
+export const mdPathFor = (path: string) => (path === '/' ? '/index.md' : `${path}.md`)
+
 /** The complete <title> for a route. */
 export const titleFor = (m: RouteMeta) =>
   m.titleTag ?? (m.title === SITE ? m.title : `${m.title} — ${SITE}`)
