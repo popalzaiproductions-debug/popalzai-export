@@ -54,7 +54,7 @@ export default function Footer() {
             />
             <p className="prose-body" style={{ fontSize: '0.9375rem', maxWidth: '36ch', marginTop: '1.125rem' }}>
               Clothing manufacturing, uniforms and merch — from one sample to 10,000+ pieces. Made
-              in the UAE, with partner factories for volume. Based in Dubai.
+              in the UAE, with partner factories for volume. Based in Sharjah.
             </p>
           </div>
 

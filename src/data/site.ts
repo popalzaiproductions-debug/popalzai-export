@@ -24,9 +24,13 @@ export const LOCATION = 'United Arab Emirates'
  * Both stay hidden while empty — fill them in and they appear sitewide.
  * PHONE in international format, e.g. '+971 50 123 4567'.
  */
-export const CITY: string = 'Dubai'
-/** The district, for directory listings and the business schema only — the studio is private, so no street address is published. */
-export const AREA: string = 'Al Qusais'
+export const CITY: string = 'Sharjah'
+/**
+ * The district on the trade licence (SEDD, Sharjah), for directory listings and the
+ * business schema. The street address is used for Google/Bing verification only and
+ * is deliberately not published on the site.
+ */
+export const AREA: string = 'Al Musalla'
 export const PHONE: string = '+971 50 569 3732'
 /** wa.me link built from PHONE, or '' while PHONE is empty. */
 export const WHATSAPP = PHONE ? `https://wa.me/${PHONE.replace(/[^0-9]/g, '')}` : ''
@@ -61,7 +65,7 @@ export const nav = [
   { to: '/merchandise-printing-dubai', label: 'Merch & printing', header: false },
 ] as const
 
-/** "Dubai, United Arab Emirates" — or just the country while CITY is empty. */
+/** "Sharjah, United Arab Emirates" — or just the country while CITY is empty. */
 export const PLACE = CITY ? `${CITY}, ${LOCATION}` : LOCATION
 
 /* ------------------------------------------------------------------ *
@@ -454,7 +458,7 @@ export const faqs = [
   },
   {
     q: 'Do you serve all of the UAE?',
-    a: 'Yes. We are based in Dubai with production operated in the UAE. We conduct on-site measurements and deliver finished garments to all seven emirates — Abu Dhabi, Dubai, Sharjah, Ajman, Umm Al Quwain, Ras Al Khaimah and Fujairah.',
+    a: 'Yes. We are based in Sharjah with production operated in the UAE. We conduct on-site measurements and deliver finished garments to all seven emirates — Abu Dhabi, Dubai, Sharjah, Ajman, Umm Al Quwain, Ras Al Khaimah and Fujairah.',
   },
   {
     q: 'What happens when we hire new staff?',
@@ -659,7 +663,7 @@ export const producePending = [
 export const dubaiLead = {
   heading: 'Made-to-measure uniforms in Dubai',
   paragraphs: [
-    'Popalzai is a uniform and clothing production house based in Dubai. We measure your team at your property and draft patterns by hand for fitted programmes, or supply standard-size runs for large crews — no minimum order, and up to 10,000+ pieces.',
+    'Popalzai is a uniform and clothing production house based in Sharjah, working across Dubai. We measure your team at your property and draft patterns by hand for fitted programmes, or supply standard-size runs for large crews — no minimum order, and up to 10,000+ pieces.',
     'For hotels, restaurants and cafés, offices, clinics, construction and contracting crews, barbershops and event teams across Dubai — and for brands making their first collection.',
   ],
 }
@@ -809,10 +813,10 @@ export const categoryPages: Record<string, CategoryPageData> = {
   '/clothing-manufacturer-uae': {
     path: '/clothing-manufacturer-uae',
     label: 'Manufacturing',
-    meta: 'Dubai · all seven emirates',
+    meta: 'Sharjah · all seven emirates',
     heading: 'Clothing manufacturer in Dubai — from one sample to 10,000+ pieces',
     paragraphs: [
-      'Popalzai is a clothing manufacturer based in Dubai. We take a garment from specification and sample to a production run of any size — a single piece, a first drop for a new label, or a bulk order of 10,000+ pieces. There is no minimum order.',
+      'Popalzai is a clothing manufacturer based in Sharjah, serving Dubai and the rest of the UAE. We take a garment from specification and sample to a production run of any size — a single piece, a first drop for a new label, or a bulk order of 10,000+ pieces. There is no minimum order.',
       'Samples, made-to-measure and smaller runs are produced in our UAE studio. Large standard-size runs go through our partner factories overseas, managed by us from spec to delivery — one maker, whatever the volume.',
     ],
     secondary: { text: 'Services', to: '/services' },
@@ -1093,7 +1097,7 @@ export const categoryPages: Record<string, CategoryPageData> = {
   '/uniforms-dubai': {
     path: '/uniforms-dubai',
     label: 'Dubai',
-    meta: 'Based here · all seven emirates',
+    meta: 'Serving Dubai · all seven emirates',
     heading: dubaiLead.heading,
     paragraphs: [dubaiLead.paragraphs[0], dubaiLead.paragraphs[1]],
     secondary: { text: 'Services', to: '/services' },

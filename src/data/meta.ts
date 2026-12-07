@@ -32,20 +32,20 @@ export type RouteMeta = {
 export const routeMeta: Record<string, RouteMeta> = {
   '/': {
     title: SITE,
-    titleTag: 'Popalzai | Clothing Manufacturer & Uniform Supplier in Dubai, UAE',
+    titleTag: 'Popalzai | Clothing Manufacturer & Uniform Supplier in Sharjah & Dubai',
     description:
-      'Clothing manufacturer and uniform supplier in Dubai, UAE: private label, bulk runs of 10,000+ pieces, corporate and industrial uniforms, merch and made-to-measure. No minimum order.',
+      'Clothing manufacturer and uniform supplier in Sharjah, serving Dubai and the UAE: private label, bulk runs of 10,000+ pieces, corporate and industrial uniforms, merch and made-to-measure. No minimum order.',
   },
   '/about': {
     title: 'About',
     description:
-      'Popalzai is a Dubai-based clothing manufacturer and uniform maker — made to measure at its core, with private-label and bulk production of 10,000+ pieces for brands and businesses.',
+      'Popalzai is a Sharjah-based clothing manufacturer and uniform maker serving Dubai and all seven emirates — made to measure at its core, with private-label and bulk production of 10,000+ pieces for brands and businesses.',
   },
   '/services': {
     title: 'Uniform & Garment Production Services in Dubai, UAE',
     titleTag: 'Uniform & Garment Production in Dubai, UAE | Popalzai',
     description:
-      'Uniform programmes, private-label and bulk production, merch with embroidery and printing, private tailoring, new hire onboarding and lifetime alterations. Dubai-based, no minimum order.',
+      'Uniform programmes, private-label and bulk production, merch with embroidery and printing, private tailoring, new hire onboarding and lifetime alterations. Based in Sharjah, no minimum order.',
   },
   '/on-site': {
     title: 'Popalzai On-Site',

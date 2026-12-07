@@ -262,7 +262,7 @@ Every page below is linked as a clean markdown copy. The same page as HTML is at
 
 ### Key facts
 
-- Company: ${SITE}, also called Popalzai. A division of Wahat Al Zumord Clothes Trading. Based in ${s.AREA ? `${s.AREA}, ` : ''}${s.PLACE}; the studio is private and has no public street address.
+- Company: ${SITE}, also called Popalzai. A division of Wahat Al Zumord Clothes Trading. Licensed in Sharjah (SEDD) and based in ${s.AREA ? `${s.AREA}, ` : ''}${s.PLACE}, serving Dubai and all seven emirates; the street address is not published.
 - What it is: a full clothing manufacturer and uniform supplier, not only a tailoring studio. Made to measure is its signature; it also does private label, small batch, bulk production, uniforms of every kind and merch.
 - Lines of work: (1) clothing manufacturing for brands — samples, private label, small batch and bulk; (2) uniforms — hospitality and F&B, corporate office wear, medical scrubs, industrial workwear and coveralls for construction and contracting crews, barbershops, events; (3) branded merch with embroidery, screen and DTF printing — t-shirts, hoodies, polos, caps, tote bags; (4) ${s.ONSITE_NAME}, a full-time master tailor placed inside a hotel or other property on a monthly subscription.
 - Order size: no minimum order, for uniforms and for brands — from a single sample or one new hire's garment to single orders of 10,000+ pieces.
