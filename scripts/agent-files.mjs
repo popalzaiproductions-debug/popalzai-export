@@ -178,7 +178,7 @@ Popalzai's free online tool for turning a garment idea into a sample specificati
 3. **Upload your artwork** (PNG, JPG, SVG or WebP, up to 10 MB; a transparent PNG works best).
 4. **Place and size it** — pick a preset placement or drag and scale it. The tool reports the artwork's real width and height in centimetres, measured against a size-M garment, and warns when artwork runs outside the usual print area.
 5. **Pick the fit** (or the crown, for caps). It is recorded on the sheet rather than drawn.
-6. **Download your mock** — enter an email (name, quantity and notes are optional). You get a specification sheet, and Popalzai receives your email and the design details, then quotes from that spec. The artwork file itself stays on your device, so keep the original ready to send.
+6. **Download your mock** — enter an email (name, quantity and notes are optional). You get a specification sheet, and Popalzai receives your email, the design details, a copy of the mock and a preview-size copy of your artwork, then quotes from that spec. Keep the original artwork file ready for production.
 
 The visual is indicative. Final placement, scale and colour are confirmed at sampling.
 

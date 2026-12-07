@@ -476,9 +476,9 @@ export default function SampleMaker({ level = 2 }: Props) {
     return new Promise(resolve => canvas.toBlob(b => resolve(b), 'image/png'))
   }
 
-  async function downloadSheet() {
+  async function downloadSheet(): Promise<Blob | null> {
     const blob = await buildSheet()
-    if (!blob) return
+    if (!blob) return null
     const url = URL.createObjectURL(blob)
     const a = document.createElement('a')
     a.href = url
@@ -487,6 +487,34 @@ export default function SampleMaker({ level = 2 }: Props) {
     a.click()
     a.remove()
     setTimeout(() => URL.revokeObjectURL(url), 1000)
+    return blob
+  }
+
+  /**
+   * After an entry is saved to the Sheet, send its artwork and the mock that
+   * was just downloaded, so they land in Drive and get linked in that row.
+   * Nothing is shown for this either way: the entrant already has their mock,
+   * and a lost file only means we ask them for it.
+   */
+  async function sendFiles(entryId: string, artwork: string, mock: Blob | null) {
+    try {
+      const mockUrl = mock
+        ? await new Promise<string>((resolve, reject) => {
+            const fr = new FileReader()
+            fr.onload = () => resolve(String(fr.result))
+            fr.onerror = () => reject(fr.error)
+            fr.readAsDataURL(mock)
+          })
+        : ''
+      if (!artwork && !mockUrl) return
+      await fetch(ENTRY_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ kind: 'files', entryId, artwork, mock: mockUrl }),
+      })
+    } catch {
+      // Deliberately silent: see above.
+    }
   }
 
   /**
@@ -512,6 +540,13 @@ export default function SampleMaker({ level = 2 }: Props) {
     }
     setEmailInvalid(false)
     setSendState('sending')
+    const toSheet = Boolean(ENTRY_ENDPOINT)
+    // Ties the follow-up post with the artwork to this entry's row.
+    const entryId =
+      typeof crypto !== 'undefined' && 'randomUUID' in crypto
+        ? crypto.randomUUID()
+        : `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 12)}`
+    const artwork = !isText && art ? art.src : ''
     try {
       const payload = {
         _subject: `Sample maker — ${garment.name} ${view.label.toLowerCase()} / ${spec.label}`,
@@ -532,8 +567,8 @@ export default function SampleMaker({ level = 2 }: Props) {
         positionCm: `x ${round(box.x * garment.cmPerUnit)}, y ${round(box.y * garment.cmPerUnit)}`,
         artworkSupplied: art ? 'yes — uploaded to the sample maker' : 'no',
         notes,
+        ...(toSheet ? { entryId } : {}),
       }
-      const toSheet = Boolean(ENTRY_ENDPOINT)
       const res = await fetch(toSheet ? ENTRY_ENDPOINT : FORM_ENDPOINT, {
         method: 'POST',
         // Apps Script can't answer the CORS preflight a JSON content type
@@ -547,8 +582,9 @@ export default function SampleMaker({ level = 2 }: Props) {
       // The Sheet always answers 200 and reports in the body; Formspree uses status.
       const saved = toSheet ? res.ok && body?.ok === true : res.ok
       if (saved) {
-        await downloadSheet()
+        const mock = await downloadSheet()
         setSendState('sent')
+        if (toSheet) void sendFiles(entryId, artwork, mock)
         return
       }
       const emailRejected = toSheet
