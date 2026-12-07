@@ -8,7 +8,7 @@
  */
 import {
   EMAIL, INSTAGRAM, LOCATION, CITY, AREA, PHONE, WHATSAPP, ONSITE_NAME, SITE_DOMAIN,
-  faqs, services, onSiteFaqs, onSiteProvided, produceFaqs, dubaiFaqs, dubaiSectors,
+  faqs, services, onSiteFaqs, onSiteProvided, produceFaqs, categoryPages,
 } from './site'
 import { ORIGIN, SITE } from './meta'
 
@@ -45,7 +45,7 @@ const business: Json = {
   alternateName: 'Popalzai',
   slogan: 'Cut to the person, not the chart.',
   description:
-    'Uniform and clothing production based in Dubai, UAE: made-to-measure uniforms for hospitality groups, construction crews and other teams, and clothing production for brands — specification, sampling, fitting and production runs. Produced in-house.',
+    'Clothing manufacturer and uniform supplier based in Dubai, UAE. Private-label, small-batch and bulk clothing production with no minimum order and single orders of 10,000+ pieces; hospitality, corporate, medical and industrial uniforms, including workwear and coveralls; branded merchandise with embroidery, screen and DTF printing; and made-to-measure tailoring. Produced in the UAE, with partner factories overseas for large runs.',
   url: `${ORIGIN}/`,
   email: EMAIL,
   ...(PHONE ? { telephone: PHONE } : {}),
@@ -60,15 +60,39 @@ const business: Json = {
   },
   areaServed,
   knowsAbout: [
-    'Made-to-measure uniforms',
-    'Clothing production for brands',
-    'Garment sampling and prototyping',
-    'Hospitality uniforms',
-    'Workwear',
-    'Pattern drafting',
+    'Clothing manufacturing',
+    'Private label clothing',
+    'Bulk garment production',
     'Small-batch clothing production',
+    'Garment sampling and prototyping',
+    'Corporate uniforms',
+    'Hospitality uniforms',
+    'Medical scrubs',
+    'Industrial workwear',
+    'Coveralls',
+    'Made-to-measure uniforms',
+    'Embroidery',
+    'Screen printing',
+    'DTF printing',
+    'Corporate merchandise',
+    'Pattern drafting',
     'Tailoring',
   ],
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'What Popalzai makes',
+    itemListElement: Object.values(categoryPages)
+      .filter(p => p.path !== '/uniforms-dubai')
+      .map(p => ({
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Service',
+          name: p.service.name,
+          serviceType: p.service.serviceType,
+          url: ORIGIN + p.path,
+        },
+      })),
+  },
   ...(PHONE
     ? {
         contactPoint: {
@@ -145,18 +169,19 @@ const onSiteService: Json = {
   areaServed: area,
 }
 
-const dubaiService: Json = {
-  '@context': 'https://schema.org',
-  '@type': 'Service',
-  name: 'Made-to-measure uniforms in Dubai',
-  serviceType: 'Uniform production',
-  description:
-    'Made-to-measure uniforms for ' +
-    dubaiSectors.map(s => s.title.toLowerCase()).join(', ') +
-    ' in Dubai. Measured at your property, produced in-house in the UAE, no minimum order, free alterations for life.',
-  provider,
-  areaServed: [{ '@type': 'City', name: 'Dubai' }, ...areaServed],
-  url: `${ORIGIN}/uniforms-dubai`,
+/** The Service block for a category page (/uniforms-dubai and the like). */
+const categoryService = (path: string): Json => {
+  const p = categoryPages[path]
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: p.service.name,
+    serviceType: p.service.serviceType,
+    description: p.service.description,
+    provider,
+    areaServed: [{ '@type': 'City', name: 'Dubai' }, ...areaServed],
+    url: ORIGIN + path,
+  }
 }
 
 /** Every JSON-LD block for a route, business first. */
@@ -167,7 +192,10 @@ export function schemaFor(path: string): Json[] {
     case '/services': return [business, serviceList]
     case '/on-site':  return [business, onSiteService, faqPage(onSiteFaqs, '/on-site')]
     case '/produce':  return [business, faqPage(produceFaqs, '/produce')]
-    case '/uniforms-dubai': return [business, dubaiService, faqPage(dubaiFaqs, '/uniforms-dubai')]
-    default:          return [business]
+    default:
+      if (categoryPages[path]) {
+        return [business, categoryService(path), faqPage(categoryPages[path].faqs, path)]
+      }
+      return [business]
   }
 }

@@ -3,46 +3,42 @@ import Reveal from '../components/Reveal'
 import Section from '../components/Section'
 import SectionHead from '../components/SectionHead'
 import NumberedList from '../components/NumberedList'
-import {
-  EMAIL,
-  clients,
-  dubaiLead,
-  dubaiSectors,
-  dubaiIncluded,
-  dubaiFaqs,
-} from '../data/site'
+import { EMAIL, clients, categoryPages } from '../data/site'
 
 /**
- * /uniforms-dubai — the page for people searching for a uniform maker in
- * Dubai. Built from the same parts as /produce, so it reads as part of the
- * site rather than a bolted-on landing page. Copy lives in site.ts.
+ * The category pages — /uniforms-dubai, /clothing-manufacturer-uae,
+ * /uniform-suppliers-uae, /merchandise-printing-dubai. One page per thing
+ * people search for, built from the same parts as /produce so each reads as
+ * part of the site rather than a bolted-on landing page. Copy lives in
+ * `categoryPages` in site.ts.
  */
-export default function Dubai() {
+export default function CategoryPage({ path }: { path: string }) {
+  const page = categoryPages[path]
   return (
     <>
       {/* Lead */}
       <Section>
-        <SectionHead label="Dubai" meta="Based here · all seven emirates" />
+        <SectionHead label={page.label} meta={page.meta} />
 
         <div className="grid lg:grid-cols-12 gap-10 lg:gap-16 items-end">
           <div className="lg:col-span-8">
             <Reveal>
               <h1 style={{ fontSize: 'clamp(2rem, 5vw, 4rem)', lineHeight: 1.02, marginBottom: '2rem' }}>
-                {dubaiLead.heading}
+                {page.heading}
               </h1>
               <p className="prose-body" style={{ fontSize: '1.0625rem', maxWidth: '58ch' }}>
-                {dubaiLead.paragraphs[0]}
+                {page.paragraphs[0]}
               </p>
             </Reveal>
           </div>
           <div className="lg:col-span-4">
             <Reveal delay={0.1}>
               <p className="prose-body" style={{ fontSize: '0.9375rem', marginBottom: '1.5rem' }}>
-                {dubaiLead.paragraphs[1]}
+                {page.paragraphs[1]}
               </p>
               <div className="flex flex-wrap" style={{ gap: '0.75rem' }}>
                 <Link to="/inquiry" className="btn">Start a project</Link>
-                <Link to="/services" className="btn btn-outline">Services</Link>
+                <Link to={page.secondary.to} className="btn btn-outline">{page.secondary.text}</Link>
               </div>
             </Reveal>
           </div>
@@ -51,12 +47,12 @@ export default function Dubai() {
 
       {/* What's included */}
       <Section tone="dim" pad="5rem">
-        <SectionHead label="Every programme" meta={`${dubaiIncluded.length} commitments`} />
+        <SectionHead label={page.includedLabel} meta={`${page.included.length} commitments`} />
         <dl
           className="grid md:grid-cols-2 lg:grid-cols-3"
           style={{ margin: 0, gap: '2rem 3rem' }}
         >
-          {dubaiIncluded.map((item, i) => (
+          {page.included.map((item, i) => (
             <Reveal key={item.term} delay={(i % 3) * 0.05}>
               <dt className="mono" style={{ fontSize: '0.9375rem', letterSpacing: '-0.02em', marginBottom: '0.5rem' }}>
                 {item.term}
@@ -71,14 +67,14 @@ export default function Dubai() {
 
       {/* Who we dress */}
       <Section tone="black">
-        <SectionHead label="Who we dress in Dubai" meta={`${dubaiSectors.length} sectors`} />
+        <SectionHead label={page.listLabel} meta={`${page.items.length} ${path === '/uniforms-dubai' ? 'sectors' : 'categories'}`} />
 
         <div className="grid lg:grid-cols-12 gap-12 lg:gap-20">
           <div className="lg:col-span-4">
             <div className="sticky-col">
               <Reveal>
                 <h2 className="h-section" style={{ marginBottom: '1.5rem' }}>
-                  Uniforms for the teams that keep Dubai running.
+                  {page.listHeading}
                 </h2>
                 <p className="prose-body" style={{ fontSize: '0.9375rem' }}>
                   Clients include {clients.slice(0, 4).map(c => c.short ?? c.name).join(', ')} —{' '}
@@ -89,22 +85,16 @@ export default function Dubai() {
           </div>
 
           <NumberedList
-            items={dubaiSectors.map(s => ({
+            items={page.items.map(s => ({
               num: s.num,
               title: s.title,
               body: (
                 <p className="prose-body" style={{ fontSize: '0.9375rem' }}>
                   {s.body}
-                  {s.num === '01' && (
+                  {s.link && (
                     <>
                       {' '}
-                      <Link to="/on-site" className="prose-link">How On-Site works</Link>.
-                    </>
-                  )}
-                  {s.num === '06' && (
-                    <>
-                      {' '}
-                      <Link to="/produce" className="prose-link">How production works</Link>.
+                      <Link to={s.link.to} className="prose-link">{s.link.text}</Link>.
                     </>
                   )}
                 </p>
@@ -116,21 +106,21 @@ export default function Dubai() {
 
       {/* Frequently asked */}
       <Section>
-        <SectionHead label="Frequently asked" meta={`${dubaiFaqs.length} questions`} />
+        <SectionHead label="Frequently asked" meta={`${page.faqs.length} questions`} />
 
         <div className="grid lg:grid-cols-12 gap-12 lg:gap-20">
           <div className="lg:col-span-4">
             <Reveal>
-              <h2 className="h-section">Uniforms in Dubai, answered.</h2>
+              <h2 className="h-section">{page.faqHeading}</h2>
             </Reveal>
           </div>
 
           <dl className="lg:col-span-8" style={{ margin: 0 }}>
-            {dubaiFaqs.map((faq, i) => (
+            {page.faqs.map((faq, i) => (
               <Reveal
                 key={faq.q}
                 delay={0.04}
-                className={'rule-top' + (i === dubaiFaqs.length - 1 ? ' rule-bottom' : '')}
+                className={'rule-top' + (i === page.faqs.length - 1 ? ' rule-bottom' : '')}
                 style={{ paddingBlock: '1.75rem' }}
               >
                 <dt
@@ -153,11 +143,12 @@ export default function Dubai() {
         <Reveal>
           <div className="grid lg:grid-cols-12 gap-8 items-end">
             <div className="lg:col-span-6">
-              <h2 style={{ fontSize: 'clamp(1.75rem, 4vw, 3rem)' }}>Measured in Dubai. Made for the person.</h2>
+              <h2 style={{ fontSize: 'clamp(1.75rem, 4vw, 3rem)' }}>{page.close.heading}</h2>
             </div>
             <div className="lg:col-span-6 flex flex-wrap lg:justify-end items-center" style={{ gap: '1.5rem' }}>
-              <Link to="/inquiry" className="link-underline">Start a project</Link>
-              <Link to="/process" className="link-underline">How it works</Link>
+              {page.close.links.map(l => (
+                <Link key={l.to} to={l.to} className="link-underline">{l.text}</Link>
+              ))}
               <a href={`mailto:${EMAIL}`} className="link-underline">{EMAIL}</a>
             </div>
           </div>

@@ -91,7 +91,7 @@ td.addRule('step-number', {
   replacement: () => '',
 })
 
-// Spec strips ("26 measurements · Graded: never") and section labels
+// Spec strips ("26 measurements · 1 to 10,000+ pcs") and section labels
 // ("Process · 5 steps") are rows of spans with no separator in the markup.
 td.addRule('frame-bar', {
   filter: n => /\b(frame-bar|section-head)\b/.test(n.getAttribute?.('class') ?? ''),
@@ -228,7 +228,7 @@ for (const p of pages) {
     `---\n\n` +
     `${p.body}\n\n` +
     `---\n\n` +
-    `${SITE} — uniforms for teams and clothing production for brands, made in-house in the UAE. ` +
+    `${SITE} — clothing manufacturer and uniform supplier: private label, bulk runs of 10,000+ pieces, uniforms of every kind, merch and made-to-measure, with no minimum order. ` +
     `Based in ${s.PLACE}, serving all seven emirates. ${contactLine}\n\n` +
     `Guide to this site for AI agents: ${ORIGIN}/llms.txt\n`
   const out = join(dist, mdPathFor(p.path))
@@ -245,10 +245,10 @@ for (const p of pages) {
  * ------------------------------------------------------------------ */
 
 const summary =
-  `${SITE} (Popalzai) is a uniform and clothing production company based in ${s.PLACE}. ` +
-  `It makes made-to-measure uniforms for teams — hotels, construction and contracting crews, barbershops and event companies — ` +
-  `and produces clothing for brands, taking independent labels and first-time founders from specification and sample through fitting to production. ` +
-  `Everything is drafted, sampled and produced in-house in the UAE, with no minimum order for uniforms, across all seven emirates.`
+  `${SITE} (Popalzai) is a clothing manufacturer and uniform supplier based in ${s.PLACE}, serving all seven emirates. ` +
+  `It covers the whole range: samples, private-label and small-batch production for brands, bulk standard-size runs of 10,000+ pieces, ` +
+  `hospitality, corporate, medical and industrial uniforms (including workwear and coveralls), branded merch with embroidery, screen and DTF printing, ` +
+  `and made-to-measure tailoring. There is no minimum order. Samples, made-to-measure and smaller runs are produced in the UAE; large runs go through partner factories overseas, managed by Popalzai end to end.`
 
 const link = (path, label, note) => `- [${label}](${mdPathFor(path).slice(1)}): ${note}`
 
@@ -263,13 +263,15 @@ Every page below is linked as a clean markdown copy. The same page as HTML is at
 ### Key facts
 
 - Company: ${SITE}, also called Popalzai. A division of Wahat Al Zumord Clothes Trading. Based in ${s.AREA ? `${s.AREA}, ` : ''}${s.PLACE}; the studio is private and has no public street address.
-- Two lines of work: made-to-measure uniforms for teams, and clothing production for brands. A third service, ${s.ONSITE_NAME}, places a full-time master tailor inside a hotel or other property on a monthly subscription.
-- Minimum order: none for uniforms — from a single garment for one new hire to a full staff rollout. Brands can start from a single sample.
-- Fit: every wearer is measured individually (26 measurements per person, on site or in the studio). Patterns are drafted by hand, never graded from a size chart, and archived indefinitely.
-- Lead times: measurement can usually be scheduled within a week; production takes 2–3 weeks from measurement for most orders and up to 6 weeks for large programmes; single rush replacements in about a week; new hires added to an existing programme in two weeks.
+- What it is: a full clothing manufacturer and uniform supplier, not only a tailoring studio. Made to measure is its signature; it also does private label, small batch, bulk production, uniforms of every kind and merch.
+- Lines of work: (1) clothing manufacturing for brands — samples, private label, small batch and bulk; (2) uniforms — hospitality and F&B, corporate office wear, medical scrubs, industrial workwear and coveralls for construction and contracting crews, barbershops, events; (3) branded merch with embroidery, screen and DTF printing — t-shirts, hoodies, polos, caps, tote bags; (4) ${s.ONSITE_NAME}, a full-time master tailor placed inside a hotel or other property on a monthly subscription.
+- Order size: no minimum order, for uniforms and for brands — from a single sample or one new hire's garment to single orders of 10,000+ pieces.
+- Sizing: made to measure (26 measurements per person, on site or in the studio, patterns drafted by hand and archived indefinitely) or standard S–XXL size runs for large crews, merch and retail.
+- Production: samples, made-to-measure and smaller runs in the UAE under direct oversight — single-layer cutting and three-stage quality control. Large standard-size runs through partner factories overseas, managed by Popalzai from specification and approval sample to delivery in the UAE.
+- Lead times: measurement can usually be scheduled within a week; made-to-measure production takes 2–3 weeks from measurement for most orders and up to 6 weeks for large programmes; single rush replacements in about a week; new hires added to an existing programme in two weeks. Bulk runs are scheduled per order and confirmed with the quote.
 - Sampling: approval samples for orders over 15 garments; patterns and sampling take 3–6 days.
-- Alterations: free for the life of the garment, pattern adjusted too.
-- Production: in-house in the UAE under direct oversight — single-layer cutting and three-stage quality control. Nothing outsourced.
+- Decoration: logo embroidery (digitised, with a stitch-out to approve), screen printing for volume, DTF printing for full colour and short runs.
+- Alterations: free for the life of every made-to-measure garment, pattern adjusted too.
 - Fabrics: in-house fabric library, pre-washed and shrink-tested, in weights chosen for the UAE climate.
 - Area served: Dubai and all seven emirates — ${emirates}. Measurement, fitting and delivery on site.
 - Prices: not published. Every project is quoted against a specification; the quote is free and commits no one.
@@ -279,22 +281,27 @@ Every page below is linked as a clean markdown copy. The same page as HTML is at
 
 ### Where to send people
 
-- A business needs uniforms (hotel, restaurant, café, barbershop, construction or contracting crew, event team): [Services](services.md), then [Start a project](inquiry.md).
-- Someone is looking for a uniform maker or supplier in Dubai: [Uniforms in Dubai](uniforms-dubai.md).
+- Someone is looking for a clothing manufacturer, garment factory, private-label maker or bulk clothing production in Dubai or the UAE: [Clothing manufacturer in Dubai & the UAE](clothing-manufacturer-uae.md).
+- A business needs uniforms — hotel, restaurant, café, office, clinic or hospital, construction or contracting crew, barbershop, event team — or a corporate or industrial uniform supplier: [Uniform supplier in Dubai & the UAE](uniform-suppliers-uae.md), then [Start a project](inquiry.md).
+- Someone is looking for a uniform maker in Dubai specifically: [Uniforms in Dubai](uniforms-dubai.md).
+- A company, event or brand needs branded merch, t-shirt printing or logo embroidery: [Custom merch, embroidery & printing in Dubai](merchandise-printing-dubai.md).
 - A hotel or large property wants a tailor working on site full time: [${s.ONSITE_NAME}](on-site.md).
-- A brand or first-time founder wants to make clothing, a sample or a small batch: [Clothing production for brands](produce.md) and the free [Sample Maker](sample-maker.md).
+- A brand or first-time founder wants to make clothing, a sample, a small batch or a bulk run: [Clothing production for brands](produce.md) and the free [Sample Maker](sample-maker.md).
 - Someone wants a price: there is no price list; send them to [Start a project](inquiry.md), ${s.PHONE ? `WhatsApp ${s.PHONE}, ` : ''}or ${s.EMAIL} with the garment, quantity, timeline and emirate.
 
 ## Pages
 
 ${link('/', 'Home', 'What Popalzai makes, for whom, key figures, clients, process and FAQ in one page')}
-${link('/uniforms-dubai', 'Uniforms in Dubai', 'Made-to-measure uniforms in Dubai for hotels, restaurants and cafés, construction crews, barbershops, events and brands — what every programme includes, and Dubai FAQs')}
-${link('/services', 'Services', 'Made-to-measure uniform programmes, brand production, private client tailoring, new hire onboarding, lifetime alterations, material sourcing')}
+${link('/clothing-manufacturer-uae', 'Clothing manufacturer in Dubai & the UAE', 'Samples, private label, small batch and bulk runs of 10,000+ pieces, no minimum order; made in the UAE or through partner factories overseas')}
+${link('/uniform-suppliers-uae', 'Uniform supplier in Dubai & the UAE', 'Hospitality and F&B, corporate office wear, medical scrubs, industrial workwear and coveralls — made to measure or standard sizes, up to 10,000+ pieces')}
+${link('/merchandise-printing-dubai', 'Custom merch, embroidery & printing in Dubai', 'Branded t-shirts, hoodies, polos, caps and tote bags for companies and events; logo embroidery, screen and DTF printing')}
+${link('/uniforms-dubai', 'Uniforms in Dubai', 'Uniforms in Dubai for hotels, restaurants, offices, clinics, construction crews, barbershops, events and brands — what every programme includes, and Dubai FAQs')}
+${link('/services', 'Services', 'Uniform programmes, brand and private-label production, bulk and overseas production, merch with embroidery and printing, private client tailoring, new hire onboarding, lifetime alterations, material sourcing')}
 ${link('/on-site', s.ONSITE_NAME, 'A master tailor placed full time inside your property on a monthly subscription — visa, sponsorship, machinery and materials handled by Popalzai')}
 ${link('/produce', 'Clothing production for brands', 'How to produce a clothing line in the UAE: specification, sample, fitting, production, and what drives cost and time')}
-${link('/work', 'Clients and work', 'Client index: hotels, construction, barbershops, events and independent labels')}
+${link('/work', 'Clients and work', 'Client index: hotels, construction and contracting, F&B, barbershops, events and independent labels')}
 ${link('/process', 'Process', 'Five steps from free consultation to delivery and fitting')}
-${link('/faq', 'FAQ', 'Minimum order, lead times, coverage of the emirates, new hires, alterations, why local over overseas')}
+${link('/faq', 'FAQ', 'Minimum order, largest order, standard sizes or made to measure, uniform types, embroidery and printing, lead times, coverage of the emirates, local and overseas production')}
 ${link('/about', 'About', 'Who Popalzai is and how it works')}
 
 ## Tools

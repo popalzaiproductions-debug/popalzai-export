@@ -31,8 +31,8 @@ export default function Services({ limit, level = 2, index }: Props) {
           </Reveal>
           <Reveal delay={0.08}>
             <p className="prose-body" style={{ fontSize: '1rem', maxWidth: '42ch' }}>
-              From a single replacement garment to a full staff rollout, we take programmes of any
-              scale — without minimums, and without compromising the fit at either end.
+              From a single replacement garment to a 10,000-piece run, we take work of any scale —
+              without minimums, and without compromising the fit at either end.
             </p>
           </Reveal>
         </div>

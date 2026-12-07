@@ -56,6 +56,9 @@ export const nav = [
   { to: '/produce',  label: 'For brands', header: true },
   { to: '/faq',      label: 'FAQ', header: true },
   { to: '/uniforms-dubai', label: 'Uniforms in Dubai', header: false },
+  { to: '/clothing-manufacturer-uae', label: 'Clothing manufacturing', header: false },
+  { to: '/uniform-suppliers-uae', label: 'Uniform supply', header: false },
+  { to: '/merchandise-printing-dubai', label: 'Merch & printing', header: false },
 ] as const
 
 /** "Dubai, United Arab Emirates" — or just the country while CITY is empty. */
@@ -239,9 +242,9 @@ export const clients: Client[] = [
  */
 export const glance = [
   { value: 'None',    label: 'Minimum order' },
-  { value: '1 piece', label: 'Brands can start from a single sample' },
-  { value: '2–3 wks', label: 'Most orders · up to 6 for large programmes' },
-  { value: 'Free',    label: 'Alterations for life' },
+  { value: '10,000+', label: 'Pieces per order · from a single sample up' },
+  { value: '2–3 wks', label: 'Most made-to-measure orders · bulk quoted per run' },
+  { value: 'Free',    label: 'Alterations for life on made-to-measure' },
   { value: '7 / 7',   label: 'Emirates covered' },
 ]
 
@@ -257,33 +260,59 @@ export type Service = {
 export const services: Service[] = [
   {
     num: '01',
-    title: 'Made-to-Measure Programs',
-    tag: '2–3 weeks · up to 6 for large programmes',
+    title: 'Uniform Programmes',
+    tag: 'Made to measure or standard sizes',
     description:
-      'Complete garment programmes for new openings, brand launches, or private wardrobe builds. Individual measurement sessions, sample approvals, and full production with individual labelling.',
+      'Complete uniform programmes for hospitality, corporate, medical and industrial teams — new openings or existing staff. Made to measure from individual sessions, or in standard sizes for large crews, with sample approval and individual labelling.',
     features: [
-      'Individual 26-point measurement',
+      'Individual 26-point measurement, or S–XXL size runs',
       'Pattern drafting & indefinite storage',
-      '2–3 weeks; up to 6 for large programmes',
+      '2–3 weeks for most made-to-measure orders',
       'No minimum order',
     ],
   },
   {
     num: '02',
-    title: 'Brand Production',
-    tag: 'Sample to production',
+    title: 'Brand & Private-Label Production',
+    tag: 'Sample to 10,000+ pieces',
     description:
-      'Clothing production for brands — independent labels, first-time founders and growing names. Specification, sampling, fitting and production runs, made here with consistent quality.',
+      'Clothing production for brands — independent labels, retailers, first-time founders and growing names. Specification, sampling, fitting and production runs under your own label, with no minimum order.',
     features: [
       'Start from a tech pack or the Sample Maker',
       'Custom pattern drafting',
       'Sample prototyping and fitting',
-      'Function & wear testing',
+      'No minimum order',
       'Your design stays yours',
     ],
   },
   {
     num: '03',
+    title: 'Bulk & Overseas Production',
+    tag: 'Up to 10,000+ pieces',
+    description:
+      'Standard-size runs for workwear, merch and retail — produced in the UAE, or through our partner factories overseas when the volume calls for it. One point of contact from specification and approval sample to delivery in the UAE.',
+    features: [
+      'S–XXL size runs',
+      'Orders of 10,000+ pieces',
+      'Partner factories for volume',
+      'Approval sample before the run',
+    ],
+  },
+  {
+    num: '04',
+    title: 'Merch, Embroidery & Printing',
+    tag: 'Tees · hoodies · totes · caps',
+    description:
+      'Branded merchandise for companies, events and brands, with logos embroidered or printed — screen printing for volume, DTF for full colour and short runs.',
+    features: [
+      'Logo embroidery',
+      'Screen & DTF printing',
+      'Event & corporate merch',
+      'No minimum order',
+    ],
+  },
+  {
+    num: '05',
     title: 'Private Client Tailoring',
     tag: 'By appointment',
     description:
@@ -296,7 +325,7 @@ export const services: Service[] = [
     ],
   },
   {
-    num: '04',
+    num: '06',
     title: 'New Hire & Team Onboarding',
     tag: 'Additions in 2 weeks',
     description:
@@ -309,11 +338,11 @@ export const services: Service[] = [
     ],
   },
   {
-    num: '05',
+    num: '07',
     title: 'Alterations & Maintenance',
     tag: 'Free for life',
     description:
-      'Lifetime alterations on every garment we produce. Pattern adjustments stored indefinitely — weight changes, comfort refinements, wear-test feedback.',
+      'Lifetime alterations on every made-to-measure garment we produce. Pattern adjustments stored indefinitely — weight changes, comfort refinements, wear-test feedback.',
     features: [
       'Free alterations for life',
       'Pattern adjustments stored',
@@ -322,7 +351,7 @@ export const services: Service[] = [
     ],
   },
   {
-    num: '06',
+    num: '08',
     title: 'Material Sourcing & Development',
     tag: 'Pre-washed · shrink-tested',
     description:
@@ -397,19 +426,35 @@ export const process: Step[] = [
 export const faqs = [
   {
     q: 'What is your minimum order?',
-    a: 'There is no minimum. We regularly produce single garments for individual new hires at established clients, as well as full staff complements for new openings.',
+    a: 'There is no minimum — for uniforms or for brands. We regularly produce single garments for individual new hires and single samples for new labels, and at the other end take runs of 10,000+ pieces.',
+  },
+  {
+    q: 'What is the largest order you can take?',
+    a: 'Single orders of 10,000+ pieces. Large standard-size runs are produced through our partner factories overseas, and we manage the order end to end — specification, approval sample, production and delivery in the UAE.',
+  },
+  {
+    q: 'Do you make standard sizes, or only made to measure?',
+    a: 'Both. Made to measure is our signature — 26 measurements per person, patterns archived for every reorder. For large crews, merch and retail runs we produce in standard S–XXL sizes.',
+  },
+  {
+    q: 'What kinds of uniforms do you make?',
+    a: 'Hospitality and F&B uniforms, corporate office wear, medical scrubs, and industrial workwear and coveralls for construction and contracting crews — plus team uniforms for barbershops, salons, events and venues.',
   },
   {
     q: 'Do you produce clothing for brands?',
-    a: 'Yes. Alongside uniforms, we produce for independent labels and first-time founders — specification, sample, fitting and production, all here in the UAE. You don’t need a tech pack to start: the Sample Maker produces a workable spec from a garment choice and your artwork. Your design stays yours.',
+    a: 'Yes. Alongside uniforms, we produce for independent labels, retailers and first-time founders — from a single sample to private-label and bulk runs, with no minimum order. You don’t need a tech pack to start: the Sample Maker produces a workable spec from a garment choice and your artwork. Your design stays yours.',
+  },
+  {
+    q: 'Do you do embroidery, printing and merch?',
+    a: 'Yes. Logo embroidery, screen and DTF printing, and branded merch for companies and events — t-shirts, hoodies, polos, caps and tote bags.',
   },
   {
     q: 'How long does the process take?',
-    a: 'Measurement sessions can usually be scheduled within a week. Production takes 2–3 weeks from measurement for most orders, and up to 6 weeks for large programmes. Rush orders for single replacements can be accommodated in about a week.',
+    a: 'Measurement sessions can usually be scheduled within a week. Production takes 2–3 weeks from measurement for most made-to-measure orders, and up to 6 weeks for large programmes. Rush orders for single replacements can be accommodated in about a week. Bulk runs are scheduled per order and confirmed with the quote.',
   },
   {
     q: 'Do you serve all of the UAE?',
-    a: 'Yes. We are based in the UAE with production operated locally. We conduct on-site measurements and deliver finished garments to all seven emirates — Abu Dhabi, Dubai, Sharjah, Ajman, Umm Al Quwain, Ras Al Khaimah and Fujairah.',
+    a: 'Yes. We are based in Dubai with production operated in the UAE. We conduct on-site measurements and deliver finished garments to all seven emirates — Abu Dhabi, Dubai, Sharjah, Ajman, Umm Al Quwain, Ras Al Khaimah and Fujairah.',
   },
   {
     q: 'What happens when we hire new staff?',
@@ -417,11 +462,11 @@ export const faqs = [
   },
   {
     q: 'Are alterations really included?',
-    a: 'Yes. Weight fluctuations, adjustments for comfort, and refinements after wear-testing are all covered. We adjust both the pattern and the garment at no additional cost.',
+    a: 'Yes, on every made-to-measure garment. Weight fluctuations, adjustments for comfort, and refinements after wear-testing are all covered. We adjust both the pattern and the garment at no additional cost.',
   },
   {
-    q: 'Why not just order from overseas?',
-    a: 'Overseas manufacturing means long lead times, high minimums, and no recourse when a run comes back wrong. Local jobbing shops are quicker but inconsistent between batches. We produce locally under direct oversight, which is what lets us offer no minimums, lifetime alterations, and a pattern archive.',
+    q: 'Do you produce in the UAE or overseas?',
+    a: 'Both. Made-to-measure, samples and smaller runs are produced locally under direct oversight — that is what lets us offer no minimums, lifetime alterations and a pattern archive. For large standard-size runs we use partner factories overseas, so the price works at volume, and we manage the order from spec to delivery in the UAE.',
   },
 ]
 
@@ -520,6 +565,11 @@ export const produceStages: ProduceStage[] = [
       [
         'Once the sample is approved, production is repetition with discipline: the same garment, made to the same standard, at quantity.',
       ],
+      [
+        'There is no minimum order, and no ceiling that should worry a growing brand: runs go from a handful of pieces to 10,000+. Smaller runs are made here in the UAE; large standard-size runs can go through our partner factories overseas, managed by us end to end. ',
+        { text: 'More on manufacturing at volume', to: '/clothing-manufacturer-uae' },
+        '.',
+      ],
     ],
   },
 ]
@@ -552,7 +602,15 @@ export const produceFaqs = [
   },
   {
     q: 'Can you produce just one piece?',
-    a: 'Yes. Made-to-measure is the core of what we do — single garments, small runs, and full programs are all normal work here.',
+    a: 'Yes. Single garments, small batches and full production runs are all normal work here.',
+  },
+  {
+    q: 'Is there a minimum order for brands?',
+    a: 'No. Start with a single sample, then scale to a small batch or a bulk run of 10,000+ pieces when you are ready.',
+  },
+  {
+    q: 'Do you do private label?',
+    a: 'Yes. We produce under your brand — your design, your artwork, your label.',
   },
   {
     q: 'Who owns my design?',
@@ -579,11 +637,6 @@ export const producePending = [
     question: 'Typical sample turnaround from an approved spec.',
   },
   {
-    where: 'Stage 04 — Production',
-    question:
-      'Does "no minimums" apply to brand production, or only to made-to-measure? The sitewide FAQ states no minimum; the source copy queried whether that holds for brand runs, so the claim is off this page until confirmed.',
-  },
-  {
     where: 'How long it takes',
     question: 'End-to-end range from approved spec to delivered production run.',
   },
@@ -606,16 +659,17 @@ export const producePending = [
 export const dubaiLead = {
   heading: 'Made-to-measure uniforms in Dubai',
   paragraphs: [
-    'Popalzai is a uniform and clothing production house based in Dubai. We measure your team at your property, draft every pattern by hand, and produce in-house in the UAE — no minimum order, no standard sizes.',
-    'For hotels, restaurants and cafés, construction and contracting crews, barbershops and event teams across Dubai — and for brands making their first collection.',
+    'Popalzai is a uniform and clothing production house based in Dubai. We measure your team at your property and draft patterns by hand for fitted programmes, or supply standard-size runs for large crews — no minimum order, and up to 10,000+ pieces.',
+    'For hotels, restaurants and cafés, offices, clinics, construction and contracting crews, barbershops and event teams across Dubai — and for brands making their first collection.',
   ],
 }
 
-export const dubaiSectors = [
+export const dubaiSectors: CategoryItem[] = [
   {
     num: '01',
     title: 'Hotels & hospitality',
     body: 'Front of house, housekeeping, kitchen and F&B — full programmes for new openings and existing teams. For enough volume, a resident tailor with Popalzai On-Site.',
+    link: { text: 'How On-Site works', to: '/on-site' },
   },
   {
     num: '02',
@@ -624,31 +678,44 @@ export const dubaiSectors = [
   },
   {
     num: '03',
-    title: 'Construction & contracting',
-    body: 'Workwear for site crews and supervisors, made to each person’s measurements rather than a size run.',
+    title: 'Offices & corporate',
+    body: 'Shirts, blazers and staff wear for offices, reception and client-facing teams, in your colours and with your logo.',
   },
   {
     num: '04',
+    title: 'Clinics & medical',
+    body: 'Scrubs and staff uniforms for clinics, hospitals and healthcare teams.',
+  },
+  {
+    num: '05',
+    title: 'Construction & contracting',
+    body: 'Workwear and coveralls for site crews and supervisors — standard sizes at volume for large crews, or made to measure.',
+    link: { text: 'Industrial workwear', to: '/uniform-suppliers-uae' },
+  },
+  {
+    num: '06',
     title: 'Barbershops & salons',
     body: 'Team uniforms that carry your brand — from one new barber to the whole shop, with no minimum order.',
   },
   {
-    num: '05',
+    num: '07',
     title: 'Events & entertainment',
-    body: 'Uniforms for event and venue teams, scheduled back from your opening date.',
+    body: 'Uniforms and merch for event and venue teams, scheduled back from your opening date.',
+    link: { text: 'Merch & printing', to: '/merchandise-printing-dubai' },
   },
   {
-    num: '06',
+    num: '08',
     title: 'Clothing brands',
-    body: 'Independent labels and first-time founders in Dubai: specification, sample, fitting and production, under one roof.',
+    body: 'Independent labels and first-time founders in Dubai: specification, sample, fitting and production, from one piece to bulk runs.',
+    link: { text: 'How production works', to: '/produce' },
   },
 ]
 
 /** What every Dubai programme includes. Each line is a commitment made sitewide. */
 export const dubaiIncluded = [
   { term: 'Measured on site', value: '26 measurements per person, at your property in Dubai, scheduled around your service hours.' },
-  { term: 'No minimum', value: 'A single garment for one new hire, or a full staff rollout.' },
-  { term: '2–3 weeks', value: 'From measurement for most orders; up to 6 for large programmes.' },
+  { term: 'No minimum', value: 'A single garment for one new hire, or 10,000+ pieces for a full workforce.' },
+  { term: '2–3 weeks', value: 'From measurement for most made-to-measure orders; up to 6 for large programmes.' },
   { term: 'New hires', value: 'Added to your programme in two weeks, matched to what the team already wears.' },
   { term: 'Alterations', value: 'Free for the life of the garment.' },
   { term: 'Delivery', value: 'Individually packaged, with an optional fitting at your property.' },
@@ -665,7 +732,7 @@ export const dubaiFaqs = [
   },
   {
     q: 'Is there a minimum order?',
-    a: 'No. A single garment for one new hire is normal work here, as is a full staff complement for a new opening.',
+    a: 'No. A single garment for one new hire is normal work here, as is a full staff complement for a new opening — and orders of 10,000+ pieces for large crews.',
   },
   {
     q: 'How much do uniforms cost in Dubai?',
@@ -676,8 +743,8 @@ export const dubaiFaqs = [
     a: 'Yes. We measure and deliver in all seven emirates — Abu Dhabi, Sharjah, Ajman, Umm Al Quwain, Ras Al Khaimah and Fujairah as well as Dubai.',
   },
   {
-    q: 'Why a local maker rather than ordering from overseas?',
-    a: 'Overseas manufacturing means long lead times, high minimums and no recourse when a run comes back wrong. Producing locally under direct oversight is what lets us offer no minimums, lifetime alterations and a pattern archive your new hires are made from.',
+    q: 'Do you produce in Dubai or overseas?',
+    a: 'Both. Fitted programmes are measured in Dubai and made in our UAE studio, which is what makes lifetime alterations and a pattern archive possible. Large standard-size runs — coveralls and workwear for big crews — go through our partner factories overseas, managed by us end to end.',
   },
 ]
 
@@ -687,7 +754,370 @@ export const projectTypes = [
   'Uniform programme — new opening',
   'Uniform programme — existing team',
   'Brand production / small batch',
+  'Bulk or private-label production',
+  'Corporate, medical or industrial uniforms',
+  'Merch, embroidery & printing',
   'Private client commission',
   'New hire additions',
   'Something else',
 ]
+
+/* ------------------------------------------------------------------ *
+ * Category pages — one layout, one entry per search people make.
+ *
+ * Google's AI answers sort UAE garment makers into buckets: bulk
+ * manufacturers, private-label and small-batch factories, corporate and
+ * industrial uniform suppliers, merch and printing. Each page below puts
+ * Popalzai squarely in one bucket, in the words people search with.
+ *
+ * Every claim here was confirmed by Majid (Dec 2026): no minimum for
+ * uniforms or brands, single orders of 10,000+ pieces, standard S–XXL runs
+ * as well as made to measure, partner factories overseas for volume,
+ * embroidery / screen / DTF printing, corporate and event merch, and
+ * hospitality, corporate, medical and industrial uniforms. Don't add a
+ * claim the rest of the site doesn't make.
+ * ------------------------------------------------------------------ */
+
+export type CategoryItem = {
+  num: string
+  title: string
+  body: string
+  /** An in-site link appended to the body. */
+  link?: { text: string; to: string }
+}
+
+export type CategoryPageData = {
+  path: string
+  label: string
+  meta: string
+  heading: string
+  paragraphs: [string, string]
+  secondary: { text: string; to: string }
+  includedLabel: string
+  included: { term: string; value: string }[]
+  listLabel: string
+  listHeading: string
+  items: CategoryItem[]
+  faqHeading: string
+  faqs: { q: string; a: string }[]
+  close: { heading: string; links: { text: string; to: string }[] }
+  /** For the page's Service structured data. */
+  service: { name: string; serviceType: string; description: string }
+}
+
+export const categoryPages: Record<string, CategoryPageData> = {
+  '/clothing-manufacturer-uae': {
+    path: '/clothing-manufacturer-uae',
+    label: 'Manufacturing',
+    meta: 'Dubai · all seven emirates',
+    heading: 'Clothing manufacturer in Dubai — from one sample to 10,000+ pieces',
+    paragraphs: [
+      'Popalzai is a clothing manufacturer based in Dubai. We take a garment from specification and sample to a production run of any size — a single piece, a first drop for a new label, or a bulk order of 10,000+ pieces. There is no minimum order.',
+      'Samples, made-to-measure and smaller runs are produced in our UAE studio. Large standard-size runs go through our partner factories overseas, managed by us from spec to delivery — one maker, whatever the volume.',
+    ],
+    secondary: { text: 'Services', to: '/services' },
+    includedLabel: 'Every order',
+    included: [
+      { term: 'No minimum', value: 'One sample, a first drop of a few dozen pieces, or a full collection.' },
+      { term: '10,000+ pieces', value: 'Bulk standard-size runs for brands, retailers, companies and events.' },
+      { term: 'Any sizing', value: 'Standard S–XXL size runs, or made to measure from 26 measurements per person.' },
+      { term: 'Local or overseas', value: 'Produced in the UAE, or through partner factories overseas when the volume calls for it — managed by us either way.' },
+      { term: 'Decoration', value: 'Embroidery, screen printing and DTF printing, handled with the order.' },
+      { term: 'Your design', value: 'Your artwork, spec and label stay yours. We produce it; we don’t resell it.' },
+    ],
+    listLabel: 'What we manufacture',
+    listHeading: 'One maker, from the first sample to the bulk run.',
+    items: [
+      {
+        num: '01',
+        title: 'Samples & prototypes',
+        body: 'A single piece to test fit, fabric and print before you commit. Start from a tech pack, or from the Sample Maker.',
+        link: { text: 'Try the Sample Maker', to: '/sample-maker' },
+      },
+      {
+        num: '02',
+        title: 'Private label & small batch',
+        body: 'Clothing for independent labels, retailers and first-time founders, under your own label. No minimum, so a first drop of a few dozen pieces is normal work.',
+        link: { text: 'How production works', to: '/produce' },
+      },
+      {
+        num: '03',
+        title: 'Bulk production',
+        body: 'Standard-size runs of 10,000+ pieces — t-shirts, hoodies, polos, shirts and workwear — through our partner factories overseas, with an approval sample before the run starts.',
+      },
+      {
+        num: '04',
+        title: 'Uniforms & workwear',
+        body: 'Hospitality, corporate, medical and industrial uniforms, including coveralls for construction and contracting crews.',
+        link: { text: 'Uniform supply', to: '/uniform-suppliers-uae' },
+      },
+      {
+        num: '05',
+        title: 'Merch, embroidery & printing',
+        body: 'Branded tees, hoodies, totes and caps for companies and events, with logos embroidered, screen printed or DTF printed.',
+        link: { text: 'Merch & printing', to: '/merchandise-printing-dubai' },
+      },
+      {
+        num: '06',
+        title: 'Made to measure',
+        body: 'Individually measured garments for teams and private clients, with every pattern archived so each reorder matches.',
+        link: { text: 'Why measure', to: '/process' },
+      },
+    ],
+    faqHeading: 'Manufacturing, answered.',
+    faqs: [
+      {
+        q: 'Are you a clothing manufacturer or a tailoring studio?',
+        a: 'Both. Made to measure is where Popalzai started and it is still our signature, but we are a full clothing manufacturer: private label and small batch for brands, bulk runs of 10,000+ pieces, uniforms and workwear of every kind, and branded merch.',
+      },
+      {
+        q: 'What is your minimum order?',
+        a: 'There is none — for brands as well as uniforms. Start with a single sample and scale to a small batch or a bulk run when you are ready.',
+      },
+      {
+        q: 'What is the largest order you can take?',
+        a: 'Single orders of 10,000+ pieces. Large standard-size runs are produced through our partner factories overseas; we manage the order end to end — specification, approval sample, production and delivery in the UAE.',
+      },
+      {
+        q: 'Do you manufacture in the UAE or overseas?',
+        a: 'Both. Samples, made-to-measure and smaller runs are made in our UAE studio under direct oversight. For large volumes we use partner factories overseas, so the price works at scale — and you still deal with one maker.',
+      },
+      {
+        q: 'Do you do private label?',
+        a: 'Yes. We produce under your brand — your design, your artwork, your label. We don’t resell what we make for you.',
+      },
+      {
+        q: 'How much does it cost, and how long does it take?',
+        a: 'Every order is quoted against a specification — garment, fabric, decoration and quantity. The quote is free and commits you to nothing. Timing is confirmed with the quote and depends mostly on volume and where the run is produced.',
+      },
+    ],
+    close: {
+      heading: 'One sample, or ten thousand pieces.',
+      links: [
+        { text: 'Start a project', to: '/inquiry' },
+        { text: 'Sample Maker', to: '/sample-maker' },
+      ],
+    },
+    service: {
+      name: 'Clothing manufacturing in Dubai and the UAE',
+      serviceType: 'Clothing manufacturing',
+      description:
+        'Clothing manufacturer in Dubai: samples, private label and small batch, and bulk standard-size runs of 10,000+ pieces, with no minimum order. Produced in the UAE, or through partner factories overseas for large volumes, with embroidery, screen and DTF printing.',
+    },
+  },
+
+  '/uniform-suppliers-uae': {
+    path: '/uniform-suppliers-uae',
+    label: 'Uniform supply',
+    meta: 'Corporate · hospitality · medical · industrial',
+    heading: 'Uniform supplier in Dubai — corporate, hospitality, medical and industrial',
+    paragraphs: [
+      'Popalzai supplies uniforms to businesses across Dubai and the UAE: hotels and restaurants, offices, clinics, and construction and contracting crews. Made to measure for a fitted team, or in standard sizes for a large crew — from one new hire to 10,000+ pieces.',
+      'Measured at your site, branded with your logo and delivered to all seven emirates. Fitted programmes are made in our UAE studio; large runs of workwear and coveralls go through our partner factories overseas.',
+    ],
+    secondary: { text: 'Uniforms in Dubai', to: '/uniforms-dubai' },
+    includedLabel: 'Every uniform order',
+    included: [
+      { term: 'Made to measure or S–XXL', value: '26 measurements per person for a fitted programme, or standard size runs for large crews.' },
+      { term: 'No minimum', value: 'A single garment for one new hire, or 10,000+ pieces for a full workforce.' },
+      { term: 'Your logo', value: 'Embroidered or printed on every piece.' },
+      { term: 'New hires', value: 'Added to your programme in two weeks, matched to what the team already wears.' },
+      { term: 'Measured on site', value: 'At your property with portable fitting equipment, scheduled around your hours.' },
+      { term: 'Delivery', value: 'Individually packaged and delivered across all seven emirates.' },
+    ],
+    listLabel: 'What we supply',
+    listHeading: 'Uniforms for every kind of team.',
+    items: [
+      {
+        num: '01',
+        title: 'Hospitality & F&B',
+        body: 'Front of house, housekeeping, kitchen and service uniforms for hotels, restaurants and cafés — full programmes for new openings and existing teams.',
+        link: { text: 'Resident tailors with On-Site', to: '/on-site' },
+      },
+      {
+        num: '02',
+        title: 'Corporate & office wear',
+        body: 'Shirts, blazers and staff wear for offices, reception and client-facing teams, in your colours and with your logo.',
+      },
+      {
+        num: '03',
+        title: 'Medical & healthcare',
+        body: 'Scrubs and staff uniforms for clinics, hospitals and healthcare teams.',
+      },
+      {
+        num: '04',
+        title: 'Industrial workwear & coveralls',
+        body: 'Coveralls, hi-vis and site wear for construction and contracting crews — in standard sizes at volume, or made to measure for supervisors and camp staff.',
+      },
+      {
+        num: '05',
+        title: 'Barbershops, salons & retail',
+        body: 'Team uniforms that carry your brand, from one new hire to the whole shop floor.',
+      },
+      {
+        num: '06',
+        title: 'Events & venues',
+        body: 'Staff uniforms and merch for events, venues and activations, scheduled back from your opening date.',
+        link: { text: 'Merch & printing', to: '/merchandise-printing-dubai' },
+      },
+    ],
+    faqHeading: 'Uniform supply, answered.',
+    faqs: [
+      {
+        q: 'What kinds of uniforms do you supply?',
+        a: 'Hospitality and F&B uniforms, corporate office wear, medical scrubs, and industrial workwear and coveralls for construction and contracting crews — plus team uniforms for barbershops, salons, retail, events and venues.',
+      },
+      {
+        q: 'Can you supply a large workforce?',
+        a: 'Yes. We take orders of 10,000+ pieces. Large standard-size runs — coveralls and workwear especially — are produced through our partner factories overseas, with an approval sample before the run.',
+      },
+      {
+        q: 'Made to measure or standard sizes?',
+        a: 'Whichever suits the team. Made to measure — 26 measurements per person — suits client-facing staff; standard S–XXL runs suit large crews and fast rollouts.',
+      },
+      {
+        q: 'Can you add our logo?',
+        a: 'Yes — embroidered or printed, on every piece.',
+      },
+      {
+        q: 'Is there a minimum order?',
+        a: 'No. A single garment for one new hire is normal work, as is a full workforce.',
+      },
+      {
+        q: 'Do you supply outside Dubai?',
+        a: 'Yes. We measure and deliver in all seven emirates — Abu Dhabi, Dubai, Sharjah, Ajman, Umm Al Quwain, Ras Al Khaimah and Fujairah.',
+      },
+    ],
+    close: {
+      heading: 'Dressed for the job, whatever the job.',
+      links: [
+        { text: 'Start a project', to: '/inquiry' },
+        { text: 'How it works', to: '/process' },
+      ],
+    },
+    service: {
+      name: 'Uniform supply in Dubai and the UAE',
+      serviceType: 'Uniform supplier',
+      description:
+        'Uniform supplier in Dubai for hospitality and F&B, corporate offices, clinics and hospitals, and construction and contracting crews: hospitality uniforms, corporate office wear, medical scrubs, industrial workwear and coveralls. Made to measure or in standard sizes, logo embroidery or print, no minimum order, orders of 10,000+ pieces, all seven emirates.',
+    },
+  },
+
+  '/merchandise-printing-dubai': {
+    path: '/merchandise-printing-dubai',
+    label: 'Merch & printing',
+    meta: 'Embroidery · screen · DTF',
+    heading: 'Custom merch, embroidery and printing in Dubai',
+    paragraphs: [
+      'Branded t-shirts, hoodies, polos, totes and caps for companies, events and brands — with your logo embroidered or printed. No minimum order, and runs of 10,000+ pieces when you need volume.',
+      'Send us the artwork, or place it yourself in the free Sample Maker. We handle the garments, the decoration and delivery across all seven emirates.',
+    ],
+    secondary: { text: 'Sample Maker', to: '/sample-maker' },
+    includedLabel: 'Every merch order',
+    included: [
+      { term: 'No minimum', value: 'A handful of pieces for a small team, or a giveaway run for a whole event.' },
+      { term: '10,000+ pieces', value: 'Bulk runs through our partner factories when the volume calls for it.' },
+      { term: 'Every garment', value: 'T-shirts, tanks, long sleeves, polos, shirts, hoodies, caps and tote bags.' },
+      { term: 'Your artwork', value: 'Send the file, or place it in the Sample Maker and get its size in centimetres.' },
+      { term: 'Sample first', value: 'A sample to approve before the run, so colour and placement are right.' },
+      { term: 'Delivery', value: 'Packed and delivered to your office or venue in any emirate.' },
+    ],
+    listLabel: 'What we make',
+    listHeading: 'Branded merch, made properly.',
+    items: [
+      {
+        num: '01',
+        title: 'Event merch & giveaways',
+        body: 'Tees, totes and caps for launches, conferences and activations, scheduled back from your event date.',
+      },
+      {
+        num: '02',
+        title: 'Corporate & team merch',
+        body: 'Branded hoodies, polos and tees for staff, onboarding kits and client gifts.',
+      },
+      {
+        num: '03',
+        title: 'Brand merch & drops',
+        body: 'Merch for creators, venues and labels — from a first drop to repeat runs.',
+        link: { text: 'Clothing manufacturing', to: '/clothing-manufacturer-uae' },
+      },
+      {
+        num: '04',
+        title: 'Logo embroidery',
+        body: 'Stitched logos and names on polos, shirts, caps and workwear. Send the file; we digitise it and come back with a stitch-out to approve.',
+      },
+      {
+        num: '05',
+        title: 'Screen & DTF printing',
+        body: 'Screen printing for large runs; DTF for full-colour artwork and short runs.',
+      },
+    ],
+    faqHeading: 'Merch & printing, answered.',
+    faqs: [
+      {
+        q: 'What merch can you make?',
+        a: 'T-shirts, tanks, long sleeves, polos, shirts, hoodies, caps and tote bags, with your logo embroidered or printed.',
+      },
+      {
+        q: 'Is there a minimum order?',
+        a: 'No. A few pieces for a small team is fine; so is a 10,000-piece giveaway run.',
+      },
+      {
+        q: 'Embroidery or print?',
+        a: 'Embroidery suits logos and names on polos, caps and workwear. Print handles detailed and full-colour artwork: screen printing is economical at volume, DTF suits short runs and full colour.',
+      },
+      {
+        q: 'Can you deliver in time for our event?',
+        a: 'Tell us the event date when you get in touch. We schedule production back from it and confirm the timing with the quote.',
+      },
+      {
+        q: 'How do I send artwork?',
+        a: 'Email or WhatsApp the file, or use the Sample Maker to place it on the garment and send us the spec.',
+      },
+    ],
+    close: {
+      heading: 'Your logo, on everything you hand out.',
+      links: [
+        { text: 'Sample Maker', to: '/sample-maker' },
+        { text: 'Start a project', to: '/inquiry' },
+      ],
+    },
+    service: {
+      name: 'Custom merchandise, embroidery and printing in Dubai',
+      serviceType: 'Custom merchandise and garment printing',
+      description:
+        'Branded t-shirts, hoodies, polos, caps and tote bags for companies, events and brands in Dubai, with logo embroidery, screen printing and DTF printing. No minimum order, runs of 10,000+ pieces, delivery across all seven emirates.',
+    },
+  },
+
+  '/uniforms-dubai': {
+    path: '/uniforms-dubai',
+    label: 'Dubai',
+    meta: 'Based here · all seven emirates',
+    heading: dubaiLead.heading,
+    paragraphs: [dubaiLead.paragraphs[0], dubaiLead.paragraphs[1]],
+    secondary: { text: 'Services', to: '/services' },
+    includedLabel: 'Every programme',
+    included: dubaiIncluded,
+    listLabel: 'Who we dress in Dubai',
+    listHeading: 'Uniforms for the teams that keep Dubai running.',
+    items: dubaiSectors,
+    faqHeading: 'Uniforms in Dubai, answered.',
+    faqs: dubaiFaqs,
+    close: {
+      heading: 'Measured in Dubai. Made for the person.',
+      links: [
+        { text: 'Start a project', to: '/inquiry' },
+        { text: 'How it works', to: '/process' },
+      ],
+    },
+    service: {
+      name: 'Uniforms in Dubai',
+      serviceType: 'Uniform production',
+      description:
+        'Uniforms for ' +
+        dubaiSectors.map(s => s.title.toLowerCase()).join(', ') +
+        ' in Dubai. Made to measure at your property or in standard sizes for large crews, no minimum order, up to 10,000+ pieces, free alterations for life on made-to-measure.',
+    },
+  },
+}

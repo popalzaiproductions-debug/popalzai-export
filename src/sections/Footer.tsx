@@ -16,9 +16,9 @@ export default function Footer() {
       <section className="on-black" style={{ background: 'var(--black)', color: 'var(--paper)', borderTop: '1px solid var(--rule-dark)' }}>
         <div className="container" style={{ paddingBlock: 'clamp(5rem, 9vw, 7rem) clamp(3.5rem, 6vw, 5rem)' }}>
           <h2 className="display-xxl">
-            No minimums.
+            One piece.
             <br />
-            <span style={{ color: 'var(--paper-45)' }}>No standard sizes.</span>
+            <span style={{ color: 'var(--paper-45)' }}>Or ten thousand.</span>
           </h2>
 
           <div className="flex flex-wrap justify-between items-end" style={{ gap: '2rem', marginTop: '3.5rem' }}>
@@ -53,8 +53,8 @@ export default function Footer() {
               style={{ height: '120px', width: 'auto', maxWidth: '100%', objectFit: 'contain', objectPosition: 'left', display: 'block' }}
             />
             <p className="prose-body" style={{ fontSize: '0.9375rem', maxWidth: '36ch', marginTop: '1.125rem' }}>
-              Uniforms for teams and clothing production for brands. Patterns, samples and
-              production runs, made in-house in the UAE. Based in Dubai.
+              Clothing manufacturing, uniforms and merch — from one sample to 10,000+ pieces. Made
+              in the UAE, with partner factories for volume. Based in Dubai.
             </p>
           </div>
 

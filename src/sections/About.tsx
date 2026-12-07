@@ -4,8 +4,8 @@ import SectionHead from '../components/SectionHead'
 import { leadTag, type HeadingLevel } from '../components/Heading'
 
 const pillars = [
-  { title: 'Local',      body: 'UAE-based production under direct oversight. No outsourcing to third-party facilities.' },
-  { title: 'Individual', body: 'Every pattern drafted from individual measurements. Nothing graded from a standard size.' },
+  { title: 'Local',      body: 'UAE-based production under direct oversight, with partner factories overseas for large runs.' },
+  { title: 'Any scale',  body: 'From a single made-to-measure piece to standard-size runs of 10,000+.' },
   { title: 'Ongoing',    body: 'Patterns archived indefinitely, so new hires can be added at any time without drift.' },
 ]
 
@@ -22,7 +22,7 @@ export default function About({ level = 2 }: { level?: HeadingLevel }) {
           <div className="sticky-col">
             <Reveal>
               <H className="h-section" style={{ marginBottom: '1.5rem' }}>
-                A production house, not a factory.
+                A production house, at any scale.
               </H>
               <div style={{ width: '2.5rem', height: '1px', background: 'var(--black)' }} />
             </Reveal>
@@ -40,16 +40,17 @@ export default function About({ level = 2 }: { level?: HeadingLevel }) {
               </p>
               <p className="prose-body">
                 We operate production in the UAE and keep direct oversight of every stage from first
-                measurement to final pressing. That local presence is what makes the rest possible:
-                individual pattern drafting, indefinite pattern archiving, and lifetime alterations —
-                none of which outsourced manufacturing can offer.
+                measurement to final pressing. That local presence is what makes individual pattern
+                drafting, indefinite pattern archiving and lifetime alterations possible. For large
+                standard-size runs we work with partner factories overseas and manage the order
+                ourselves, so a 10,000-piece run goes through the same people as a single sample.
               </p>
               <p className="prose-body">
                 The studio's earlier work was largely restaurants and hospitality groups across the
-                Emirates. It is now moving in a different direction. Returning from training in
-                fashion and fabric science in Italy, the second generation has refocused the practice
-                toward fewer projects, deeper craft, and individual pattern drafting at the centre of
-                every commission — alongside a widening mix of regional brands and creative
+                Emirates. Returning from training in fashion and fabric science in Italy, the second
+                generation has widened the practice: individual pattern drafting stays at the centre,
+                alongside private-label and bulk production, corporate, medical and industrial
+                uniforms, branded merch, and a growing mix of regional brands and creative
                 companies.
               </p>
             </div>
