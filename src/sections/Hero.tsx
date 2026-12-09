@@ -18,7 +18,7 @@ export default function Hero() {
                     aria-hidden="true"
                     style={{ width: 8, height: 8, borderRadius: '50%', background: 'var(--accent)', display: 'inline-block' }}
                   />
-                  Clothing manufacturing & uniforms · Sharjah & Dubai, UAE
+                  Uniforms & clothing production · Dubai & the UAE
                 </p>
 
                 <h1 className="rise rise-2 display-xl" style={{ marginTop: '1.75rem' }}>
@@ -37,9 +37,9 @@ export default function Hero() {
                 </h1>
 
                 <p className="rise rise-3 prose-body lead" style={{ marginTop: '2rem', maxWidth: '46ch' }}>
-                  Uniforms, clothing lines and merch — from one made-to-measure piece to runs of
-                  10,000+. Sampled and produced in the UAE, with partner factories overseas when the
-                  volume calls for it.
+                  Made-to-measure uniforms for teams and clothing lines for brands, with no minimum
+                  order. Drafted, sampled and produced in the UAE — from one piece to runs of 10,000+
+                  with our partner factories.
                 </p>
               </div>
 
@@ -62,7 +62,7 @@ export default function Hero() {
               </div>
               <div className="frame-bar" style={{ borderTop: '1px solid var(--black)' }}>
                 <span>26 measurements</span>
-                <span>1 to 10,000+ pcs</span>
+                <span>No minimum</span>
                 <span>Archived for life</span>
               </div>
             </div>

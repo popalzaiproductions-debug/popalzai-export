@@ -91,7 +91,7 @@ td.addRule('step-number', {
   replacement: () => '',
 })
 
-// Spec strips ("26 measurements · 1 to 10,000+ pcs") and section labels
+// Spec strips ("26 measurements · No minimum") and section labels
 // ("Process · 5 steps") are rows of spans with no separator in the markup.
 td.addRule('frame-bar', {
   filter: n => /\b(frame-bar|section-head)\b/.test(n.getAttribute?.('class') ?? ''),
@@ -228,7 +228,7 @@ for (const p of pages) {
     `---\n\n` +
     `${p.body}\n\n` +
     `---\n\n` +
-    `${SITE} — clothing manufacturer and uniform supplier: private label, bulk runs of 10,000+ pieces, uniforms of every kind, merch and made-to-measure, with no minimum order. ` +
+    `${SITE} — made-to-measure uniforms for teams and clothing production for brands in Dubai and the UAE, with no minimum order: from one piece to private-label and bulk runs of 10,000+. ` +
     `Based in ${s.PLACE}, serving all seven emirates. ${contactLine}\n\n` +
     `Guide to this site for AI agents: ${ORIGIN}/llms.txt\n`
   const out = join(dist, mdPathFor(p.path))
@@ -245,7 +245,7 @@ for (const p of pages) {
  * ------------------------------------------------------------------ */
 
 const summary =
-  `${SITE} (Popalzai) is a clothing manufacturer and uniform supplier based in ${s.PLACE}, serving all seven emirates. ` +
+  `${SITE} (Popalzai) makes made-to-measure uniforms for teams and produces clothing for brands in Dubai and all seven emirates, with no minimum order. It is based in ${s.PLACE}. ` +
   `It covers the whole range: samples, private-label and small-batch production for brands, bulk standard-size runs of 10,000+ pieces, ` +
   `hospitality, corporate, medical and industrial uniforms (including workwear and coveralls), branded merch with embroidery, screen and DTF printing, ` +
   `and made-to-measure tailoring. There is no minimum order. Samples, made-to-measure and smaller runs are produced in the UAE; large runs go through partner factories overseas, managed by Popalzai end to end.`

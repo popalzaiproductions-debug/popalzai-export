@@ -32,20 +32,20 @@ export type RouteMeta = {
 export const routeMeta: Record<string, RouteMeta> = {
   '/': {
     title: SITE,
-    titleTag: 'Popalzai | Clothing Manufacturer & Uniform Supplier in Sharjah & Dubai',
+    titleTag: 'Popalzai | Uniforms & Clothing Production in Dubai, UAE',
     description:
-      'Clothing manufacturer and uniform supplier in Sharjah, serving Dubai and the UAE: private label, bulk runs of 10,000+ pieces, corporate and industrial uniforms, merch and made-to-measure. No minimum order.',
+      'Made-to-measure uniforms for teams and clothing production for brands in Dubai and across the UAE. No minimum order, from one piece to runs of 10,000+.',
   },
   '/about': {
     title: 'About',
     description:
-      'Popalzai is a Sharjah-based clothing manufacturer and uniform maker serving Dubai and all seven emirates — made to measure at its core, with private-label and bulk production of 10,000+ pieces for brands and businesses.',
+      'Popalzai makes made-to-measure uniforms and clothing for Dubai and all seven emirates, with no minimum order: from one piece to private-label and bulk runs of 10,000+. Based in Sharjah.',
   },
   '/services': {
     title: 'Uniform & Garment Production Services in Dubai, UAE',
     titleTag: 'Uniform & Garment Production in Dubai, UAE | Popalzai',
     description:
-      'Uniform programmes, private-label and bulk production, merch with embroidery and printing, private tailoring, new hire onboarding and lifetime alterations. Based in Sharjah, no minimum order.',
+      'Made-to-measure uniform programmes, brand and private-label production, merch with embroidery and printing, private tailoring, new hire onboarding and lifetime alterations. Dubai and the UAE, no minimum order.',
   },
   '/on-site': {
     title: 'Popalzai On-Site',
@@ -60,7 +60,7 @@ export const routeMeta: Record<string, RouteMeta> = {
   '/work': {
     title: 'Clients & Work',
     description:
-      'Recent production in Dubai and across the UAE — Radisson Hotel, VICC (Venco Imtiaz Contracting), The Karak, Internaut, barbershops and labels.',
+      'Recent made-to-measure and bulk production in Dubai and across the UAE — Radisson Hotel, VICC (Venco Imtiaz Contracting), The Karak, Internaut, barbershops and labels.',
   },
   '/process': {
     title: 'How Made-to-Measure Uniforms Are Made',
@@ -88,7 +88,7 @@ export const routeMeta: Record<string, RouteMeta> = {
     title: 'Made-to-Measure Uniforms in Dubai',
     titleTag: 'Uniforms in Dubai — Made to Measure, No Minimum | Popalzai',
     description:
-      'Uniform maker in Dubai for hotels, restaurants, offices, clinics, construction crews and events. Made to measure or in standard sizes, no minimum order, up to 10,000+ pieces.',
+      'Made-to-measure uniform maker in Dubai for hotels, restaurants, offices, clinics, construction crews and events. Measured at your site, no minimum order, up to 10,000+ pieces.',
   },
   '/clothing-manufacturer-uae': {
     title: 'Clothing Manufacturer in Dubai & the UAE',
