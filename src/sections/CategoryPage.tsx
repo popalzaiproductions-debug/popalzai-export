@@ -3,7 +3,8 @@ import Reveal from '../components/Reveal'
 import Section from '../components/Section'
 import SectionHead from '../components/SectionHead'
 import NumberedList from '../components/NumberedList'
-import { EMAIL, clients, categoryPages } from '../data/site'
+import Testimonials from './Testimonials'
+import { EMAIL, SOURCES, clients, categoryPages } from '../data/site'
 
 /**
  * The category pages — /uniforms-dubai, /clothing-manufacturer-uae,
@@ -14,6 +15,8 @@ import { EMAIL, clients, categoryPages } from '../data/site'
  */
 export default function CategoryPage({ path }: { path: string }) {
   const page = categoryPages[path]
+  /** Sources numbered in the order the notes first cite them. */
+  const sourceKeys = page.notes ? [...new Set(page.notes.items.map(n => n.source))] : []
   return (
     <>
       {/* Lead */}
@@ -104,6 +107,38 @@ export default function CategoryPage({ path }: { path: string }) {
         </div>
       </Section>
 
+      {/* Clients' words */}
+      <Testimonials />
+
+      {/* Side-by-side comparison */}
+      {page.compare && (
+        <Section tone="dim" pad="5rem">
+          <SectionHead label={page.compare.label} meta={`${page.compare.columns.length - 1} options compared`} />
+          <Reveal>
+            <h2 className="h-section" style={{ marginBottom: '2rem' }}>{page.compare.heading}</h2>
+            <div className="compare-wrap">
+              <table className={`compare compare-${page.compare.columns.length}`}>
+                <thead>
+                  <tr>
+                    {page.compare.columns.map((c, i) =>
+                      i === 0 ? <td key={i} /> : <th key={c} scope="col">{c}</th>,
+                    )}
+                  </tr>
+                </thead>
+                <tbody>
+                  {page.compare.rows.map(([label, ...cells]) => (
+                    <tr key={label}>
+                      <th scope="row">{label}</th>
+                      {cells.map((c, i) => <td key={i}>{c}</td>)}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </Reveal>
+        </Section>
+      )}
+
       {/* Frequently asked */}
       <Section>
         <SectionHead label="Frequently asked" meta={`${page.faqs.length} questions`} />
@@ -137,6 +172,49 @@ export default function CategoryPage({ path }: { path: string }) {
           </dl>
         </div>
       </Section>
+
+      {/* Worth knowing — outside facts, with their sources */}
+      {page.notes && (
+        <Section tone="dim" pad="5rem">
+          <SectionHead label="Good to know" meta={`${sourceKeys.length} sources`} />
+          <div className="grid lg:grid-cols-12 gap-12 lg:gap-20">
+            <div className="lg:col-span-4">
+              <Reveal>
+                <h2 className="h-section">{page.notes.heading}</h2>
+              </Reveal>
+            </div>
+            <div className="lg:col-span-8">
+              <ul style={{ listStyle: 'none', margin: 0, padding: 0 }}>
+                {page.notes.items.map((n, i) => (
+                  <Reveal
+                    key={n.source}
+                    delay={0.04}
+                    className={'rule-top' + (i === page.notes!.items.length - 1 ? ' rule-bottom' : '')}
+                    style={{ paddingBlock: '1.5rem' }}
+                  >
+                    <li className="prose-body" style={{ fontSize: '0.9375rem', maxWidth: '64ch' }}>
+                      {n.text}{' '}
+                      <a href={`#source-${n.source}`} className="prose-link" aria-label={`Source ${sourceKeys.indexOf(n.source) + 1}`}>
+                        [{sourceKeys.indexOf(n.source) + 1}]
+                      </a>
+                    </li>
+                  </Reveal>
+                ))}
+              </ul>
+              <ol className="sources">
+                {sourceKeys.map(k => (
+                  <li key={k} id={`source-${k}`}>
+                    {SOURCES[k].publisher},{' '}
+                    <a href={SOURCES[k].url} target="_blank" rel="noopener" className="prose-link">
+                      {SOURCES[k].title}
+                    </a>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </div>
+        </Section>
+      )}
 
       {/* Close */}
       <Section tone="black" pad="5rem">

@@ -104,6 +104,24 @@ td.addRule('frame-bar', {
     '\n\n',
 })
 
+// Comparison tables as GitHub-style markdown tables, so the side-by-side
+// survives in the .md copies (turndown alone flattens a table to loose lines).
+td.addRule('table', {
+  filter: 'table',
+  replacement: (_c, n) => {
+    const cell = c => c.textContent.replace(/\s+/g, ' ').replace(/\|/g, '\\|').trim()
+    const rows = Array.from(n.querySelectorAll('tr')).map(tr => Array.from(tr.children).map(cell))
+    if (!rows.length) return ''
+    const width = Math.max(...rows.map(r => r.length))
+    const line = r => '| ' + Array.from({ length: width }, (_, i) => r[i] ?? '').join(' | ') + ' |'
+    return (
+      '\n\n' +
+      [line(rows[0]), line(Array(width).fill('---')), ...rows.slice(1).map(line)].join('\n') +
+      '\n\n'
+    )
+  },
+})
+
 // Definition lists (the at-a-glance strip) as "label: value" bullets.
 td.addRule('dl', {
   filter: 'dl',

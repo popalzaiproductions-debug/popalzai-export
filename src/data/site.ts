@@ -38,6 +38,63 @@ export const WHATSAPP = PHONE ? `https://wa.me/${PHONE.replace(/[^0-9]/g, '')}` 
 /** The proof line used on the homepage. */
 export const CLIENT_LINE = { lead: '50+ companies dressed.', close: 'Most come back.' }
 
+/**
+ * The business's public Google profile (Google Maps). The reviews quoted on the
+ * site live here, so this is the link a reader follows to check them.
+ */
+export const GOOGLE_PROFILE = 'https://www.google.com/maps?cid=6326038972147655373'
+
+/**
+ * Clients' own words, quoted exactly from public Google reviews of the business.
+ *
+ * Quote, never paraphrase or tidy: trim only with an ellipsis, and only where
+ * the cut doesn't change the meaning. Add new reviews here as they come in.
+ * Quotations from credible sources were the single strongest change in the
+ * GEO study (Aggarwal et al., KDD 2024) for being cited in AI answers.
+ */
+export type Testimonial = { quote: string; name: string; context: string; date: string }
+
+export const testimonials: Testimonial[] = [
+  {
+    quote:
+      'Excellent quality, great service and, most importantly, incredible attention to detail. They even spent hours trimming loose threads from the garments to make sure everything was finished properly. … After dealing with the long drives to Ajman, miscommunication and production errors with other clothing manufacturers, finding Popalzai has been a godsend for my clothing company.',
+    name: 'Clothing brand owner',
+    context: 'Brand production',
+    date: 'December 2026',
+  },
+  {
+    quote: 'Had custom made jerseys for my football teams. Super detailed, fast and made with love.',
+    name: 'Yasin N.',
+    context: 'Custom team jerseys',
+    date: 'December 2026',
+  },
+]
+
+/**
+ * Outside sources the site cites. Each is a primary or official source, linked
+ * where the fact is used. Check the link still says what we say it says
+ * before reusing one.
+ */
+export const SOURCES = {
+  foodCode: {
+    title: 'Food Code, clause 5.3(d)',
+    publisher: 'Dubai Municipality',
+    url: 'https://dmpmedia.dm.gov.ae/uploads/2024/10/Food-Code-2013-English.pdf',
+  },
+  middayBreak: {
+    title: 'MoHRE announces return of Midday Work Ban (15 June – 15 September 2026)',
+    publisher: 'Dubai Media Office',
+    url: 'https://www.dmi.gov.ae/content/dubaione/en-ae/programs/181/MoHREannouncesreturnofMiddayWorkBan.html',
+  },
+  hiVis: {
+    title: 'Protective clothing — reflective clothing (EN ISO 20471)',
+    publisher: 'EU-OSHA OSHwiki',
+    url: 'https://oshwiki.osha.europa.eu/en/themes/protective-clothing-reflective-clothing',
+  },
+} as const
+
+export type SourceKey = keyof typeof SOURCES
+
 /** Formspree endpoint — submissions land at formspree.io/forms/xvzvwgla/submissions */
 export const FORM_ENDPOINT = 'https://formspree.io/f/xvzvwgla'
 
@@ -743,6 +800,10 @@ export const dubaiFaqs = [
     a: 'Every project is quoted against a specification — the garment, the fabric, any embroidery or print, and the quantity. The quote is free and does not commit you to anything.',
   },
   {
+    q: 'How many uniforms does each kitchen staff member need?',
+    a: 'Dubai Municipality’s Food Code (clause 5.3(d)) says food handlers should have at least four sets of uniforms each, so a kitchen team of 12 needs 48 sets. Tell us the team size and we quote the full set count.',
+  },
+  {
     q: 'Do you work outside Dubai?',
     a: 'Yes. We measure and deliver in all seven emirates — Abu Dhabi, Sharjah, Ajman, Umm Al Quwain, Ras Al Khaimah and Fujairah as well as Dubai.',
   },
@@ -802,6 +863,14 @@ export type CategoryPageData = {
   listLabel: string
   listHeading: string
   items: CategoryItem[]
+  /**
+   * A side-by-side comparison, rendered as a real table so people and AI
+   * answer engines can read the trade-off at a glance. First column is the
+   * row label; use only claims the rest of the site already makes.
+   */
+  compare?: { label: string; heading: string; columns: string[]; rows: string[][] }
+  /** Outside facts worth knowing before ordering, each tied to a source in SOURCES. */
+  notes?: { heading: string; items: { text: string; source: SourceKey }[] }
   faqHeading: string
   faqs: { q: string; a: string }[]
   close: { heading: string; links: { text: string; to: string }[] }
@@ -829,6 +898,18 @@ export const categoryPages: Record<string, CategoryPageData> = {
       { term: 'Decoration', value: 'Embroidery, screen printing and DTF printing, handled with the order.' },
       { term: 'Your design', value: 'Your artwork, spec and label stay yours. We produce it; we don’t resell it.' },
     ],
+    compare: {
+      label: 'Where it’s made',
+      heading: 'Our UAE studio or our partner factories?',
+      columns: ['', 'UAE studio', 'Partner factories overseas'],
+      rows: [
+        ['Best for', 'Samples, made to measure and smaller runs', 'Large standard-size runs'],
+        ['Quantity', 'From a single piece', 'Up to 10,000+ pieces per order'],
+        ['Oversight', 'Direct, at every stage', 'Managed by us from spec to delivery in the UAE'],
+        ['Before production', 'Sample and fitting', 'Approval sample before the run'],
+        ['Why choose it', 'Lifetime alterations and a pattern archive on made-to-measure', 'A price that works at volume'],
+      ],
+    },
     listLabel: 'What we manufacture',
     listHeading: 'One maker, from the first sample to the bulk run.',
     items: [
@@ -891,6 +972,10 @@ export const categoryPages: Record<string, CategoryPageData> = {
         a: 'Yes. We produce under your brand — your design, your artwork, your label. We don’t resell what we make for you.',
       },
       {
+        q: 'How do you check quality?',
+        a: 'Garments made in our UAE studio are checked three times: after cutting, after construction and after pressing. Orders of more than 15 garments get an approval sample before production, and bulk runs from our partner factories get an approval sample before the run starts.',
+      },
+      {
         q: 'How much does it cost, and how long does it take?',
         a: 'Every order is quoted against a specification — garment, fabric, decoration and quantity. The quote is free and commits you to nothing. Timing is confirmed with the quote and depends mostly on volume and where the run is produced.',
       },
@@ -929,6 +1014,27 @@ export const categoryPages: Record<string, CategoryPageData> = {
       { term: 'Measured on site', value: 'At your property with portable fitting equipment, scheduled around your hours.' },
       { term: 'Delivery', value: 'Individually packaged and delivered across all seven emirates.' },
     ],
+    compare: {
+      label: 'Two ways to dress a team',
+      heading: 'Made to measure or standard sizes?',
+      columns: ['', 'Made to measure', 'Standard sizes'],
+      rows: [
+        ['Sizing', '26 measurements per person', 'S–XXL size runs'],
+        ['Best for', 'Client-facing staff and fitted programmes', 'Large crews and fast rollouts'],
+        ['Quantity', 'From a single garment', 'Up to 10,000+ pieces'],
+        ['Where it’s made', 'Our UAE studio', 'In the UAE, or our partner factories overseas for large runs'],
+        ['Timing', '2–3 weeks for most orders, up to 6 for large programmes', 'Scheduled per run and confirmed with the quote'],
+        ['Your logo', 'Embroidered or printed', 'Embroidered or printed'],
+      ],
+    },
+    notes: {
+      heading: 'Worth knowing before you order',
+      items: [
+        { text: 'Dubai Municipality’s Food Code says food handlers should wear clean, preferably light-coloured outer clothing or protective overalls, and have at least four sets of uniforms each. A kitchen team of 12 needs 48 sets.', source: 'foodCode' },
+        { text: 'MoHRE bans outdoor work in direct sun from 12:30 pm to 3 pm every day between 15 June and 15 September. Site crews still work through the hottest months of the year, so cloth weight and breathability matter as much as durability.', source: 'middayBreak' },
+        { text: 'High-visibility clothing is graded in three classes under EN ISO 20471, set by the minimum area of fluorescent and reflective material on the garment. Class 3 needs the most: 0.80 m² of fluorescent and 0.20 m² of reflective material. If your site’s safety plan names a class, put it in your inquiry.', source: 'hiVis' },
+      ],
+    },
     listLabel: 'What we supply',
     listHeading: 'Uniforms for every kind of team.',
     items: [
@@ -984,6 +1090,10 @@ export const categoryPages: Record<string, CategoryPageData> = {
         a: 'Yes — embroidered or printed, on every piece.',
       },
       {
+        q: 'How do you check quality?',
+        a: 'Garments made in our UAE studio are checked three times: after cutting, after construction and after pressing. Orders of more than 15 garments get an approval sample before production, and bulk runs from our partner factories get an approval sample before the run starts.',
+      },
+      {
         q: 'Is there a minimum order?',
         a: 'No. A single garment for one new hire is normal work, as is a full workforce.',
       },
@@ -1026,6 +1136,16 @@ export const categoryPages: Record<string, CategoryPageData> = {
       { term: 'Sample first', value: 'A sample to approve before the run, so colour and placement are right.' },
       { term: 'Delivery', value: 'Packed and delivered to your office or venue in any emirate.' },
     ],
+    compare: {
+      label: 'Decoration',
+      heading: 'Embroidery, screen printing or DTF?',
+      columns: ['', 'Embroidery', 'Screen printing', 'DTF printing'],
+      rows: [
+        ['Suits', 'Logos and names on polos, shirts, caps and workwear', 'Large runs — economical at volume', 'Full-colour and detailed artwork, and short runs'],
+        ['You approve', 'A stitch-out, after we digitise your file', 'A sample, before the run', 'A sample, before the run'],
+        ['Minimum order', 'None', 'None', 'None'],
+      ],
+    },
     listLabel: 'What we make',
     listHeading: 'Branded merch, made properly.',
     items: [
@@ -1103,6 +1223,13 @@ export const categoryPages: Record<string, CategoryPageData> = {
     secondary: { text: 'Services', to: '/services' },
     includedLabel: 'Every programme',
     included: dubaiIncluded,
+    notes: {
+      heading: 'Worth knowing before you order',
+      items: [
+        { text: 'Dubai Municipality’s Food Code says food handlers should wear clean, preferably light-coloured outer clothing or protective overalls, and have at least four sets of uniforms each. A kitchen team of 12 needs 48 sets.', source: 'foodCode' },
+        { text: 'MoHRE bans outdoor work in direct sun from 12:30 pm to 3 pm every day between 15 June and 15 September. Site crews still work through the hottest months of the year, so cloth weight and breathability matter as much as durability.', source: 'middayBreak' },
+      ],
+    },
     listLabel: 'Who we dress in Dubai',
     listHeading: 'Uniforms for the teams that keep Dubai running.',
     items: dubaiSectors,
