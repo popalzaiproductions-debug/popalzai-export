@@ -267,6 +267,7 @@ main.site { background: var(--paper); }
   color: var(--black);
 }
 .site .on-black .testimonial blockquote p { color: var(--paper); }
+.site .testimonial-lead blockquote p { font-size: clamp(1.25rem, 2.2vw, 1.875rem); max-width: 52ch; }
 
 /* Comparison tables on the category pages. Scrolls sideways on a phone rather than squeezing. */
 .site .compare-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }

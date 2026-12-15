@@ -52,8 +52,20 @@ export const GOOGLE_PROFILE = 'https://www.google.com/maps?cid=63260389721476553
  * Quotations from credible sources were the single strongest change in the
  * GEO study (Aggarwal et al., KDD 2024) for being cited in AI answers.
  */
-export type Testimonial = { quote: string; name: string; context: string; date: string }
+export type Testimonial = {
+  quote: string
+  name: string
+  context: string
+  date: string
+  /** Direct link to this review on Google Maps, so anyone can check it. */
+  url: string
+}
 
+/** A direct link to one review on the Google profile, built from its review id. */
+const review = (id: string, inner: string) =>
+  `https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1s${id}!2m1!1s0x0:0x57ca9aedaa2362cd!3m1!1s2@1:${inner}%7C%7C?hl=en`
+
+/** The first one is shown large; keep the strongest, most specific review there. */
 export const testimonials: Testimonial[] = [
   {
     quote:
@@ -61,12 +73,22 @@ export const testimonials: Testimonial[] = [
     name: 'Clothing brand owner',
     context: 'Brand production',
     date: 'December 2026',
+    url: review('Ci9DQUlRQUNvZENodHljRjlvT2tnNVRXSm9WMHRaWlV0SGFtWTNSMEpWZWxsT1NFRRAB', 'CAIQACodChtycF9oOkg5TWJoV0tZZUtHamY3R0JVellOSEE'),
+  },
+  {
+    quote:
+      'Best customer service, great quality, you can clearly tell that the people at popalzai understand how clothes and production works. I asked them to make a design for my order and it was genuinely beautiful. Loved it!',
+    name: 'Khizar S.',
+    context: 'Design and production',
+    date: 'December 2026',
+    url: review('Ci9DQUlRQUNvZENodHljRjlvT21adFNGTTBSbVpSVm5aSWFFdDRlWEpDVkVKM1VGRRAB', 'CAIQACodChtycF9oOmZtSFM0RmZRVnZIaEt4eXJCVEJ3UFE'),
   },
   {
     quote: 'Had custom made jerseys for my football teams. Super detailed, fast and made with love.',
     name: 'Yasin N.',
     context: 'Custom team jerseys',
     date: 'December 2026',
+    url: review('Ci9DQUlRQUNvZENodHljRjlvT210MlducHJRMWM0YjJ4UGJtOVpOME5yVTIxWVdWRRAB', 'CAIQACodChtycF9oOmt2WnprQ1c4b2xPbm9ZN0NrU21YWVE'),
   },
 ]
 
