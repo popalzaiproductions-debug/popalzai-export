@@ -45,7 +45,7 @@ const business: Json = {
   alternateName: 'Popalzai',
   slogan: 'Cut to the person, not the chart.',
   description:
-    'Made-to-measure uniforms and clothing production for Dubai and all seven emirates, with no minimum order. Based in Sharjah, UAE. Private-label, small-batch and bulk clothing production with no minimum order and single orders of 10,000+ pieces; hospitality, corporate, medical and industrial uniforms, including workwear and coveralls; branded merchandise with embroidery, screen and DTF printing; and made-to-measure tailoring. Produced in the UAE, with partner factories overseas for large runs.',
+    'Made-to-measure uniforms and clothing production for Dubai and all seven emirates, with no minimum order. Based in Sharjah, UAE. Private-label, small-batch and bulk clothing production with no minimum order and single orders of 10,000+ pieces; hospitality, corporate, medical and industrial uniforms, including workwear and coveralls; branded merchandise with embroidery, screen and DTF printing; and made-to-measure tailoring. Produced in the UAE, with partner factories overseas for large runs. Every step in one place, with one point of contact: specification, patterns, fabric, samples and fitting, production, embroidery and printing, packaging and delivery.',
   url: `${ORIGIN}/`,
   email: EMAIL,
   ...(PHONE ? { telephone: PHONE } : {}),

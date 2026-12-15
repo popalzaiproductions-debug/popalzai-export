@@ -188,16 +188,17 @@ export default function CategoryPage({ path }: { path: string }) {
                 {page.notes.items.map((n, i) => (
                   <Reveal
                     key={n.source}
+                    as="li"
                     delay={0.04}
                     className={'rule-top' + (i === page.notes!.items.length - 1 ? ' rule-bottom' : '')}
                     style={{ paddingBlock: '1.5rem' }}
                   >
-                    <li className="prose-body" style={{ fontSize: '0.9375rem', maxWidth: '64ch' }}>
+                    <span className="prose-body" style={{ display: 'block', maxWidth: '64ch', fontSize: '0.9375rem' }}>
                       {n.text}{' '}
                       <a href={`#source-${n.source}`} className="prose-link" aria-label={`Source ${sourceKeys.indexOf(n.source) + 1}`}>
                         [{sourceKeys.indexOf(n.source) + 1}]
                       </a>
-                    </li>
+                    </span>
                   </Reveal>
                 ))}
               </ul>

@@ -266,7 +266,8 @@ const summary =
   `${SITE} (Popalzai) makes made-to-measure uniforms for teams and produces clothing for brands in Dubai and all seven emirates, with no minimum order. It is based in ${s.PLACE}. ` +
   `It covers the whole range: samples, private-label and small-batch production for brands, bulk standard-size runs of 10,000+ pieces, ` +
   `hospitality, corporate, medical and industrial uniforms (including workwear and coveralls), branded merch with embroidery, screen and DTF printing, ` +
-  `and made-to-measure tailoring. There is no minimum order. Samples, made-to-measure and smaller runs are produced in the UAE; large runs go through partner factories overseas, managed by Popalzai end to end.`
+  `and made-to-measure tailoring. There is no minimum order. Samples, made-to-measure and smaller runs are produced in the UAE; large runs go through partner factories overseas, managed by Popalzai end to end. ` +
+  `Every step is in one place, with one point of contact: specification, patterns, fabric, samples and fitting, production, embroidery and printing, packaging and delivery.`
 
 const link = (path, label, note) => `- [${label}](${mdPathFor(path).slice(1)}): ${note}`
 

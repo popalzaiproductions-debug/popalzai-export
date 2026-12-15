@@ -3,6 +3,7 @@ import Hero from '../sections/Hero'
 import TwoWays from '../sections/TwoWays'
 import ClientsBand from '../sections/ClientsBand'
 import Testimonials from '../sections/Testimonials'
+import OnePlace from '../sections/OnePlace'
 import Manifesto from '../sections/Manifesto'
 import Services from '../sections/Services'
 import OnSite from '../sections/OnSite'
@@ -17,6 +18,7 @@ export default function Home() {
       <Hero />
       <TwoWays />
       <ClientsBand />
+      <OnePlace />
       <Testimonials tone="dim" />
       <Manifesto index="01" />
       <Services index="02" />

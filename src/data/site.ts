@@ -95,6 +95,38 @@ export const SOURCES = {
 
 export type SourceKey = keyof typeof SOURCES
 
+/**
+ * The "all in one place" pitch on the homepage. Clothing production in the
+ * UAE is usually split between a pattern maker, a fabric shop, a factory and
+ * an embroidery shop; Popalzai runs every step with one point of contact.
+ * Every step listed is a claim made elsewhere on the site — keep them in step.
+ */
+export const onePlace = {
+  label: 'All in one place',
+  heading: 'Clothing production, in one place.',
+  paragraphs: [
+    'Producing clothing in the UAE usually means a pattern maker in one place, fabric from another, a factory in a third and an embroidery shop in a fourth, with a lot of driving and messages in between. The mistakes tend to happen in the handoffs.',
+    'We run every step ourselves, with one point of contact from the first spec to delivery. That includes large runs through our partner factories overseas, which we manage end to end.',
+  ],
+  steps: [
+    { title: 'Specification', body: 'From your tech pack, or from the Sample Maker.' },
+    { title: 'Patterns', body: 'Drafted by hand and archived for every reorder.' },
+    { title: 'Fabric', body: 'Chosen from our in-house fabric library.' },
+    { title: 'Sample and fitting', body: 'Approval samples and fittings before the full run.' },
+    { title: 'Production', body: 'In our UAE studio, or our partner factories for runs of 10,000+.' },
+    { title: 'Embroidery and printing', body: 'Logo embroidery, screen and DTF printing.' },
+    { title: 'Packaging and delivery', body: 'Individually packaged and labelled, delivered to all seven emirates.' },
+    { title: 'Aftercare', body: 'Free alterations for life on made-to-measure, and reorders from your archived pattern.' },
+  ],
+  close: 'One brief. One contact. One place.',
+}
+
+/** The same point as a question, for the FAQs (and so for AI answer engines). */
+const allInOneFaq = {
+  q: 'Do you handle everything, from design to delivery?',
+  a: 'Yes. We are a full-service production house: specification, patterns, fabric, samples and fitting, production, embroidery and printing, packaging and delivery, with one point of contact throughout. Large runs go through our partner factories overseas, and we manage them end to end. You don’t have to coordinate a pattern maker, a fabric shop, a factory and an embroidery shop yourself.',
+}
+
 /** Formspree endpoint — submissions land at formspree.io/forms/xvzvwgla/submissions */
 export const FORM_ENDPOINT = 'https://formspree.io/f/xvzvwgla'
 
@@ -509,6 +541,7 @@ export const faqs = [
     q: 'Do you do embroidery, printing and merch?',
     a: 'Yes. Logo embroidery, screen and DTF printing, and branded merch for companies and events — t-shirts, hoodies, polos, caps and tote bags.',
   },
+  allInOneFaq,
   {
     q: 'How long does the process take?',
     a: 'Measurement sessions can usually be scheduled within a week. Production takes 2–3 weeks from measurement for most made-to-measure orders, and up to 6 weeks for large programmes. Rush orders for single replacements can be accommodated in about a week. Bulk runs are scheduled per order and confirmed with the quote.',
@@ -971,6 +1004,7 @@ export const categoryPages: Record<string, CategoryPageData> = {
         q: 'Do you do private label?',
         a: 'Yes. We produce under your brand — your design, your artwork, your label. We don’t resell what we make for you.',
       },
+      allInOneFaq,
       {
         q: 'How do you check quality?',
         a: 'Garments made in our UAE studio are checked three times: after cutting, after construction and after pressing. Orders of more than 15 garments get an approval sample before production, and bulk runs from our partner factories get an approval sample before the run starts.',
