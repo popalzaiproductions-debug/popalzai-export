@@ -114,6 +114,13 @@ main.site { background: var(--paper); }
   margin-bottom: 1.125rem;
 }
 .site .on-black .eyebrow { color: var(--paper-45); }
+/* The eyebrow as a kicker inside a page's <h1> (Eyebrow as="span"): undo what
+   the heading would otherwise pass down, so it looks exactly like the <p> one. */
+.site :is(h1, h2) > .eyebrow {
+  font-weight: 400;
+  font-stretch: 100%;
+  line-height: 1.55;
+}
 
 /* Small uppercase spec line under a card or a step */
 .site .spec {

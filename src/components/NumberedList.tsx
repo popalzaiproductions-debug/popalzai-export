@@ -16,7 +16,18 @@ export type NumberedItem = {
   body: ReactNode
 }
 
-export default function NumberedList({ items }: { items: NumberedItem[] }) {
+/**
+ * `titleTag` keeps the outline in order: an item title sits directly under the
+ * page's <h1> on /process, so it is an <h2> there. `.card-title` gives an <h2>
+ * the same look as the default <h3>.
+ */
+export default function NumberedList({
+  items,
+  titleTag: T = 'h3',
+}: {
+  items: NumberedItem[]
+  titleTag?: 'h2' | 'h3'
+}) {
   return (
     <ol className="lg:col-span-8" style={{ listStyle: 'none' }}>
       {items.map((item, i) => (
@@ -32,7 +43,7 @@ export default function NumberedList({ items }: { items: NumberedItem[] }) {
               <span className="label">{item.num}</span>
             </div>
             <div className="md:col-span-10" style={{ maxWidth: '58ch' }}>
-              <h3 style={{ fontSize: '1.125rem', marginBottom: '0.875rem' }}>{item.title}</h3>
+              <T className="card-title" style={{ fontSize: '1.125rem', marginBottom: '0.875rem' }}>{item.title}</T>
               {item.body}
             </div>
           </div>

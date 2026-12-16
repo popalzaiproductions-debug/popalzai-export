@@ -132,7 +132,7 @@ export default function OnSite({ level = 2, preview = false, index }: Props) {
                   marginBottom: '2rem',
                 }}
               >
-                A master tailor,<br />on your floor.
+                A master tailor,<br />in your hotel.
               </H>
               <p className="prose-body" style={{ fontSize: '1.0625rem', maxWidth: '54ch' }}>
                 Sending uniforms out to be made and altered costs you time you do not have. So we

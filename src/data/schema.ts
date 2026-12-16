@@ -7,7 +7,7 @@
  * changes in the schema too.
  */
 import {
-  EMAIL, INSTAGRAM, GOOGLE_PROFILE, LOCATION, CITY, AREA, PHONE, WHATSAPP, ONSITE_NAME, SITE_DOMAIN,
+  EMAIL, INSTAGRAM, GOOGLE_PROFILE, LOCATION, CITY, PHONE, WHATSAPP, ONSITE_NAME, SITE_DOMAIN,
   faqs, services, onSiteFaqs, onSiteProvided, produceFaqs, categoryPages,
 } from './site'
 import { ORIGIN, SITE } from './meta'
@@ -54,7 +54,10 @@ const business: Json = {
   parentOrganization: { '@type': 'Organization', name: 'Wahat Al Zumord Clothes Trading' },
   address: {
     '@type': 'PostalAddress',
-    ...(AREA ? { addressLocality: AREA } : CITY ? { addressLocality: CITY } : {}),
+    // City only. The licence district (AREA) is not where the business works from, and
+    // the Google Business Profile hides the street address, so the schema names no
+    // district: nothing here can contradict the profile or a directory listing.
+    ...(CITY ? { addressLocality: CITY } : {}),
     ...(CITY ? { addressRegion: CITY } : {}),
     addressCountry: 'AE',
   },

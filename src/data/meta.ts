@@ -38,6 +38,7 @@ export const routeMeta: Record<string, RouteMeta> = {
   },
   '/about': {
     title: 'About',
+    titleTag: 'About Popalzai | Clothing & Uniform Production in the UAE',
     description:
       'Popalzai makes made-to-measure uniforms and clothing for Dubai and the UAE, with no minimum order: from one piece to private-label and bulk runs of 10,000+.',
   },
@@ -49,16 +50,19 @@ export const routeMeta: Record<string, RouteMeta> = {
   },
   '/on-site': {
     title: 'Popalzai On-Site',
+    titleTag: 'On-Site Tailor for Hotels in Dubai & the UAE | Popalzai',
     description:
       'A master tailor on your property in Dubai or anywhere in the UAE, by the month. We bring them in, handle the visa, supply machine and materials.',
   },
   '/sample-maker': {
     title: 'Sample maker',
+    titleTag: 'Custom T-Shirt, Hoodie & Cap Sample Maker | Popalzai',
     description:
-      'Pick a garment, upload your artwork, size and place it, and send us the specification. Print or stitched name — t-shirts, tanks, long sleeves, polos, shirts, hoodies and caps, front and back.',
+      'Pick a garment, upload your artwork, place it and send us the spec. T-shirts, tanks, long sleeves, polos, shirts, hoodies and caps, printed or stitched.',
   },
   '/work': {
     title: 'Clients & Work',
+    titleTag: 'Clients & Work: Uniforms Made in Dubai & the UAE | Popalzai',
     description:
       'Recent made-to-measure and bulk production in Dubai and the UAE: Radisson Hotel, VICC (Venco Imtiaz Contracting), The Karak, Internaut and more.',
   },
@@ -81,6 +85,7 @@ export const routeMeta: Record<string, RouteMeta> = {
   },
   '/inquiry': {
     title: 'Start a project',
+    titleTag: 'Get a Quote: Uniforms & Clothing Production | Popalzai',
     description:
       'Tell us about your team, timeline, and requirements. We reply within 24 hours to schedule a consultation in Dubai or anywhere in the UAE.',
   },

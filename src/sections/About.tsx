@@ -22,7 +22,7 @@ export default function About({ level = 2 }: { level?: HeadingLevel }) {
           <div className="sticky-col">
             <Reveal>
               <H className="h-section" style={{ marginBottom: '1.5rem' }}>
-                A production house, at any scale.
+                A clothing production house, at any scale.
               </H>
               <div style={{ width: '2.5rem', height: '1px', background: 'var(--black)' }} />
             </Reveal>

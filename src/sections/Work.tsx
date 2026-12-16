@@ -59,8 +59,11 @@ export default function Work({ preview = false, level = 2, index }: Props) {
       <div className="container" style={{ paddingBlock: 'clamp(4.5rem, 8vw, 6rem)' }}>
         <div className="flex flex-wrap justify-between items-end" style={{ gap: '1rem 2.5rem' }}>
           <Reveal>
-            <Eyebrow index={index}>Work · 2025–2026</Eyebrow>
-            <H className={level === 1 ? 'display-page' : 'display-l'}>Garments in service, not on a hanger.</H>
+            {level === 1 ? null : <Eyebrow index={index}>Work · 2025–2026</Eyebrow>}
+            <H className={level === 1 ? 'display-page' : 'display-l'}>
+              {level === 1 && <><Eyebrow as="span">Clients &amp; work · Uniforms made in Dubai and the UAE, 2025–2026</Eyebrow>{' '}</>}
+              Garments in service, not on a hanger.
+            </H>
           </Reveal>
           {preview ? (
             <Link to="/work" className="link-underline" style={{ paddingBlock: '0.75rem' }}>All work →</Link>

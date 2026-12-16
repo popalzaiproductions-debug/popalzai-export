@@ -50,8 +50,9 @@ export default function Process({ level = 2, compact = false, index }: Props) {
         <div className="lg:col-span-4">
           <div className="sticky-col">
             <Reveal>
-              <Eyebrow index={index}>Process · {process.length} steps</Eyebrow>
+              {level === 1 ? null : <Eyebrow index={index}>Process · {process.length} steps</Eyebrow>}
               <H className="h-section" style={{ marginBottom: '1.5rem' }}>
+                {level === 1 && <><Eyebrow as="span">How made-to-measure uniforms are made · {process.length} steps</Eyebrow>{' '}</>}
                 Measurement to final press.
               </H>
               <p className="prose-body" style={{ fontSize: '1rem', maxWidth: '32ch' }}>
@@ -63,6 +64,7 @@ export default function Process({ level = 2, compact = false, index }: Props) {
         </div>
 
         <NumberedList
+          titleTag={level === 1 ? 'h2' : 'h3'}
           items={process.map(step => ({
             num: step.num,
             title: step.title,

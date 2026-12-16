@@ -26,8 +26,8 @@ export const LOCATION = 'United Arab Emirates'
  */
 export const CITY: string = 'Sharjah'
 /**
- * The district on the trade licence (SEDD, Sharjah), for directory listings and the
- * business schema. The street address is used for Google/Bing verification only and
+ * The district on the trade licence (SEDD, Sharjah), for directory listings. Not used
+ * in the business schema, which names the city only (see schema.ts). The street address is used for Google/Bing verification only and
  * is deliberately not published on the site.
  */
 export const AREA: string = 'Al Musalla'

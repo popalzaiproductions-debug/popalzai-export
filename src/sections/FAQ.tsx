@@ -6,6 +6,8 @@ import { leadTag, type HeadingLevel } from '../components/Heading'
 
 export default function FAQ({ level = 2, index }: { level?: HeadingLevel; index?: string }) {
   const H = leadTag(level)
+  // Under the page's <h1> the questions are <h2>s; under the homepage block's <h2>, <h3>s.
+  const QH = level === 1 ? 'h2' : 'h3'
   const [open, setOpen] = useState<number | null>(0)
   const uid = useId()
 
@@ -15,8 +17,9 @@ export default function FAQ({ level = 2, index }: { level?: HeadingLevel; index?
       <div className="grid lg:grid-cols-12 gap-10 lg:gap-16">
         <div className="lg:col-span-4">
           <Reveal>
-            <Eyebrow index={index}>FAQ</Eyebrow>
+            {level === 1 ? null : <Eyebrow index={index}>FAQ</Eyebrow>}
             <H className={level === 1 ? 'display-page' : 'display-l'}>
+              {level === 1 && <><Eyebrow as="span">FAQ · Uniforms &amp; clothing production in the UAE</Eyebrow>{' '}</>}
               The things people ask first.
             </H>
           </Reveal>
@@ -36,7 +39,7 @@ export default function FAQ({ level = 2, index }: { level?: HeadingLevel; index?
                   borderBottom: i === faqs.length - 1 ? '1px solid var(--black)' : undefined,
                 }}
               >
-                <h3 style={{ margin: 0 }}>
+                <QH className="card-title" style={{ margin: 0 }}>
                   <button
                     type="button"
                     id={buttonId}
@@ -62,7 +65,7 @@ export default function FAQ({ level = 2, index }: { level?: HeadingLevel; index?
                       +
                     </span>
                   </button>
-                </h3>
+                </QH>
 
                 {/* grid-rows 0fr → 1fr animates to the content's real height,
                     so long answers are never clipped the way a max-height cap clips them */}

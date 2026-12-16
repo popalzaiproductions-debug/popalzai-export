@@ -24,8 +24,9 @@ export default function Services({ limit, level = 2, index }: Props) {
       <div className="container" style={{ paddingBlock: 'clamp(4.5rem, 8vw, 6rem)' }}>
         <div className="flex flex-wrap justify-between items-end" style={{ gap: '1.5rem 3rem' }}>
           <Reveal>
-            <Eyebrow index={index}>Services</Eyebrow>
+            {level === 1 ? null : <Eyebrow index={index}>Services</Eyebrow>}
             <H className={level === 1 ? 'display-page' : 'display-l'} style={{ maxWidth: '18ch' }}>
+              {level === 1 && <><Eyebrow as="span">Services · Uniform &amp; clothing production in Dubai and the UAE</Eyebrow>{' '}</>}
               What we make, and how we make it available.
             </H>
           </Reveal>
