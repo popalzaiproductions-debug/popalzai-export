@@ -18,22 +18,25 @@ export default function Hero() {
                     aria-hidden="true"
                     style={{ width: 8, height: 8, borderRadius: '50%', background: 'var(--accent)', display: 'inline-block' }}
                   />
-                  Uniforms & clothing production · Dubai & the UAE
+                  Cut to the person, not the chart.
                 </p>
 
-                <h1 className="rise rise-2 display-xl" style={{ marginTop: '1.75rem' }}>
-                  Cut to the{' '}
+                {/* The headline says what we do and where, for people and for search.
+                    The brand line it replaced now sits in the eyebrow above. */}
+                <h1 className="rise rise-2 display-xl hero-h1" style={{ marginTop: '1.75rem' }}>
+                  Uniforms and clothing production in Dubai, all in{' '}
                   <span
                     style={{
                       textDecoration: 'underline',
                       textDecorationColor: 'var(--accent)',
                       textDecorationThickness: '0.065em',
                       textUnderlineOffset: '0.08em',
+                      whiteSpace: 'nowrap',
                     }}
                   >
-                    person
+                    one place
                   </span>
-                  , not the chart.
+                  .
                 </h1>
 
                 <p className="rise rise-3 prose-body lead" style={{ marginTop: '2rem', maxWidth: '46ch' }}>

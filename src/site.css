@@ -90,6 +90,8 @@ main.site { background: var(--paper); }
 .site .display-xxl { font-size: clamp(3.25rem, 11vw, 10.5rem); line-height: 0.86; font-stretch: 62%; }
 .site .h-section   { font-size: clamp(2.25rem, 4.6vw, 3.5rem); }
 .site .display-page { font-size: clamp(2.75rem, 6vw, 5.5rem); line-height: 0.9; }
+/* Homepage headline: longer than the old brand line, so a step smaller than display-xl. */
+.site .hero-h1 { font-size: clamp(2.75rem, 5.4vw, 5.25rem); line-height: 0.9; }
 
 .site .label {
   font-family: var(--mono);

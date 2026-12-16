@@ -39,13 +39,13 @@ export const routeMeta: Record<string, RouteMeta> = {
   '/about': {
     title: 'About',
     description:
-      'Popalzai makes made-to-measure uniforms and clothing for Dubai and all seven emirates, with no minimum order: from one piece to private-label and bulk runs of 10,000+. Based in Sharjah.',
+      'Popalzai makes made-to-measure uniforms and clothing for Dubai and the UAE, with no minimum order: from one piece to private-label and bulk runs of 10,000+.',
   },
   '/services': {
     title: 'Uniform & Garment Production Services in Dubai, UAE',
     titleTag: 'Uniform & Garment Production in Dubai, UAE | Popalzai',
     description:
-      'Made-to-measure uniform programmes, brand and private-label production, merch with embroidery and printing, private tailoring, new hire onboarding and lifetime alterations. Dubai and the UAE, no minimum order.',
+      'Made-to-measure uniforms, private-label production, merch with embroidery and printing, and lifetime alterations. Dubai and the UAE, no minimum order.',
   },
   '/on-site': {
     title: 'Popalzai On-Site',
@@ -60,13 +60,13 @@ export const routeMeta: Record<string, RouteMeta> = {
   '/work': {
     title: 'Clients & Work',
     description:
-      'Recent made-to-measure and bulk production in Dubai and across the UAE — Radisson Hotel, VICC (Venco Imtiaz Contracting), The Karak, Internaut, barbershops and labels.',
+      'Recent made-to-measure and bulk production in Dubai and the UAE: Radisson Hotel, VICC (Venco Imtiaz Contracting), The Karak, Internaut and more.',
   },
   '/process': {
     title: 'How Made-to-Measure Uniforms Are Made',
     titleTag: 'How Made-to-Measure Uniforms Are Made | Popalzai',
     description:
-      'Five steps from consultation to delivery: 26-point measurement, hand-drafted patterns, sampling, three-stage QC and on-site fitting in Dubai and all seven emirates.',
+      'Five steps from consultation to delivery: 26-point measurement, hand-drafted patterns, sampling, three-stage QC and fitting across all seven emirates.',
   },
   '/produce': {
     title: produceMeta.title,
@@ -77,7 +77,7 @@ export const routeMeta: Record<string, RouteMeta> = {
     title: 'FAQ — Minimums, Order Sizes, Lead Times',
     titleTag: 'FAQ: Minimums, Order Sizes, Lead Times | Popalzai',
     description:
-      'No minimum order, runs of 10,000+ pieces, standard sizes or made to measure, uniform types, embroidery and printing, lead times, and coverage of all seven emirates.',
+      'No minimum order, runs of 10,000+, standard sizes or made to measure, embroidery and printing, lead times, and coverage of all seven emirates.',
   },
   '/inquiry': {
     title: 'Start a project',
@@ -88,25 +88,25 @@ export const routeMeta: Record<string, RouteMeta> = {
     title: 'Made-to-Measure Uniforms in Dubai',
     titleTag: 'Uniforms in Dubai — Made to Measure, No Minimum | Popalzai',
     description:
-      'Made-to-measure uniform maker in Dubai for hotels, restaurants, offices, clinics, construction crews and events. Measured at your site, no minimum order, up to 10,000+ pieces.',
+      'Made-to-measure uniforms in Dubai for hotels, restaurants, offices, clinics and construction crews. Measured on site, no minimum, up to 10,000+ pieces.',
   },
   '/clothing-manufacturer-uae': {
     title: 'Clothing Manufacturer in Dubai & the UAE',
-    titleTag: 'Clothing Manufacturer in Dubai & UAE — Sample to 10,000+ Pieces | Popalzai',
+    titleTag: 'Clothing Manufacturer in Dubai & UAE, No Minimum | Popalzai',
     description:
-      'Clothing manufacturer in Dubai for brands and businesses: private label, small batch and bulk runs of 10,000+ pieces. No minimum order. Made in the UAE and through partner factories.',
+      'Clothing manufacturer in Dubai for brands: private label, small batch and bulk runs of 10,000+. No minimum order, with every step in one place.',
   },
   '/uniform-suppliers-uae': {
     title: 'Uniform Supplier in Dubai & the UAE',
-    titleTag: 'Uniform Supplier in Dubai & UAE — Corporate, Medical, Industrial | Popalzai',
+    titleTag: 'Uniform Supplier in Dubai & the UAE | Popalzai',
     description:
-      'Uniform supplier in Dubai for hotels, restaurants, offices, clinics and construction crews: hospitality uniforms, office wear, scrubs, workwear and coveralls. No minimum, 10,000+ pieces.',
+      'Uniform supplier in Dubai for hotels, restaurants, offices, clinics and site crews: hospitality, office wear, scrubs and coveralls. No minimum order.',
   },
   '/merchandise-printing-dubai': {
     title: 'Custom Merch, Embroidery & Printing in Dubai',
     titleTag: 'Custom Merch, Embroidery & Printing in Dubai | Popalzai',
     description:
-      'Branded t-shirts, hoodies, polos, totes and caps in Dubai, with logo embroidery, screen or DTF printing. No minimum order, runs of 10,000+ pieces, all seven emirates.',
+      'Branded t-shirts, hoodies, polos, totes and caps in Dubai with logo embroidery, screen or DTF printing. No minimum, runs of 10,000+, all seven emirates.',
   },
 }
 
