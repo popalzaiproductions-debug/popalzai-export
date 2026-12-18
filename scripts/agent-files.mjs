@@ -44,7 +44,7 @@ const {
 
 const abs = path => ORIGIN + (path === '/' ? '/' : path)
 const emirates = `${EMIRATES.slice(0, -1).join(', ')} and ${EMIRATES.at(-1)}`
-const clientNames = s.clients.map(c => c.name)
+const clientNames = s.clients.map(c => (c.location ? `${c.name} (${c.location})` : c.name))
 
 /* ------------------------------------------------------------------ *
  * HTML → markdown
