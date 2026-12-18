@@ -7,6 +7,9 @@ import { leadTag, type HeadingLevel } from '../components/Heading'
 
 type Props = { preview?: boolean; level?: HeadingLevel; index?: string }
 
+/** "Dubai · Hospitality": where the work was for, then the sector, whichever are known. */
+const specLine = (c: Client) => [c.location, c.sector].filter(Boolean).join(' · ')
+
 /**
  * A featured client. With a photo it shows the photo; without one it shows
  * the client's pattern file — honest about what we have, and on brand.
@@ -35,9 +38,9 @@ function ClientCard({ c, n, level }: { c: Client; n: number; level: HeadingLevel
         </div>
       )}
 
-      {(c.sector || c.isNew) && (
+      {(c.location || c.sector || c.isNew) && (
         <div className="flex justify-between" style={{ gap: '0.75rem' }}>
-          <span className="spec">{c.sector}</span>
+          <span className="spec">{specLine(c)}</span>
           {c.isNew && <span className="spec" style={{ color: 'var(--accent)' }}>New</span>}
         </div>
       )}
@@ -70,7 +73,7 @@ export default function Work({ preview = false, level = 2, index }: Props) {
           ) : (
             <p className="prose-body" style={{ fontSize: '1rem', maxWidth: '40ch' }}>
               Current production for hotels, construction crews, barbershops, events companies and
-              independent labels across the Emirates.
+              independent labels in Dubai, Abu Dhabi and Sharjah.
             </p>
           )}
         </div>
@@ -92,7 +95,7 @@ export default function Work({ preview = false, level = 2, index }: Props) {
                 style={{ gap: '0.25rem 1.5rem', paddingBlock: '1.125rem', borderBottom: '1px solid var(--rule)' }}
               >
                 <p style={{ fontSize: 'clamp(1.125rem, 1.6vw, 1.25rem)', fontWeight: 600, letterSpacing: '-0.01em' }}>{c.name}</p>
-                {c.sector && <p className="spec">{c.sector}</p>}
+                {(c.location || c.sector) && <p className="spec">{specLine(c)}</p>}
               </div>
             </Reveal>
           ))}

@@ -328,6 +328,12 @@ export type Client = {
   short?: string
   /** Optional — leave it out to show the name alone. */
   sector?: string
+  /**
+   * Where the work was for: a city or emirate, as the client confirmed it. Shown
+   * beside the name, and in llms.txt, so "uniforms for VICC in Dubai" is on the
+   * page in plain text. Leave it out rather than guess.
+   */
+  location?: string
   featured?: boolean
   isNew?: boolean
   work?: string
@@ -340,22 +346,24 @@ export const clients: Client[] = [
     name: 'VICC — Venco Imtiaz Contracting',
     short: 'VICC',
     featured: true,
+    location: 'Dubai',
   },
   { name: 'Radisson Hotel', short: 'Radisson', featured: true },
-  { name: 'The Karak', featured: true },
+  { name: 'The Karak', featured: true, location: 'Dubai' },
   {
     name: 'Internaut',
     featured: true,
+    location: 'Dubai',
   },
   { name: 'Proptefi' },
-  { name: 'Planet Entertainment' },
-  { name: '8 Studios Barbershop' },
-  { name: 'No Cap Barbershop' },
-  { name: 'Lostboys Studios' },
-  { name: 'WIP Workinprogress' },
-  { name: 'Bad Berry Club' },
-  { name: 'Naqs e Akhlaq' },
-  { name: 'Losing Dog Company' },
+  { name: 'Planet Entertainment', location: 'Dubai' },
+  { name: '8 Studios Barbershop', location: 'Dubai' },
+  { name: 'No Cap Barbershop', location: 'Dubai' },
+  { name: 'Lostboys Studios', location: 'Abu Dhabi' },
+  { name: 'WIP Workinprogress', location: 'Dubai' },
+  { name: 'Bad Berry Club', location: 'Dubai' },
+  { name: 'Naqs e Akhlaq', location: 'Sharjah' },
+  { name: 'Losing Dog Company', location: 'Sharjah' },
 ]
 
 /**
