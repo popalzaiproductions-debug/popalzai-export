@@ -27,7 +27,18 @@ export type RouteMeta = {
    * keyword tail rather than collapsing to the bare brand name.
    */
   titleTag?: string
+  /**
+   * The link-preview card (og:image / twitter:image), as a site path. Pages
+   * without one share the brand card, /og.jpg. Cards are 1200×630.
+   */
+  image?: string
 }
+
+/** The brand card every page falls back to. */
+export const DEFAULT_IMAGE = '/og.jpg'
+
+/** Alt text for the link-preview card. */
+export const IMAGE_ALT = 'Popalzai Clothing Production — uniforms and clothing production in Dubai and the UAE'
 
 export const routeMeta: Record<string, RouteMeta> = {
   '/': {
@@ -63,6 +74,7 @@ export const routeMeta: Record<string, RouteMeta> = {
   '/work': {
     title: 'Clients & Work',
     titleTag: 'Clients & Work: Uniforms Made in Dubai & the UAE | Popalzai',
+    image: '/og/work.jpg',
     description:
       'Recent made-to-measure and bulk production in Dubai and the UAE: Radisson Hotel, VICC (Venco Imtiaz Contracting), The Karak, Internaut and more.',
   },
@@ -74,7 +86,8 @@ export const routeMeta: Record<string, RouteMeta> = {
   },
   '/produce': {
     title: produceMeta.title,
-    titleTag: `${produceMeta.title} | Popalzai`,
+    // Not `${produceMeta.title} | Popalzai`: at 63 characters Google cut it short.
+    titleTag: 'How to Produce a Clothing Line in Dubai & UAE | Popalzai',
     description: produceMeta.description,
   },
   '/faq': {
@@ -92,24 +105,28 @@ export const routeMeta: Record<string, RouteMeta> = {
   '/uniforms-dubai': {
     title: 'Made-to-Measure Uniforms in Dubai',
     titleTag: 'Uniforms in Dubai — Made to Measure, No Minimum | Popalzai',
+    image: '/og/uniforms-dubai.jpg',
     description:
       'Made-to-measure uniforms in Dubai for hotels, restaurants, offices, clinics and construction crews. Measured on site, no minimum, up to 10,000+ pieces.',
   },
   '/clothing-manufacturer-uae': {
     title: 'Clothing Manufacturer in Dubai & the UAE',
     titleTag: 'Clothing Manufacturer in Dubai & UAE, No Minimum | Popalzai',
+    image: '/og/clothing-manufacturer-uae.jpg',
     description:
       'Clothing manufacturer in Dubai for brands: private label, small batch and bulk runs of 10,000+. No minimum order, with every step in one place.',
   },
   '/uniform-suppliers-uae': {
     title: 'Uniform Supplier in Dubai & the UAE',
     titleTag: 'Uniform Supplier in Dubai & the UAE | Popalzai',
+    image: '/og/uniform-suppliers-uae.jpg',
     description:
       'Uniform supplier in Dubai for hotels, restaurants, offices, clinics and site crews: hospitality, office wear, scrubs and coveralls. No minimum order.',
   },
   '/merchandise-printing-dubai': {
     title: 'Custom Merch, Embroidery & Printing in Dubai',
     titleTag: 'Custom Merch, Embroidery & Printing in Dubai | Popalzai',
+    image: '/og/merchandise-printing-dubai.jpg',
     description:
       'Branded t-shirts, hoodies, polos, totes and caps in Dubai with logo embroidery, screen or DTF printing. No minimum, runs of 10,000+, all seven emirates.',
   },
@@ -125,6 +142,9 @@ export const mdPathFor = (path: string) => (path === '/' ? '/index.md' : `${path
 /** The complete <title> for a route. */
 export const titleFor = (m: RouteMeta) =>
   m.titleTag ?? (m.title === SITE ? m.title : `${m.title} — ${SITE}`)
+
+/** The absolute URL of a route's link-preview card. */
+export const imageFor = (m?: RouteMeta) => ORIGIN + (m?.image ?? DEFAULT_IMAGE)
 
 /** The complete <title> for a bare title, used by pages outside the table. */
 export const fullTitle = (title: string) => (title === SITE ? title : `${title} — ${SITE}`)
