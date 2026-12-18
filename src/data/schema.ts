@@ -7,7 +7,7 @@
  * changes in the schema too.
  */
 import {
-  EMAIL, INSTAGRAM, GOOGLE_PROFILE, LOCATION, CITY, PHONE, WHATSAPP, ONSITE_NAME, SITE_DOMAIN,
+  EMAIL, INSTAGRAM, GOOGLE_PROFILE, HOURS, LOCATION, CITY, PHONE, WHATSAPP, ONSITE_NAME, SITE_DOMAIN,
   faqs, services, onSiteFaqs, onSiteProvided, produceFaqs, categoryPages,
 } from './site'
 import { ORIGIN, SITE } from './meta'
@@ -62,6 +62,14 @@ const business: Json = {
     addressCountry: 'AE',
   },
   areaServed,
+  openingHoursSpecification: [
+    {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: HOURS.days.map(d => `https://schema.org/${d}`),
+      opens: HOURS.opens,
+      closes: HOURS.closes,
+    },
+  ],
   knowsAbout: [
     'Clothing manufacturing',
     'Private label clothing',

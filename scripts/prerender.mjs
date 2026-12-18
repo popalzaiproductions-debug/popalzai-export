@@ -29,7 +29,16 @@ if (!existsSync(ssrEntry)) {
   process.exit(1)
 }
 
-const { render, routeMeta, titleFor, ORIGIN, schemaFor, mdPathFor } = await import(pathToFileURL(ssrEntry).href)
+const { render, routeMeta, titleFor, imageFor, ORIGIN, schemaFor, mdPathFor } = await import(pathToFileURL(ssrEntry).href)
+
+/** Sets one <meta> tag's content, matched by its name or property. Fails the
+ *  build if the tag is missing from index.html, rather than shipping a page
+ *  without it. */
+const setTag = (html, key, value) => {
+  const re = new RegExp(`<meta\\s+(name|property)="${key.replace(/[.:]/g, '\\$&')}"[^>]*>`)
+  if (!re.test(html)) throw new Error(`prerender: index.html has no <meta> for ${key}`)
+  return html.replace(re, (_m, kind) => `<meta ${kind}="${key}" content="${attr(value)}" />`)
+}
 
 /** Points agents at the page's markdown copy and at llms.txt, both written by
  *  scripts/agent-files.mjs (llmstxt.org v2.1 link relations). */
@@ -86,6 +95,13 @@ for (const [path, entry] of Object.entries(routeMeta)) {
     /<meta\s+property="og:url"[^>]*>/,
     `<meta property="og:url" content="${attr(url)}" />`,
   )
+  // The page's own link-preview card, and the same title, description and card
+  // for X. X reads og:* when twitter:* is absent, but not every client does.
+  const image = imageFor(entry)
+  html = setTag(html, 'og:image', image)
+  html = setTag(html, 'twitter:title', title)
+  html = setTag(html, 'twitter:description', entry.description)
+  html = setTag(html, 'twitter:image', image)
 
   let body = ''
   try {
@@ -131,6 +147,8 @@ for (const [path, entry] of Object.entries(routeMeta)) {
     /<meta\s+property="og:description"[^>]*>/,
     '<meta property="og:description" content="That page does not exist." />',
   )
+  html = setTag(html, 'twitter:title', title)
+  html = setTag(html, 'twitter:description', 'That page does not exist.')
   // A canonical here would claim some real URL for every mistyped one, and
   // og:url would do the same in link previews. Drop both, and say noindex.
   html = html.replace(/\s*<link\s+rel="canonical"[^>]*>/, '')

@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { routeMeta, titleFor, fullTitle, SITE, ORIGIN, mdPathFor } from '../data/meta'
+import { routeMeta, titleFor, fullTitle, imageFor, SITE, ORIGIN, mdPathFor } from '../data/meta'
 
 function setMeta(selector: string, attr: 'name' | 'property', key: string, content: string) {
   let el = document.head.querySelector<HTMLMetaElement>(selector)
@@ -54,6 +54,10 @@ export default function Meta({ path, title, description, noindex = false }: Prop
     setMeta('meta[name="description"]', 'name', 'description', resolvedDescription)
     setMeta('meta[property="og:title"]', 'property', 'og:title', full)
     setMeta('meta[property="og:description"]', 'property', 'og:description', resolvedDescription)
+    setMeta('meta[property="og:image"]', 'property', 'og:image', imageFor(entry))
+    setMeta('meta[name="twitter:title"]', 'name', 'twitter:title', full)
+    setMeta('meta[name="twitter:description"]', 'name', 'twitter:description', resolvedDescription)
+    setMeta('meta[name="twitter:image"]', 'name', 'twitter:image', imageFor(entry))
 
     if (noindex) {
       setMeta('meta[name="robots"]', 'name', 'robots', 'noindex')

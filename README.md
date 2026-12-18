@@ -32,7 +32,8 @@ npm run preview  # serve the built output
 public/
   logo.png          Popalzai wordmark, black on transparent
   logo-white.png    the same wordmark in white, for dark grounds
-  og.jpg            1200×630 link-preview card
+  og.jpg            1200×630 link-preview card, the default for every page
+  og/               page-specific cards (landing pages and /work), set by `image` in src/data/meta.ts
   favicon.png       the "P" mark — light browser chrome
   favicon-dark.png  the "P" mark in white — dark browser chrome
   apple-touch-icon.png

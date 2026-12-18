@@ -45,6 +45,13 @@ export const CLIENT_LINE = { lead: '50+ companies dressed.', close: 'Most come b
 export const GOOGLE_PROFILE = 'https://www.google.com/maps?cid=6326038972147655373'
 
 /**
+ * Opening hours, for the business schema. Must match the Google Business
+ * Profile (9 AM – 10 PM, every day, as of Dec 2026): if the two disagree,
+ * Google trusts neither. Change them in both places at once.
+ */
+export const HOURS = { days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'], opens: '09:00', closes: '22:00' }
+
+/**
  * Clients' own words, quoted exactly from public Google reviews of the business.
  *
  * Quote, never paraphrase or tidy: trim only with an ellipsis, and only where
