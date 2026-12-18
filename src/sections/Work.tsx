@@ -73,7 +73,7 @@ export default function Work({ preview = false, level = 2, index }: Props) {
           ) : (
             <p className="prose-body" style={{ fontSize: '1rem', maxWidth: '40ch' }}>
               Current production for hotels, construction crews, barbershops, events companies and
-              independent labels in Dubai, Abu Dhabi and Sharjah.
+              independent labels in Dubai, Abu Dhabi, Sharjah and across all seven emirates.
             </p>
           )}
         </div>

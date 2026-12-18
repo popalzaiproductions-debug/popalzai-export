@@ -76,7 +76,7 @@ export const routeMeta: Record<string, RouteMeta> = {
     titleTag: 'Clients & Work: Uniforms Made in Dubai & the UAE | Popalzai',
     image: '/og/work.jpg',
     description:
-      'Recent uniforms and production for clients in Dubai, Abu Dhabi and Sharjah: VICC (Venco Imtiaz Contracting), The Karak, Internaut, Radisson and more.',
+      'Recent uniforms and production for clients in Dubai, Abu Dhabi, Sharjah and across the UAE: VICC, Radisson, The Karak, Internaut and more.',
   },
   '/process': {
     title: 'How Made-to-Measure Uniforms Are Made',
