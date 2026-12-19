@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import { Routes, Route, Navigate, useLocation } from 'react-router-dom'
+import { Analytics } from '@vercel/analytics/react'
 import Header from './sections/Header'
 import Footer from './sections/Footer'
 import Home from './pages/Home'
@@ -67,6 +68,10 @@ export default function App() {
       </main>
 
       <Footer />
+
+      {/* Vercel Web Analytics: renders nothing, loads the tracking script once
+          the page is live and counts every route change as a page view. */}
+      <Analytics />
     </div>
   )
 }
