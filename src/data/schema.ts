@@ -8,7 +8,7 @@
  */
 import {
   EMAIL, INSTAGRAM, GOOGLE_PROFILE, HOURS, LOCATION, CITY, PHONE, WHATSAPP, ONSITE_NAME, SITE_DOMAIN,
-  faqs, services, onSiteFaqs, onSiteProvided, produceFaqs, categoryPages,
+  faqs, services, onSiteFaqs, onSiteProvided, produceFaqs, processFaqs, categoryPages,
 } from './site'
 import { ORIGIN, SITE } from './meta'
 
@@ -204,6 +204,7 @@ export function schemaFor(path: string): Json[] {
     case '/services': return [business, serviceList]
     case '/on-site':  return [business, onSiteService, faqPage(onSiteFaqs, '/on-site')]
     case '/produce':  return [business, faqPage(produceFaqs, '/produce')]
+    case '/process':  return [business, faqPage(processFaqs, '/process')]
     default:
       if (categoryPages[path]) {
         return [business, categoryService(path), faqPage(categoryPages[path].faqs, path)]

@@ -602,6 +602,22 @@ export const faqs = [
   },
 ]
 
+/** Looks up an FAQ by its question, so a page can repeat it word for word. Fails the build on a typo. */
+const faqByQ = (q: string) => {
+  const f = faqs.find(x => x.q === q)
+  if (!f) throw new Error(`site.ts: no FAQ asks "${q}"`)
+  return f
+}
+
+/** Repeated under the steps on /process: timing, sizing, and what happens after delivery. */
+export const processFaqs = [
+  'How long does the process take?',
+  'Do you make standard sizes, or only made to measure?',
+  'What happens when we hire new staff?',
+  'Are alterations really included?',
+  'Do you produce in the UAE or overseas?',
+].map(faqByQ)
+
 /* ------------------------------------------------------------------ *
  * /produce — How to produce your clothing line in the UAE
  *
@@ -842,6 +858,24 @@ export const dubaiSectors: CategoryItem[] = [
     link: { text: 'How production works', to: '/produce' },
   },
 ]
+
+/**
+ * The kinds of client on /work: the same lines as /uniforms-dubai. Sectors
+ * only — which client sits in which sector stays off the page unless the
+ * client confirms it (see Client.sector).
+ */
+export const workSectors: CategoryItem[] = [
+  'Hotels & hospitality',
+  'Restaurants & cafés',
+  'Construction & contracting',
+  'Barbershops & salons',
+  'Events & entertainment',
+  'Clothing brands',
+].map((title, i) => {
+  const item = dubaiSectors.find(s => s.title === title)
+  if (!item) throw new Error(`site.ts: no Dubai sector "${title}"`)
+  return { ...item, num: String(i + 1).padStart(2, '0') }
+})
 
 /** What every Dubai programme includes. Each line is a commitment made sitewide. */
 export const dubaiIncluded = [

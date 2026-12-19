@@ -95,13 +95,9 @@ for (const [path, entry] of Object.entries(routeMeta)) {
     /<meta\s+property="og:url"[^>]*>/,
     `<meta property="og:url" content="${attr(url)}" />`,
   )
-  // The page's own link-preview card, and the same title, description and card
-  // for X. X reads og:* when twitter:* is absent, but not every client does.
-  const image = imageFor(entry)
-  html = setTag(html, 'og:image', image)
-  html = setTag(html, 'twitter:title', title)
-  html = setTag(html, 'twitter:description', entry.description)
-  html = setTag(html, 'twitter:image', image)
+  // The page's own link-preview card. (No twitter:title/description/image:
+  // there's no X account, and X falls back to the og:* tags anyway.)
+  html = setTag(html, 'og:image', imageFor(entry))
 
   let body = ''
   try {
@@ -147,8 +143,6 @@ for (const [path, entry] of Object.entries(routeMeta)) {
     /<meta\s+property="og:description"[^>]*>/,
     '<meta property="og:description" content="That page does not exist." />',
   )
-  html = setTag(html, 'twitter:title', title)
-  html = setTag(html, 'twitter:description', 'That page does not exist.')
   // A canonical here would claim some real URL for every mistyped one, and
   // og:url would do the same in link previews. Drop both, and say noindex.
   html = html.replace(/\s*<link\s+rel="canonical"[^>]*>/, '')

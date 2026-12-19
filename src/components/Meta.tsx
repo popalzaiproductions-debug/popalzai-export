@@ -55,9 +55,6 @@ export default function Meta({ path, title, description, noindex = false }: Prop
     setMeta('meta[property="og:title"]', 'property', 'og:title', full)
     setMeta('meta[property="og:description"]', 'property', 'og:description', resolvedDescription)
     setMeta('meta[property="og:image"]', 'property', 'og:image', imageFor(entry))
-    setMeta('meta[name="twitter:title"]', 'name', 'twitter:title', full)
-    setMeta('meta[name="twitter:description"]', 'name', 'twitter:description', resolvedDescription)
-    setMeta('meta[name="twitter:image"]', 'name', 'twitter:image', imageFor(entry))
 
     if (noindex) {
       setMeta('meta[name="robots"]', 'name', 'robots', 'noindex')

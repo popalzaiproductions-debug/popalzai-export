@@ -28,7 +28,7 @@ export type RouteMeta = {
    */
   titleTag?: string
   /**
-   * The link-preview card (og:image / twitter:image), as a site path. Pages
+   * The link-preview card (og:image), as a site path. Pages
    * without one share the brand card, /og.jpg. Cards are 1200×630.
    */
   image?: string
