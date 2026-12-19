@@ -53,8 +53,8 @@ export default function Footer() {
               style={{ height: '120px', width: 'auto', maxWidth: '100%', objectFit: 'contain', objectPosition: 'left', display: 'block' }}
             />
             <p className="prose-body" style={{ fontSize: '0.9375rem', maxWidth: '36ch', marginTop: '1.125rem' }}>
-              Clothing manufacturing, uniforms and merch — from one sample to 10,000+ pieces. Made
-              in the UAE, with partner factories for volume. Based in Sharjah.
+              Clothing manufacturing, uniforms and merch — from one sample to 10,000+ pieces, made
+              in the UAE. Based in Sharjah.
             </p>
           </div>
 

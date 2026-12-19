@@ -4,7 +4,7 @@ import SectionHead from '../components/SectionHead'
 import { leadTag, type HeadingLevel } from '../components/Heading'
 
 const pillars = [
-  { title: 'Local',      body: 'UAE-based production under direct oversight, with partner factories overseas for large runs.' },
+  { title: 'Local',      body: 'Made in the UAE by our own tailors, under direct oversight at every stage.' },
   { title: 'Any scale',  body: 'From a single made-to-measure piece to standard-size runs of 10,000+.' },
   { title: 'Ongoing',    body: 'Patterns archived indefinitely, so new hires can be added at any time without drift.' },
 ]
@@ -41,9 +41,8 @@ export default function About({ level = 2 }: { level?: HeadingLevel }) {
               <p className="prose-body">
                 We operate production in the UAE and keep direct oversight of every stage from first
                 measurement to final pressing. That local presence is what makes individual pattern
-                drafting, indefinite pattern archiving and lifetime alterations possible. For large
-                standard-size runs we work with partner factories overseas and manage the order
-                ourselves, so a 10,000-piece run goes through the same people as a single sample.
+                drafting, indefinite pattern archiving and lifetime alterations possible, and it holds at
+                volume: a 10,000-piece run goes through the same tailors as a single sample.
               </p>
               <p className="prose-body">
                 The studio's earlier work was largely restaurants and hospitality groups across the

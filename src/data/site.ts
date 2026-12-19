@@ -135,14 +135,14 @@ export const onePlace = {
   heading: 'Clothing production, in one place.',
   paragraphs: [
     'Producing clothing in the UAE usually means a pattern maker in one place, fabric from another, a factory in a third and an embroidery shop in a fourth, with a lot of driving and messages in between. The mistakes tend to happen in the handoffs.',
-    'We run every step ourselves, with one point of contact from the first spec to delivery. That includes large runs through our partner factories overseas, which we manage end to end.',
+    'We run every step ourselves, with one point of contact from the first spec to delivery. Our own tailors cut, sew and finish every order here in the UAE, from a single sample to runs of 10,000+ pieces.',
   ],
   steps: [
     { title: 'Specification', body: 'From your tech pack, or from the Sample Maker.' },
     { title: 'Patterns', body: 'Drafted by hand and archived for every reorder.' },
     { title: 'Fabric', body: 'Chosen from our in-house fabric library.' },
     { title: 'Sample and fitting', body: 'Approval samples and fittings before the full run.' },
-    { title: 'Production', body: 'In our UAE studio, or our partner factories for runs of 10,000+.' },
+    { title: 'Production', body: 'Cut, sewn and finished in the UAE by our own tailors, from one piece to 10,000+.' },
     { title: 'Embroidery and printing', body: 'Logo embroidery, screen and DTF printing.' },
     { title: 'Packaging and delivery', body: 'Individually packaged and labelled, delivered to all seven emirates.' },
     { title: 'Aftercare', body: 'Free alterations for life on made-to-measure, and reorders from your archived pattern.' },
@@ -153,7 +153,7 @@ export const onePlace = {
 /** The same point as a question, for the FAQs (and so for AI answer engines). */
 const allInOneFaq = {
   q: 'Do you handle everything, from design to delivery?',
-  a: 'Yes. We are a full-service production house: specification, patterns, fabric, samples and fitting, production, embroidery and printing, packaging and delivery, with one point of contact throughout. Large runs go through our partner factories overseas, and we manage them end to end. You don’t have to coordinate a pattern maker, a fabric shop, a factory and an embroidery shop yourself.',
+  a: 'Yes. We are a full-service production house: specification, patterns, fabric, samples and fitting, production, embroidery and printing, packaging and delivery, with one point of contact throughout. Every order is cut, sewn and finished in the UAE by our own tailors. You don’t have to coordinate a pattern maker, a fabric shop, a factory and an embroidery shop yourself.',
 }
 
 /** Formspree endpoint — submissions land at formspree.io/forms/xvzvwgla/submissions */
@@ -418,14 +418,14 @@ export const services: Service[] = [
   },
   {
     num: '03',
-    title: 'Bulk & Overseas Production',
+    title: 'Bulk Production',
     tag: 'Up to 10,000+ pieces',
     description:
-      'Standard-size runs for workwear, merch and retail — produced in the UAE, or through our partner factories overseas when the volume calls for it. One point of contact from specification and approval sample to delivery in the UAE.',
+      'Standard-size runs for workwear, merch and retail, made in the UAE by our own tailors. One point of contact from specification and approval sample to delivery. For the lowest unit price on very large runs, production through our partner factories overseas is also an option.',
     features: [
       'S–XXL size runs',
       'Orders of 10,000+ pieces',
-      'Partner factories for volume',
+      'Made in the UAE',
       'Approval sample before the run',
     ],
   },
@@ -561,7 +561,7 @@ export const faqs = [
   },
   {
     q: 'What is the largest order you can take?',
-    a: 'Single orders of 10,000+ pieces. Large standard-size runs are produced through our partner factories overseas, and we manage the order end to end — specification, approval sample, production and delivery in the UAE.',
+    a: 'Single orders of 10,000+ pieces, made in the UAE by our own tailors. We manage the order end to end — specification, approval sample, production and delivery.',
   },
   {
     q: 'Do you make standard sizes, or only made to measure?',
@@ -598,7 +598,7 @@ export const faqs = [
   },
   {
     q: 'Do you produce in the UAE or overseas?',
-    a: 'Both. Made-to-measure, samples and smaller runs are produced locally under direct oversight — that is what lets us offer no minimums, lifetime alterations and a pattern archive. For large standard-size runs we use partner factories overseas, so the price works at volume, and we manage the order from spec to delivery in the UAE.',
+    a: 'In the UAE. Our own tailors cut, sew and finish every order here, from a single sample to runs of 10,000+ pieces — that is what lets us offer no minimums, lifetime alterations and a pattern archive. If the lowest unit price matters more than where it’s made, very large standard-size runs can also go through our partner factories overseas, managed by us from spec to delivery.',
   },
 ]
 
@@ -714,7 +714,7 @@ export const produceStages: ProduceStage[] = [
         'Once the sample is approved, production is repetition with discipline: the same garment, made to the same standard, at quantity.',
       ],
       [
-        'There is no minimum order, and no ceiling that should worry a growing brand: runs go from a handful of pieces to 10,000+. Smaller runs are made here in the UAE; large standard-size runs can go through our partner factories overseas, managed by us end to end. ',
+        'There is no minimum order, and no ceiling that should worry a growing brand: runs go from a handful of pieces to 10,000+, all made here in the UAE by our own tailors. ',
         { text: 'More on manufacturing at volume', to: '/clothing-manufacturer-uae' },
         '.',
       ],
@@ -914,7 +914,7 @@ export const dubaiFaqs = [
   },
   {
     q: 'Do you produce in Dubai or overseas?',
-    a: 'Both. Fitted programmes are measured in Dubai and made in our UAE studio, which is what makes lifetime alterations and a pattern archive possible. Large standard-size runs — coveralls and workwear for big crews — go through our partner factories overseas, managed by us end to end.',
+    a: 'In the UAE. Fitted programmes are measured in Dubai and made by our own tailors in the UAE, which is what makes lifetime alterations and a pattern archive possible. Large standard-size runs — coveralls and workwear for big crews — are made here too, up to 10,000+ pieces.',
   },
 ]
 
@@ -942,7 +942,8 @@ export const projectTypes = [
  *
  * Every claim here was confirmed by Majid (Dec 2026): no minimum for
  * uniforms or brands, single orders of 10,000+ pieces, standard S–XXL runs
- * as well as made to measure, partner factories overseas for volume,
+ * as well as made to measure, everything made in the UAE by Popalzai's own
+ * tailors (overseas partner factories only as an optional lower-price route),
  * embroidery / screen / DTF printing, corporate and event merch, and
  * hospitality, corporate, medical and industrial uniforms. Don't add a
  * claim the rest of the site doesn't make.
@@ -991,7 +992,7 @@ export const categoryPages: Record<string, CategoryPageData> = {
     heading: 'Clothing manufacturer in Dubai — from one sample to 10,000+ pieces',
     paragraphs: [
       'Popalzai is a clothing manufacturer based in Sharjah, serving Dubai and the rest of the UAE. We take a garment from specification and sample to a production run of any size — a single piece, a first drop for a new label, or a bulk order of 10,000+ pieces. There is no minimum order.',
-      'Samples, made-to-measure and smaller runs are produced in our UAE studio. Large standard-size runs go through our partner factories overseas, managed by us from spec to delivery — one maker, whatever the volume.',
+      'Every order is cut, sewn and finished in the UAE by our own tailors: samples, made to measure, small batch and bulk runs of 10,000+. One maker, whatever the volume.',
     ],
     secondary: { text: 'Services', to: '/services' },
     includedLabel: 'Every order',
@@ -999,20 +1000,20 @@ export const categoryPages: Record<string, CategoryPageData> = {
       { term: 'No minimum', value: 'One sample, a first drop of a few dozen pieces, or a full collection.' },
       { term: '10,000+ pieces', value: 'Bulk standard-size runs for brands, retailers, companies and events.' },
       { term: 'Any sizing', value: 'Standard S–XXL size runs, or made to measure from 26 measurements per person.' },
-      { term: 'Local or overseas', value: 'Produced in the UAE, or through partner factories overseas when the volume calls for it — managed by us either way.' },
+      { term: 'Made in the UAE', value: 'Cut, sewn and finished by our own tailors in the UAE, from one piece to 10,000+.' },
       { term: 'Decoration', value: 'Embroidery, screen printing and DTF printing, handled with the order.' },
       { term: 'Your design', value: 'Your artwork, spec and label stay yours. We produce it; we don’t resell it.' },
     ],
     compare: {
-      label: 'Where it’s made',
-      heading: 'Our UAE studio or our partner factories?',
-      columns: ['', 'UAE studio', 'Partner factories overseas'],
+      label: 'Run size',
+      heading: 'Small runs or bulk — both made in the UAE',
+      columns: ['', 'Samples & small runs', 'Bulk runs'],
       rows: [
-        ['Best for', 'Samples, made to measure and smaller runs', 'Large standard-size runs'],
+        ['Best for', 'Samples, made to measure and first drops', 'Standard-size runs for brands, retailers, companies and events'],
         ['Quantity', 'From a single piece', 'Up to 10,000+ pieces per order'],
-        ['Oversight', 'Direct, at every stage', 'Managed by us from spec to delivery in the UAE'],
+        ['Made by', 'Our own tailors in the UAE', 'Our own tailors in the UAE'],
         ['Before production', 'Sample and fitting', 'Approval sample before the run'],
-        ['Why choose it', 'Lifetime alterations and a pattern archive on made-to-measure', 'A price that works at volume'],
+        ['Why choose it', 'Lifetime alterations and a pattern archive on made-to-measure', 'One maker and one standard, at volume'],
       ],
     },
     listLabel: 'What we manufacture',
@@ -1033,7 +1034,7 @@ export const categoryPages: Record<string, CategoryPageData> = {
       {
         num: '03',
         title: 'Bulk production',
-        body: 'Standard-size runs of 10,000+ pieces — t-shirts, hoodies, polos, shirts and workwear — through our partner factories overseas, with an approval sample before the run starts.',
+        body: 'Standard-size runs of 10,000+ pieces — t-shirts, hoodies, polos, shirts and workwear — made in the UAE, with an approval sample before the run starts.',
       },
       {
         num: '04',
@@ -1066,11 +1067,11 @@ export const categoryPages: Record<string, CategoryPageData> = {
       },
       {
         q: 'What is the largest order you can take?',
-        a: 'Single orders of 10,000+ pieces. Large standard-size runs are produced through our partner factories overseas; we manage the order end to end — specification, approval sample, production and delivery in the UAE.',
+        a: 'Single orders of 10,000+ pieces, made in the UAE by our own tailors. We manage the order end to end — specification, approval sample, production and delivery.',
       },
       {
         q: 'Do you manufacture in the UAE or overseas?',
-        a: 'Both. Samples, made-to-measure and smaller runs are made in our UAE studio under direct oversight. For large volumes we use partner factories overseas, so the price works at scale — and you still deal with one maker.',
+        a: 'In the UAE. Samples, made to measure, small batch and bulk runs of 10,000+ are all cut, sewn and finished by our own tailors here. If the lowest unit price matters more than where it’s made, very large standard-size runs can also go through our partner factories overseas — and you still deal with one maker.',
       },
       {
         q: 'Do you do private label?',
@@ -1079,7 +1080,7 @@ export const categoryPages: Record<string, CategoryPageData> = {
       allInOneFaq,
       {
         q: 'How do you check quality?',
-        a: 'Garments made in our UAE studio are checked three times: after cutting, after construction and after pressing. Orders of more than 15 garments get an approval sample before production, and bulk runs from our partner factories get an approval sample before the run starts.',
+        a: 'Every garment is checked three times by our tailors in the UAE: after cutting, after construction and after pressing. Orders of more than 15 garments get an approval sample before production, and bulk runs get an approval sample before the run starts.',
       },
       {
         q: 'How much does it cost, and how long does it take?',
@@ -1097,7 +1098,7 @@ export const categoryPages: Record<string, CategoryPageData> = {
       name: 'Clothing manufacturing in Dubai and the UAE',
       serviceType: 'Clothing manufacturing',
       description:
-        'Clothing manufacturer in Dubai: samples, private label and small batch, and bulk standard-size runs of 10,000+ pieces, with no minimum order. Produced in the UAE, or through partner factories overseas for large volumes, with embroidery, screen and DTF printing.',
+        'Clothing manufacturer in Dubai: samples, private label and small batch, and bulk standard-size runs of 10,000+ pieces, with no minimum order. Made in the UAE by our own tailors, with embroidery, screen and DTF printing.',
     },
   },
 
@@ -1108,7 +1109,7 @@ export const categoryPages: Record<string, CategoryPageData> = {
     heading: 'Uniform supplier in Dubai — corporate, hospitality, medical and industrial',
     paragraphs: [
       'Popalzai supplies uniforms to businesses across Dubai and the UAE: hotels and restaurants, offices, clinics, and construction and contracting crews. Made to measure for a fitted team, or in standard sizes for a large crew — from one new hire to 10,000+ pieces.',
-      'Measured at your site, branded with your logo and delivered to all seven emirates. Fitted programmes are made in our UAE studio; large runs of workwear and coveralls go through our partner factories overseas.',
+      'Measured at your site, branded with your logo and delivered to all seven emirates. Every uniform is made in the UAE by our own tailors, large runs of workwear and coveralls included.',
     ],
     secondary: { text: 'Uniforms in Dubai', to: '/uniforms-dubai' },
     includedLabel: 'Every uniform order',
@@ -1128,7 +1129,7 @@ export const categoryPages: Record<string, CategoryPageData> = {
         ['Sizing', '26 measurements per person', 'S–XXL size runs'],
         ['Best for', 'Client-facing staff and fitted programmes', 'Large crews and fast rollouts'],
         ['Quantity', 'From a single garment', 'Up to 10,000+ pieces'],
-        ['Where it’s made', 'Our UAE studio', 'In the UAE, or our partner factories overseas for large runs'],
+        ['Where it’s made', 'In the UAE, by our own tailors', 'In the UAE, by our own tailors'],
         ['Timing', '2–3 weeks for most orders, up to 6 for large programmes', 'Scheduled per run and confirmed with the quote'],
         ['Your logo', 'Embroidered or printed', 'Embroidered or printed'],
       ],
@@ -1185,7 +1186,7 @@ export const categoryPages: Record<string, CategoryPageData> = {
       },
       {
         q: 'Can you supply a large workforce?',
-        a: 'Yes. We take orders of 10,000+ pieces. Large standard-size runs — coveralls and workwear especially — are produced through our partner factories overseas, with an approval sample before the run.',
+        a: 'Yes. We take orders of 10,000+ pieces, made in the UAE by our own tailors. Large standard-size runs — coveralls and workwear especially — get an approval sample before the run.',
       },
       {
         q: 'Made to measure or standard sizes?',
@@ -1197,7 +1198,7 @@ export const categoryPages: Record<string, CategoryPageData> = {
       },
       {
         q: 'How do you check quality?',
-        a: 'Garments made in our UAE studio are checked three times: after cutting, after construction and after pressing. Orders of more than 15 garments get an approval sample before production, and bulk runs from our partner factories get an approval sample before the run starts.',
+        a: 'Every garment is checked three times by our tailors in the UAE: after cutting, after construction and after pressing. Orders of more than 15 garments get an approval sample before production, and bulk runs get an approval sample before the run starts.',
       },
       {
         q: 'Is there a minimum order?',
@@ -1236,7 +1237,7 @@ export const categoryPages: Record<string, CategoryPageData> = {
     includedLabel: 'Every merch order',
     included: [
       { term: 'No minimum', value: 'A handful of pieces for a small team, or a giveaway run for a whole event.' },
-      { term: '10,000+ pieces', value: 'Bulk runs through our partner factories when the volume calls for it.' },
+      { term: '10,000+ pieces', value: 'Bulk runs for whole companies and events, made in the UAE.' },
       { term: 'Every garment', value: 'T-shirts, tanks, long sleeves, polos, shirts, hoodies, caps and tote bags.' },
       { term: 'Your artwork', value: 'Send the file, or place it in the Sample Maker and get its size in centimetres.' },
       { term: 'Sample first', value: 'A sample to approve before the run, so colour and placement are right.' },

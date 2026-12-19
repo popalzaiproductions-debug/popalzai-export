@@ -22,7 +22,7 @@ const facts: { term: string; value: ReactNode }[] = [
   },
   { term: 'Minimum order', value: 'None, for uniforms or for brands' },
   { term: 'Order size', value: 'A single sample to 10,000+ pieces' },
-  { term: 'Production', value: 'In the UAE, with partner factories overseas for large standard-size runs' },
+  { term: 'Production', value: 'Made in the UAE by our own tailors, from one piece to 10,000+' },
   { term: 'Turnaround', value: '2–3 weeks from measurement for most made-to-measure orders' },
   {
     term: 'Contact',

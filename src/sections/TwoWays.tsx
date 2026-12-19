@@ -26,7 +26,7 @@ const ways = [
     kicker: 'For brands',
     title: 'Clothing production',
     body:
-      'From one sample to a 10,000-piece run, for independent labels, retailers and first-time founders. Small runs made in the UAE; bulk through our partner factories overseas.',
+      'From one sample to a 10,000-piece run, for independent labels, retailers and first-time founders — all made in the UAE by our own tailors.',
     points: [
       'Start without a tech pack',
       'No minimum order',

@@ -41,8 +41,8 @@ export default function Hero() {
 
                 <p className="rise rise-3 prose-body lead" style={{ marginTop: '2rem', maxWidth: '46ch' }}>
                   Made-to-measure uniforms for teams and clothing lines for brands, with no minimum
-                  order. Drafted, sampled and produced in the UAE — from one piece to runs of 10,000+
-                  with our partner factories.
+                  order. Drafted, sampled and produced in the UAE by our own tailors — from one piece to runs
+                  of 10,000+.
                 </p>
               </div>
 
