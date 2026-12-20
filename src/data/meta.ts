@@ -104,10 +104,10 @@ export const routeMeta: Record<string, RouteMeta> = {
   },
   '/uniforms-dubai': {
     title: 'Made-to-Measure Uniforms in Dubai',
-    titleTag: 'Uniforms in Dubai — Made to Measure, No Minimum | Popalzai',
+    titleTag: 'Uniforms Dubai: Measured On Site, No Minimum | Popalzai',
     image: '/og/uniforms-dubai.jpg',
     description:
-      'Made-to-measure uniforms in Dubai for hotels, restaurants, offices, clinics and construction crews. Measured on site, no minimum, up to 10,000+ pieces.',
+      'Staff uniforms in Dubai for hotels, restaurants, offices and crews. We measure your team on site, deliver in 2–3 weeks and alter free for life. Free quote.',
   },
   '/clothing-manufacturer-uae': {
     title: 'Clothing Manufacturer in Dubai & the UAE',
