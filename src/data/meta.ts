@@ -90,6 +90,12 @@ export const routeMeta: Record<string, RouteMeta> = {
     titleTag: 'How to Produce a Clothing Line in Dubai & UAE | Popalzai',
     description: produceMeta.description,
   },
+  '/choose-clothing-manufacturer-uae': {
+    title: 'How to Choose a Clothing Manufacturer in the UAE',
+    titleTag: 'How to Choose a Clothing Manufacturer in the UAE | Popalzai',
+    description:
+      'Eight red flags to check before you order from a clothing manufacturer in Dubai or the UAE: samples, fabric, sizing, minimums, quality checks and payment.',
+  },
   '/faq': {
     title: 'FAQ — Minimums, Order Sizes, Lead Times',
     titleTag: 'FAQ: Minimums, Order Sizes, Lead Times | Popalzai',

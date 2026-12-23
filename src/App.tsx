@@ -14,6 +14,7 @@ import ProducePage from './pages/ProducePage'
 import FAQPage from './pages/FAQPage'
 import InquiryPage from './pages/InquiryPage'
 import CategoryRoute from './pages/CategoryRoute'
+import GuidePage from './pages/GuidePage'
 import NotFound from './pages/NotFound'
 
 function ScrollToTop() {
@@ -60,6 +61,7 @@ export default function App() {
           {['/uniforms-dubai', '/clothing-manufacturer-uae', '/uniform-suppliers-uae', '/merchandise-printing-dubai'].map(p => (
             <Route key={p} path={p} element={<CategoryRoute path={p} />} />
           ))}
+          <Route path="/choose-clothing-manufacturer-uae" element={<GuidePage />} />
           {/* /contact used to be a second, competing form — one funnel now */}
           <Route path="/contact"  element={<Navigate to="/inquiry" replace />} />
           <Route path="/studio"   element={<Navigate to="/about" replace />} />

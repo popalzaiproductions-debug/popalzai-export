@@ -318,6 +318,7 @@ ${link('/uniforms-dubai', 'Uniforms in Dubai', 'Uniforms in Dubai for hotels, re
 ${link('/services', 'Services', 'Uniform programmes, brand and private-label production, bulk production, merch with embroidery and printing, private client tailoring, new hire onboarding, lifetime alterations, material sourcing')}
 ${link('/on-site', s.ONSITE_NAME, 'A master tailor placed full time inside your property on a monthly subscription — visa, sponsorship, machinery and materials handled by Popalzai')}
 ${link('/produce', 'Clothing production for brands', 'How to produce a clothing line in the UAE: specification, sample, fitting, production, and what drives cost and time')}
+${link('/choose-clothing-manufacturer-uae', 'How to choose a clothing manufacturer in the UAE', 'Buyer’s guide: eight red flags, the question to ask for each, and a checklist of good answers')}
 ${link('/work', 'Clients and work', 'Client index: hotels, construction and contracting, F&B, barbershops, events and independent labels')}
 ${link('/process', 'Process', 'Five steps from free consultation to delivery and fitting')}
 ${link('/faq', 'FAQ', 'Minimum order, largest order, standard sizes or made to measure, uniform types, embroidery and printing, lead times, coverage of the emirates, where it’s made')}

@@ -181,6 +181,7 @@ export const nav = [
   { to: '/clothing-manufacturer-uae', label: 'Clothing manufacturing', header: false },
   { to: '/uniform-suppliers-uae', label: 'Uniform supply', header: false },
   { to: '/merchandise-printing-dubai', label: 'Merch & printing', header: false },
+  { to: '/choose-clothing-manufacturer-uae', label: 'Choosing a manufacturer', header: false },
 ] as const
 
 /** "Sharjah, United Arab Emirates" — or just the country while CITY is empty. */
@@ -771,6 +772,7 @@ export const produceClose = {
   links: [
     { text: 'Sample Maker', to: '/sample-maker' },
     { text: 'Inquiry', to: '/inquiry' },
+    { text: 'How to choose a manufacturer', to: '/choose-clothing-manufacturer-uae' },
   ],
 }
 
@@ -1092,6 +1094,7 @@ export const categoryPages: Record<string, CategoryPageData> = {
       links: [
         { text: 'Start a project', to: '/inquiry' },
         { text: 'Sample Maker', to: '/sample-maker' },
+        { text: 'How to choose a manufacturer', to: '/choose-clothing-manufacturer-uae' },
       ],
     },
     service: {

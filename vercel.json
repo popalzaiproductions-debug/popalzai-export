@@ -163,6 +163,19 @@
       ]
     },
     {
+      "source": "/choose-clothing-manufacturer-uae.md",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/markdown; charset=utf-8"
+        },
+        {
+          "key": "Link",
+          "value": "<https://www.popalzaiproduction.com/choose-clothing-manufacturer-uae>; rel=\"canonical\", </llms.txt>; rel=\"describedby\""
+        }
+      ]
+    },
+    {
       "source": "/faq.md",
       "headers": [
         {
