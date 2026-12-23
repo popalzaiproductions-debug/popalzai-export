@@ -10,7 +10,8 @@ import {
   EMAIL, INSTAGRAM, GOOGLE_PROFILE, HOURS, LOCATION, CITY, PHONE, WHATSAPP, ONSITE_NAME, SITE_DOMAIN,
   faqs, services, onSiteFaqs, onSiteProvided, produceFaqs, processFaqs, categoryPages,
 } from './site'
-import { ORIGIN, SITE } from './meta'
+import { ORIGIN, SITE, routeMeta, imageFor } from './meta'
+import { GUIDE_PATH, GUIDE_PUBLISHED, guideLead } from './guide'
 
 type Json = Record<string, unknown>
 
@@ -196,6 +197,20 @@ const categoryService = (path: string): Json => {
   }
 }
 
+/** The buyer's guide, as an article published by the business. */
+const guideArticle: Json = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: guideLead.heading,
+  description: routeMeta[GUIDE_PATH].description,
+  image: imageFor(routeMeta[GUIDE_PATH]),
+  datePublished: GUIDE_PUBLISHED,
+  inLanguage: 'en',
+  author: provider,
+  publisher: provider,
+  mainEntityOfPage: ORIGIN + GUIDE_PATH,
+}
+
 /** Every JSON-LD block for a route, business first. */
 export function schemaFor(path: string): Json[] {
   switch (path) {
@@ -205,6 +220,7 @@ export function schemaFor(path: string): Json[] {
     case '/on-site':  return [business, onSiteService, faqPage(onSiteFaqs, '/on-site')]
     case '/produce':  return [business, faqPage(produceFaqs, '/produce')]
     case '/process':  return [business, faqPage(processFaqs, '/process')]
+    case GUIDE_PATH:  return [business, guideArticle]
     default:
       if (categoryPages[path]) {
         return [business, categoryService(path), faqPage(categoryPages[path].faqs, path)]

@@ -181,6 +181,7 @@ export const nav = [
   { to: '/clothing-manufacturer-uae', label: 'Clothing manufacturing', header: false },
   { to: '/uniform-suppliers-uae', label: 'Uniform supply', header: false },
   { to: '/merchandise-printing-dubai', label: 'Merch & printing', header: false },
+  { to: '/choose-clothing-manufacturer-uae', label: 'Choosing a manufacturer', header: false },
 ] as const
 
 /** "Sharjah, United Arab Emirates" — or just the country while CITY is empty. */
@@ -528,10 +529,10 @@ export const process: Step[] = [
   {
     num: '03',
     title: 'Pattern & Sampling',
-    short: 'Hand-drafted patterns. Approval samples for orders over 15 garments.',
+    short: 'Hand-drafted patterns. A sample to approve on any order.',
     tag: '3–6 days',
     description:
-      'Patterns drafted by hand in our UAE studio. For orders over 15 garments or multi-piece private commissions, we produce approval samples before full production. All patterns are digitised and archived indefinitely.',
+      'Patterns drafted by hand in our UAE studio. You can approve a sample before full production, whatever the size of your order. All patterns are digitised and archived indefinitely.',
     note: '3–6 days · Patterns archived indefinitely',
   },
   {
@@ -771,6 +772,7 @@ export const produceClose = {
   links: [
     { text: 'Sample Maker', to: '/sample-maker' },
     { text: 'Inquiry', to: '/inquiry' },
+    { text: 'How to choose a manufacturer', to: '/choose-clothing-manufacturer-uae' },
   ],
 }
 
@@ -1080,7 +1082,7 @@ export const categoryPages: Record<string, CategoryPageData> = {
       allInOneFaq,
       {
         q: 'How do you check quality?',
-        a: 'Every garment is checked three times by our tailors in the UAE: after cutting, after construction and after pressing. Orders of more than 15 garments get an approval sample before production, and bulk runs get an approval sample before the run starts.',
+        a: 'Every garment is checked three times by our tailors in the UAE: after cutting, after construction and after pressing. You can approve a sample before production on any order, and bulk runs always get an approval sample before the run starts.',
       },
       {
         q: 'How much does it cost, and how long does it take?',
@@ -1092,6 +1094,7 @@ export const categoryPages: Record<string, CategoryPageData> = {
       links: [
         { text: 'Start a project', to: '/inquiry' },
         { text: 'Sample Maker', to: '/sample-maker' },
+        { text: 'How to choose a manufacturer', to: '/choose-clothing-manufacturer-uae' },
       ],
     },
     service: {
@@ -1198,7 +1201,7 @@ export const categoryPages: Record<string, CategoryPageData> = {
       },
       {
         q: 'How do you check quality?',
-        a: 'Every garment is checked three times by our tailors in the UAE: after cutting, after construction and after pressing. Orders of more than 15 garments get an approval sample before production, and bulk runs get an approval sample before the run starts.',
+        a: 'Every garment is checked three times by our tailors in the UAE: after cutting, after construction and after pressing. You can approve a sample before production on any order, and bulk runs always get an approval sample before the run starts.',
       },
       {
         q: 'Is there a minimum order?',
