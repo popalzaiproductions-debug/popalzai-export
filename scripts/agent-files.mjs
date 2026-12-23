@@ -288,7 +288,7 @@ Every page below is linked as a clean markdown copy. The same page as HTML is at
 - Sizing: made to measure (26 measurements per person, on site or in the studio, patterns drafted by hand and archived indefinitely) or standard S–XXL size runs for large crews, merch and retail.
 - Production: made in the UAE by Popalzai's own tailors, from a single sample to runs of 10,000+ pieces — single-layer cutting and three-stage quality control. For very large standard-size runs, partner factories overseas are an optional route when the lowest unit price matters more than UAE origin; Popalzai manages the order either way.
 - Lead times: measurement can usually be scheduled within a week; made-to-measure production takes 2–3 weeks from measurement for most orders and up to 6 weeks for large programmes; single rush replacements in about a week; new hires added to an existing programme in two weeks. Bulk runs are scheduled per order and confirmed with the quote.
-- Sampling: approval samples for orders over 15 garments; patterns and sampling take 3–6 days.
+- Sampling: a sample to approve before production on any order, and always before bulk runs; patterns and sampling take 3–6 days.
 - Decoration: logo embroidery (digitised, with a stitch-out to approve), screen printing for volume, DTF printing for full colour and short runs.
 - Alterations: free for the life of every made-to-measure garment, pattern adjusted too.
 - Fabrics: in-house fabric library, pre-washed and shrink-tested, in weights chosen for the UAE climate.

@@ -37,7 +37,7 @@ export const guideFlags: Flag[] = [
     title: 'No sample before the bulk order',
     risk: 'Without a sample, the first time you see your garment is when all of it has been made. A collar that sits wrong or a print that is too small is then a problem on every piece.',
     ask: 'Can I approve a physical sample, in the final fabric, before you start the run?',
-    us: ['Orders over 15 garments and all bulk runs get an approval sample first. For anything smaller, you can start with a single sample.'],
+    us: ['You can approve a sample before we start, whatever the size of your order. Bulk runs always get one.'],
   },
   {
     num: '02',
