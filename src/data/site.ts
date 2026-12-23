@@ -643,16 +643,30 @@ export type Segment = string | { text: string; to: string }
 export type Para = Segment[]
 
 export const produceMeta = {
-  title: 'How to Produce Your Clothing Line in Dubai & the UAE',
+  title: 'Clothing Production in the UAE',
   description:
-    'A plain guide to producing your first clothing collection in Dubai and the UAE — from concept to sample to production, and what actually affects cost and time.',
+    'Clothing production in the UAE for brands: how it works from sample to bulk run, and what affects cost. No minimum order, made here by our own tailors.',
 }
 
 export const produceLead = {
-  heading: 'How to produce your clothing line in the UAE',
+  heading: 'Clothing production in the UAE: how to produce your clothing line',
   paragraphs: [
-    'You have a design, or the beginning of one. This page explains how it becomes a real garment — what happens at each stage, what affects the cost, and where to start.',
+    'Popalzai handles clothing production in the UAE from first sample to bulk run: one piece or 10,000+, with no minimum order, all cut, sewn and finished here by our own tailors. This page explains how a design becomes a real garment, what affects the cost, and where to start.',
     'It is written for independent brands and first-time founders, but the process is the same whether you need one sample or a full uniform program.',
+  ],
+}
+
+/** What a production order covers. Each line restates a commitment made elsewhere on the site. */
+export const produceIncluded = {
+  label: 'What we handle',
+  heading: 'What clothing production with us includes',
+  items: [
+    { term: 'Garments', value: 'T-shirts, tanks, long sleeves, polos, shirts, hoodies, caps, uniforms and workwear.' },
+    { term: 'Quantity', value: 'A single sample, a first drop of a few dozen pieces, or a bulk run of 10,000+.' },
+    { term: 'Patterns & sampling', value: 'Patterns drafted for your garment, then a physical sample to fit and revise.' },
+    { term: 'Print & embroidery', value: 'Screen printing, DTF printing and embroidery, handled with the order.' },
+    { term: 'Private label', value: 'Made under your own label. Your design stays yours, and we don’t resell it.' },
+    { term: 'Quality checks', value: 'Every garment checked three times: after cutting, after construction and after pressing.' },
   ],
 }
 
@@ -744,6 +758,14 @@ export const produceTiming = {
 }
 
 export const produceFaqs = [
+  {
+    q: 'Where are the clothes produced?',
+    a: 'In the UAE. Samples, small batches and bulk runs of 10,000+ pieces are cut, sewn and finished here by our own tailors. We are based in Sharjah and work with brands in Dubai, Abu Dhabi and all seven emirates.',
+  },
+  {
+    q: 'How much does clothing production cost in the UAE?',
+    a: 'It depends on the fabric, how complex the garment is, any print or embroidery, and the quantity. We quote against your spec. The quote is free and does not commit you to anything.',
+  },
   {
     q: 'Do I need a tech pack to start?',
     a: 'No. A tech pack helps, but a clear description and reference images are enough. The Sample Maker produces a workable spec from a garment choice and your artwork.',
@@ -855,7 +877,7 @@ export const dubaiSectors: CategoryItem[] = [
     num: '08',
     title: 'Clothing brands',
     body: 'Independent labels and first-time founders in Dubai: specification, sample, fitting and production, from one piece to bulk runs.',
-    link: { text: 'How production works', to: '/produce' },
+    link: { text: 'How clothing production works', to: '/produce' },
   },
 ]
 
@@ -1029,7 +1051,7 @@ export const categoryPages: Record<string, CategoryPageData> = {
         num: '02',
         title: 'Private label & small batch',
         body: 'Clothing for independent labels, retailers and first-time founders, under your own label. No minimum, so a first drop of a few dozen pieces is normal work.',
-        link: { text: 'How production works', to: '/produce' },
+        link: { text: 'How clothing production works', to: '/produce' },
       },
       {
         num: '03',

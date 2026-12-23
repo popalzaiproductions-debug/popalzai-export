@@ -86,8 +86,8 @@ export const routeMeta: Record<string, RouteMeta> = {
   },
   '/produce': {
     title: produceMeta.title,
-    // Not `${produceMeta.title} | Popalzai`: at 63 characters Google cut it short.
-    titleTag: 'How to Produce a Clothing Line in Dubai & UAE | Popalzai',
+    // Leads with "clothing production UAE", the search this page ranks for.
+    titleTag: 'Clothing Production in the UAE: How It Works | Popalzai',
     description: produceMeta.description,
   },
   '/faq': {
