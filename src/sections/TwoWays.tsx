@@ -33,8 +33,8 @@ const ways = [
       'Private label and bulk runs',
       'Your design stays yours',
     ],
-    primary: { to: '/clothing-manufacturer-uae', label: 'Manufacturing' },
-    secondary: { to: '/sample-maker', label: 'Try the sample maker' },
+    primary: { to: '/produce', label: 'Clothing production' },
+    secondary: { to: '/clothing-manufacturer-uae', label: 'Manufacturing' },
   },
   {
     kicker: 'For companies & events',

@@ -64,7 +64,10 @@ export default function Footer() {
             style={{ gap: '0 2rem', flex: '1 1 360px', maxWidth: '34rem' }}
           >
             {nav.map(({ to, label }) => (
-              <Link key={to} to={to} className="footer-link">{label}</Link>
+              <Link key={to} to={to} className="footer-link">
+                {/* The header keeps the short label; here there is room to name the service. */}
+                {to === '/produce' ? 'Clothing production' : label}
+              </Link>
             ))}
             <Link to="/inquiry" className="footer-link">Contact</Link>
           </nav>

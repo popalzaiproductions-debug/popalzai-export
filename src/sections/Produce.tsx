@@ -3,10 +3,12 @@ import Reveal from '../components/Reveal'
 import Section from '../components/Section'
 import SectionHead from '../components/SectionHead'
 import NumberedList from '../components/NumberedList'
+import Testimonials from './Testimonials'
 import { leadTag, type HeadingLevel } from '../components/Heading'
 import {
   EMAIL,
   produceLead,
+  produceIncluded,
   produceSummary,
   produceStages,
   produceCost,
@@ -83,9 +85,31 @@ export default function Produce({ level = 2 }: { level?: HeadingLevel }) {
               <p className="prose-body" style={{ fontSize: '0.9375rem' }}>
                 {produceLead.paragraphs[1]}
               </p>
+              <div className="flex flex-wrap" style={{ gap: '0.75rem', marginTop: '1.5rem' }}>
+                <Link to="/inquiry" className="btn">Get a free quote</Link>
+                <Link to="/sample-maker" className="btn btn-outline">Sample Maker</Link>
+              </div>
             </Reveal>
           </div>
         </div>
+      </Section>
+
+      {/* What an order covers */}
+      <Section pad="5rem">
+        <SectionHead label={produceIncluded.label} meta="Sample to bulk run" />
+        <Reveal>
+          <h2 className="h-section" style={{ marginBottom: '2.5rem' }}>{produceIncluded.heading}</h2>
+        </Reveal>
+        <dl className="grid md:grid-cols-2 lg:grid-cols-3" style={{ margin: 0, gap: '2rem 3rem' }}>
+          {produceIncluded.items.map((item, i) => (
+            <Reveal key={item.term} delay={(i % 3) * 0.05}>
+              <dt className="mono" style={{ fontSize: '0.9375rem', letterSpacing: '-0.02em', marginBottom: '0.5rem' }}>
+                {item.term}
+              </dt>
+              <dd className="prose-body" style={{ margin: 0, fontSize: '0.9375rem' }}>{item.value}</dd>
+            </Reveal>
+          ))}
+        </dl>
       </Section>
 
       {/* The short version */}
@@ -174,6 +198,9 @@ export default function Produce({ level = 2 }: { level?: HeadingLevel }) {
           ))}
         </Aside>
       </Section>
+
+      {/* Clients' words */}
+      <Testimonials />
 
       {/* Frequently asked */}
       <Section>

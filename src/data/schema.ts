@@ -211,6 +211,19 @@ const guideArticle: Json = {
   mainEntityOfPage: ORIGIN + GUIDE_PATH,
 }
 
+/** Clothing production for brands, described on /produce. */
+const productionService: Json = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: 'Clothing production in the UAE',
+  serviceType: 'Clothing production',
+  description:
+    'Clothing production in the UAE for brands: samples, private label, small batch and bulk runs of 10,000+ pieces, with no minimum order. Cut, sewn and finished in the UAE by our own tailors.',
+  provider,
+  areaServed: area,
+  url: `${ORIGIN}/produce`,
+}
+
 /** Every JSON-LD block for a route, business first. */
 export function schemaFor(path: string): Json[] {
   switch (path) {
@@ -218,7 +231,7 @@ export function schemaFor(path: string): Json[] {
     case '/faq':      return [business, faqPage(faqs, '/faq')]
     case '/services': return [business, serviceList]
     case '/on-site':  return [business, onSiteService, faqPage(onSiteFaqs, '/on-site')]
-    case '/produce':  return [business, faqPage(produceFaqs, '/produce')]
+    case '/produce':  return [business, productionService, faqPage(produceFaqs, '/produce')]
     case '/process':  return [business, faqPage(processFaqs, '/process')]
     case GUIDE_PATH:  return [business, guideArticle]
     default:
