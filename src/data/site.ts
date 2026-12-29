@@ -167,21 +167,26 @@ export const FORM_ENDPOINT = 'https://formspree.io/f/xvzvwgla'
 export const ENTRY_ENDPOINT =
   'https://script.google.com/macros/s/AKfycbzd1cHbA5IfUiIjAdaE8H4pCCPPQ09Ylgy_Q5rIY_Ldh30K1FObHSmY5lM8quwquCcQEQ/exec'
 
-/** `header: false` keeps a link in the footer and mobile menu only. */
+/**
+ * Every link here shows in the footer.
+ * `header: true` also puts it in the desktop header row.
+ * `menu` places it in the slide-down menu: 'main' is a large link, 'more' is a
+ * small one underneath, and null keeps it in the footer only.
+ */
 export const nav = [
-  { to: '/about',    label: 'About', header: false },
-  { to: '/services', label: 'Services', header: true },
-  { to: '/on-site',  label: 'On-Site', header: true },
-  { to: '/sample-maker', label: 'Sample Maker', header: true },
-  { to: '/work',     label: 'Work', header: true },
-  { to: '/process',  label: 'Process', header: true },
-  { to: '/produce',  label: 'For brands', header: true },
-  { to: '/faq',      label: 'FAQ', header: true },
-  { to: '/uniforms-dubai', label: 'Uniforms in Dubai', header: false },
-  { to: '/clothing-manufacturer-uae', label: 'Clothing manufacturing', header: false },
-  { to: '/uniform-suppliers-uae', label: 'Uniform supply', header: false },
-  { to: '/merchandise-printing-dubai', label: 'Merch & printing', header: false },
-  { to: '/choose-clothing-manufacturer-uae', label: 'Choosing a manufacturer', header: false },
+  { to: '/about',    label: 'About', header: false, menu: 'more' },
+  { to: '/services', label: 'Services', header: true, menu: 'main' },
+  { to: '/on-site',  label: 'On-Site', header: true, menu: 'main' },
+  { to: '/sample-maker', label: 'Sample Maker', header: true, menu: 'main' },
+  { to: '/work',     label: 'Work', header: true, menu: 'main' },
+  { to: '/process',  label: 'Process', header: true, menu: 'more' },
+  { to: '/produce',  label: 'For brands', header: true, menu: 'main' },
+  { to: '/faq',      label: 'FAQ', header: true, menu: 'more' },
+  { to: '/uniforms-dubai', label: 'Uniforms in Dubai', header: false, menu: null },
+  { to: '/clothing-manufacturer-uae', label: 'Clothing manufacturing', header: false, menu: null },
+  { to: '/uniform-suppliers-uae', label: 'Uniform supply', header: false, menu: null },
+  { to: '/merchandise-printing-dubai', label: 'Merch & printing', header: false, menu: null },
+  { to: '/choose-clothing-manufacturer-uae', label: 'Choosing a manufacturer', header: false, menu: null },
 ] as const
 
 /** "Sharjah, United Arab Emirates" — or just the country while CITY is empty. */

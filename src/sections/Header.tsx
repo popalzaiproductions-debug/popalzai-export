@@ -98,7 +98,7 @@ export default function Header() {
         }}
       >
         <div className="container py-10 flex flex-col gap-1">
-          {nav.map(({ to, label }) => (
+          {nav.filter(n => n.menu === 'main').map(({ to, label }) => (
             <NavLink
               key={to}
               to={to}
@@ -115,9 +115,30 @@ export default function Header() {
             </NavLink>
           ))}
 
+          <div
+            className="flex flex-wrap"
+            style={{ gap: '0 2rem', borderTop: '1px solid var(--rule)', paddingTop: '0.75rem' }}
+          >
+            {nav.filter(n => n.menu === 'more').map(({ to, label }) => (
+              <NavLink
+                key={to}
+                to={to}
+                className="inline-flex items-center"
+                style={({ isActive }) => ({
+                  minHeight: 44,
+                  fontSize: '1rem',
+                  textDecoration: 'none',
+                  color: isActive ? 'var(--accent)' : 'var(--black)',
+                })}
+              >
+                {label}
+              </NavLink>
+            ))}
+          </div>
+
           <Link
             to="/inquiry"
-            className="btn mt-8 self-start"
+            className="btn mt-6 self-start"
           >
             Start a project
             <span className="arrow" aria-hidden="true">→</span>
