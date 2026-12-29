@@ -55,8 +55,8 @@ export function PatternDraft() {
       <text x={96} y={196} fontFamily={MONO} fontSize={12} letterSpacing={1.5} style={{ fill: 'var(--black)' }}>
         FRONT · CUT 1 PAIR
       </text>
-      <text x={96} y={214} fontFamily={MONO} fontSize={10} letterSpacing={1.5} style={{ fill: 'var(--ink-45)' }}>
-        PCP · DRAFTED BY HAND
+      <text x={96} y={214} fontFamily={MONO} fontSize={10} letterSpacing={1} style={{ fill: 'var(--ink-45)' }}>
+        POPALZAI · DRAFTED BY HAND
       </text>
       <text x={76} y={12} fontFamily={MONO} fontSize={10} letterSpacing={1.5} style={{ fill: 'var(--ink-45)' }}>
         CF
